@@ -1,0 +1,48 @@
+# # /urbanmobility/
+#
+# Permanent identifiers for the Urban-Mobility-Ontology, an OWL ontology for
+# urban mobility and public transport with a focus on Demand-Responsive
+# Transport (DRT).
+#
+# https://w3id.org/urbanmobility/ redirects to the documentation,
+# https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/
+#
+# The ontology has four modules: drt, gtfs, infrastructure and event. Their
+# IRIs and the version IRIs of the current release, for example
+# https://w3id.org/urbanmobility/drt/1.1.0, are content-negotiated. Terms are
+# hash IRIs, for example https://w3id.org/urbanmobility/drt#Reservation
+#
+# ## Contact
+# This space is administered by:
+#
+# Nourelhouda El Gadi
+# GitHub username: NourelhoudaElGadi
+
+RewriteEngine on
+
+# The identifier root: the home page of the documentation.
+RewriteRule ^$ https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/ [R=302,L]
+
+# A serialization asked for by name, for example /urbanmobility/drt.ttl
+RewriteRule ^(drt|gtfs|infrastructure|event)\.(ttl|rdf)$ https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/ontology/$1.$2 [R=302,L]
+
+# A module IRI, for example /urbanmobility/drt, or its version IRI,
+# /urbanmobility/drt/1.1.0. Most specific Accept header first.
+
+# Turtle
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^(drt|gtfs|infrastructure|event)(/1\.1\.0)?$ https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/ontology/$1.ttl [R=303,L]
+
+# RDF/XML
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^(drt|gtfs|infrastructure|event)(/1\.1\.0)?$ https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/ontology/$1.rdf [R=303,L]
+
+# No Accept header at all, as sent by Python's urllib and so by Owlready2:
+# RDF/XML
+RewriteCond %{HTTP_ACCEPT} ^$
+RewriteRule ^(drt|gtfs|infrastructure|event)(/1\.1\.0)?$ https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/ontology/$1.rdf [R=303,L]
+
+# Anything else, including browsers and */*: the HTML page of the module.
+# A browser keeps the fragment, so drt#Reservation lands on
+# drt.html#Reservation.
+RewriteRule ^(drt|gtfs|infrastructure|event)(/1\.1\.0)?$ https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/$1.html [R=303,L]
