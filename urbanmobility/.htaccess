@@ -1,23 +1,45 @@
-Options +FollowSymLinks
+# # /urbanmobility/
+#
+# Permanent identifiers for the Urban-Mobility-Ontology, an OWL ontology for
+# urban mobility and public transport with a focus on Demand-Responsive
+# Transport (DRT). It has four modules: drt, gtfs, infrastructure and event.
+#
+# Documentation: https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/
+# Source: https://github.com/nourelhoudaelgadi/UrbanMobility-Ontology
+#
+# ## Contact
+# This space is administered by:
+#
+# Nourelhouda El Gadi
+# GitHub username: nourelhoudaelgadi
+# ORCID: https://orcid.org/0009-0000-4334-4557
+
 RewriteEngine on
 
-# Page d'accueil
-RewriteRule ^$ https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/ [R=303,L]
+# Identifier root: home page of the documentation.
+RewriteRule ^$ https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/ [R=302,L]
 
-# Logiciel qui demande du Turtle -> fichier .ttl
-RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
-RewriteCond %{HTTP_ACCEPT} application/x-turtle
-RewriteRule ^(drt|gtfs|infrastructure|event|drt-rules)(/[0-9.]+)?/?$ https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/ontology/$1.ttl [R=303,L]
+# A format asked for in the URL, for example /urbanmobility/drt.ttl
+RewriteRule ^(drt|gtfs|infrastructure|event)\.(ttl|rdf)$ https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/ontology/$1.$2 [R=302,L]
 
-# Logiciel qui demande du RDF/XML (Protégé) -> fichier .rdf
-RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [OR]
-RewriteCond %{HTTP_ACCEPT} application/owl\+xml [OR]
-RewriteCond %{HTTP_ACCEPT} application/xml
-RewriteRule ^(drt|gtfs|infrastructure|event|drt-rules)(/[0-9.]+)?/?$ https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/ontology/$1.rdf [R=303,L]
+# Ontology IRIs (/urbanmobility/drt) and version IRIs (/urbanmobility/drt/1.1.0).
+# Terms are hash IRIs (/urbanmobility/drt#Reservation): the fragment is not
+# sent to the server, so a term is resolved by the rules of its module.
 
-# Extension écrite dans l'adresse (drt.ttl, drt.rdf...)
-RewriteRule ^(drt|gtfs|infrastructure|event|drt-rules)\.(ttl|rdf)$ https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/ontology/$1.$2 [R=303,L]
+# Turtle
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC,OR]
+RewriteCond %{HTTP_ACCEPT} application/x-turtle [NC]
+RewriteRule ^(drt|gtfs|infrastructure|event)(/1\.1\.0)?$ https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/ontology/$1.ttl [R=303,L]
 
-# Navigateur -> page de documentation
-RewriteRule ^drt-rules(/[0-9.]+)?/?$ https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/rules.html [R=303,L]
-RewriteRule ^(drt|gtfs|infrastructure|event)(/[0-9.]+)?/?$ https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/$1.html [R=303,L]
+# RDF/XML
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [NC]
+RewriteRule ^(drt|gtfs|infrastructure|event)(/1\.1\.0)?$ https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/ontology/$1.rdf [R=303,L]
+
+# No Accept header at all (for example Owlready2, or Python urllib): RDF/XML
+RewriteCond %{HTTP_ACCEPT} ^$
+RewriteRule ^(drt|gtfs|infrastructure|event)(/1\.1\.0)?$ https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/ontology/$1.rdf [R=303,L]
+
+# Anything else, including browsers and clients that send */*: the
+# documentation page of the module. The browser keeps the #fragment, which is
+# the anchor of the term on that page.
+RewriteRule ^(drt|gtfs|infrastructure|event)(/1\.1\.0)?$ https://nourelhoudaelgadi.github.io/UrbanMobility-Ontology/$1.html [R=303,L]
