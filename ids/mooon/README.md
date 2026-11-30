@@ -12,4 +12,4 @@ editor.
 
 ## Maintainer
 
-* Isaac Faleh Ali Mohammed (اسحاق فالح علي محمد), GitHub [@isaacrow](https://github.com/isaacrow)
+* Isaac Faleh Ali Mohammed (اسحاق فالح علي محمد), eshak100falah@gmail.com, GitHub [@isaacrow](https://github.com/isaacrow)
