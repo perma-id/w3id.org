@@ -2,7 +2,7 @@
 
 Currently managed by the [DARE UK TREvolution](https://dareuk.org.uk/trevolution/five-safes-ro-crate/) project via University of Manchester, previously [TRE-FX](https://trefx.uk/) project.
 
-Primary contacts: 
+Primary contacts:
 - Stian Soiland-Reyes @stain
 - Alex Hambley @alexhambley
 - Warren Del-Pinto @W-D-P
