@@ -22,7 +22,9 @@ RewriteEngine on
 
 RewriteRule ^$ https://ligre-lod.github.io/ [R=302,L]
 
-# Browsers: HTML wanted, and no RDF format asked for first.
+# Browsers: HTML wanted, and no RDF format asked for first. Requests with a
+# query string (e.g. LodView's ?output=) keep going to ligre.ugent.be.
+RewriteCond %{QUERY_STRING} ^$
 RewriteCond %{HTTP_ACCEPT} (text/html|application/xhtml\+xml)
 RewriteCond %{HTTP_ACCEPT} !^\s*(text/turtle|application/rdf\+xml|application/ld\+json|application/n-triples|application/n-quads|application/trig|text/n3)
 RewriteRule ^(data/.+)$ https://ligre-lod.github.io/query-interface/?iri=https://w3id.org/ligre/$1 [R=303,L,NE]
