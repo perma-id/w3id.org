@@ -1,0 +1,44 @@
+# # /sparqlrules/
+#
+# Permanent IRIs for SparqlRules, a vocabulary for graph-rewrite rules written
+# in RDF, with its SHACL shapes. Project: https://github.com/turingtest37/SparqlRules
+#
+#   https://w3id.org/sparqlrules/ns/{term}
+#     the srul: vocabulary, defined in the SparqlRuleDefinitions ontology
+#   https://w3id.org/sparqlrules/ontology/SparqlRuleDefinitions
+#     that ontology; also its version IRI SparqlRuleDefinitionsX.x.x
+#   https://w3id.org/sparqlrules/ontology/SparqlRulesShapes/{shape}
+#     the SHACL shapes for rules written in the vocabulary
+#
+# RDF clients are sent the Turtle file, the only serialization published;
+# everyone else is sent the project's documentation.
+#
+# ## Contact
+# This space is administered by:
+#
+# Doug Beeson
+# GitHub username: turingtest37
+
+RewriteEngine on
+
+# The identifier root: the project
+RewriteRule ^$ https://github.com/turingtest37/SparqlRules [R=302,L]
+
+# The vocabulary, its terms and the ontology that defines them, in Turtle
+RewriteRule ^ontology/SparqlRuleDefinitions\.ttl$ https://raw.githubusercontent.com/turingtest37/SparqlRules/develop/ontologies/SparqlRuleDefinitions.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/x-turtle|text/n3|application/rdf\+xml|application/n-triples)
+RewriteRule ^ns(/[A-Za-z0-9_-]*)?$ https://raw.githubusercontent.com/turingtest37/SparqlRules/develop/ontologies/SparqlRuleDefinitions.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/x-turtle|text/n3|application/rdf\+xml|application/n-triples)
+RewriteRule ^ontology/SparqlRuleDefinitions(X\.x\.x)?/?$ https://raw.githubusercontent.com/turingtest37/SparqlRules/develop/ontologies/SparqlRuleDefinitions.ttl [R=303,L]
+
+# The same IRIs for people
+RewriteRule ^ns(/[A-Za-z0-9_-]*)?$ https://github.com/turingtest37/SparqlRules#namespace [NE,R=303,L]
+RewriteRule ^ontology/SparqlRuleDefinitions(X\.x\.x)?/?$ https://github.com/turingtest37/SparqlRules#namespace [NE,R=303,L]
+
+# The SHACL shapes, in Turtle
+RewriteRule ^ontology/SparqlRulesShapes\.ttl$ https://raw.githubusercontent.com/turingtest37/SparqlRules/develop/ontologies/SparqlRulesShapes.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/x-turtle|text/n3|application/rdf\+xml|application/n-triples)
+RewriteRule ^ontology/SparqlRulesShapes(/[A-Za-z0-9_-]*)?$ https://raw.githubusercontent.com/turingtest37/SparqlRules/develop/ontologies/SparqlRulesShapes.ttl [R=303,L]
+
+# The shapes for people
+RewriteRule ^ontology/SparqlRulesShapes(/[A-Za-z0-9_-]*)?$ https://github.com/turingtest37/SparqlRules#validation [NE,R=303,L]
