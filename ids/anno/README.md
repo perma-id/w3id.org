@@ -14,6 +14,6 @@ Source code, use cases & tutorials: To be updated
 University of Cape Town, South Africa
 
 <fgilliswebber@cs.uct.ac.za>  \
-ORCID: [0000-0002-3740-5904](https://orcid.org/0000-0002-3740-5904) 
+ORCID: [0000-0002-3740-5904](https://orcid.org/0000-0002-3740-5904)
 
 GitHub ID: fgilliswebber
