@@ -12,9 +12,8 @@ AddType application/ld+json .jsonld
 # Rewrite engine setup
 RewriteEngine On
 
-SetEnv ONTOLOGY_BASE https://www.w3id.org/DWprov#
+SetEnv ONTOLOGY_BASE https://sgenehr.github.io/DWprov
 SetEnv ONTOLOGY_LATEST_VERSION 0.1.0
-# %{ONTOLOGY_BASE}
 
 # Latest version
 # ---------------------------
@@ -44,15 +43,13 @@ RewriteRule ^$ %{ONTOLOGY_BASE}/%{ONTOLOGY_LATEST_VERSION}/ontology.nt [R=303,NE
 RewriteCond %{HTTP_ACCEPT} ^.*text/turtle.*
 RewriteRule ^$ %{ONTOLOGY_BASE}/%{ONTOLOGY_LATEST_VERSION}/ontology.ttl [R=303,NE,L]
 
-RewriteCond %{HTTP_ACCEPT} .+
-RewriteRule ^$ %{ONTOLOGY_BASE}/%{ONTOLOGY_LATEST_VERSION}/406.html [R=406,L]
 
-# Default response : ttl
-RewriteRule ^$ %{ONTOLOGY_BASE}/%{ONTOLOGY_LATEST_VERSION}/ontology.ttl [R=303,NE,L]
+# Default response : documentation (also covers unsupported formats)
+RewriteRule ^$ %{ONTOLOGY_BASE}/%{ONTOLOGY_LATEST_VERSION}/index-en.html [R=303,NE,L]
 
 
 
-# Default response
+# Specific versions
 # ---------------------------
 RewriteCond %{HTTP_ACCEPT} application/ld\+json
 RewriteRule ^(.+)$ %{ONTOLOGY_BASE}/$1/ontology.jsonld [R=303,L]
@@ -78,8 +75,6 @@ RewriteRule ^(.+)$ %{ONTOLOGY_BASE}/$1/ontology.nt [R=303,NE,L]
 RewriteCond %{HTTP_ACCEPT} ^.*text/turtle.*
 RewriteRule ^(.+)$ %{ONTOLOGY_BASE}/$1/ontology.ttl [R=303,NE,L]
 
-RewriteCond %{HTTP_ACCEPT} .+
-RewriteRule ^(.+)$ %{ONTOLOGY_BASE}/$1/406.html [R=406,L]
 
-# Default response : ttl
-RewriteRule ^(.+)$ %{ONTOLOGY_BASE}/$1/ontology.ttl [R=303,NE,L]
+# Default response : documentation (also covers unsupported formats)
+RewriteRule ^(.+)$ %{ONTOLOGY_BASE}/$1/index-en.html [R=303,NE,L]
