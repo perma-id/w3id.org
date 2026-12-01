@@ -1,6 +1,6 @@
-# Archivarious archival records
+# Paraska archival records
 
-The identifier root `https://w3id.org/teka-data/` redirects to the Archivarious search site.
+The identifier root `https://w3id.org/teka-data/` redirects to the Paraska search site.
 
 A record identifier has the form `/{archive}/recordsets/{id}` under this root. `FOND-`, `INV-` and `FILE-` identify fonds, inventories and files. Each record URI redirects with HTTP 303 to its HTML card or to a description of that record from the public RDF graph.
 

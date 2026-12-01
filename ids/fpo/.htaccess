@@ -1,0 +1,48 @@
+# # /fpo/
+#
+# Flow Properties Ontology (FPO): capacity- and size-related properties of
+# HVAC components, an extension of the Flow Systems Ontology (w3id.org/fso).
+# Content-negotiated IRIs for the ontology; the documentation is the default.
+#
+# https://w3id.org/fpo                 -> documentation, or the ontology in the requested RDF format
+# https://w3id.org/fpo/0.2.0           -> the same, for a specific release
+# https://w3id.org/fpo/fpo.ttl (etc.)  -> that file
+#
+# ## Contact
+# This space is administered by:
+#
+# Lasse Hamborg
+# GitHub username: hamborg
+#
+# Ali Kücükavci
+# GitHub username: alikucukavci
+
+RewriteEngine on
+
+# --- Explicit files: /fpo/fpo.ttl, /fpo/0.2.0/fpo.ttl, /fpo/examples/... ---
+RewriteRule ^((?:[0-9]+(?:\.[0-9]+)*/)?fpo\.(?:ttl|rdf|jsonld|nt))$ https://hamborg.github.io/Flow-Properties-Ontology/$1 [R=303,L]
+RewriteRule ^(examples/.+)$ https://hamborg.github.io/Flow-Properties-Ontology/$1 [R=303,L]
+
+# --- A specific release: /fpo/0.2.0 ---
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^([0-9]+(?:\.[0-9]+)*)/?$ https://hamborg.github.io/Flow-Properties-Ontology/$1/fpo.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^([0-9]+(?:\.[0-9]+)*)/?$ https://hamborg.github.io/Flow-Properties-Ontology/$1/fpo.jsonld [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^([0-9]+(?:\.[0-9]+)*)/?$ https://hamborg.github.io/Flow-Properties-Ontology/$1/fpo.rdf [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^([0-9]+(?:\.[0-9]+)*)/?$ https://hamborg.github.io/Flow-Properties-Ontology/$1/fpo.nt [R=303,L]
+RewriteRule ^([0-9]+(?:\.[0-9]+)*)/?$ https://hamborg.github.io/Flow-Properties-Ontology/ [R=303,L]
+
+# --- Latest release: /fpo ---
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^$ https://hamborg.github.io/Flow-Properties-Ontology/fpo.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^$ https://hamborg.github.io/Flow-Properties-Ontology/fpo.jsonld [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^$ https://hamborg.github.io/Flow-Properties-Ontology/fpo.rdf [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^$ https://hamborg.github.io/Flow-Properties-Ontology/fpo.nt [R=303,L]
+
+# Anything else, including browsers and */*, gets the documentation
+RewriteRule ^$ https://hamborg.github.io/Flow-Properties-Ontology/ [R=303,L]
