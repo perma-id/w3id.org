@@ -12,6 +12,6 @@ Permalinks (examples):
  * https://w3id.org/5s-crate
  * https://w3id.org/5s-crate/1.0-DRAFT
  * https://w3id.org/5s-crate/0.4
- 
+
 
 
