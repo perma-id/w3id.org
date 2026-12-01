@@ -1,7 +1,7 @@
-LSO – Literary Studies Ontologies
+**LSO – Literary Studies Ontologies**
 
 
-maintainer contact:
+**maintainer contact:**
 
 
 github id: @BOberreither
