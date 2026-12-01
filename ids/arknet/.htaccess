@@ -13,46 +13,32 @@ AddType application/ld+json .json
 
 
 ### Ontology modules: core, ddd, provenance, project, requirements, architecture, privacy,
-### resource, process (arknet-actor.ttl)
+### resource, actor, process
 # Not (yet) published:
 #   - tech (arktech:)         -- module not shipped yet
-# ddd (arkddd:) is live for BoundedContext/Domain/Subdomain only (arknet-ddd.ttl); Context
-# Mapping and the tactical-DDD block stay parked (parked/arknet-ddd_parked.ttl, not routed
-# here) even though they share the same namespace.
-# process (arkproc:) is live: only the Actor taxonomy is used (by ubiquitous-language,
-# use-cases); it now ships as its own file arknet-actor.ttl, while the namespace stays
-# process# unchanged (already live in production data). File name != URL segment here,
-# so it needs its own rule below instead of the generic $1 alternation.
+# ddd (arkddd:) is live for BoundedContext and its subdomain classification (arknet-ddd.ttl);
+# the rest of the namespace stays parked (parked/arknet-ddd_parked.ttl, not routed here).
+# actor (arkact:) carries the Actor taxonomy and roles (arknet-actor.ttl); it took this
+# vocabulary over from process# with arknet 0.13.0.
+# process (arkproc:) is parked only (arknet-process.ttl).
 
 # Serve Turtle content for ontology modules
 RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
 RewriteCond %{HTTP_ACCEPT} text/\* [OR]
 RewriteCond %{HTTP_ACCEPT} \*/turtle
-RewriteRule ^(core|ddd|provenance|project|requirements|architecture|privacy|resource)$ https://kogn-io.github.io/arknet/ontology/arknet-$1.ttl [R=303,L]
-RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
-RewriteCond %{HTTP_ACCEPT} text/\* [OR]
-RewriteCond %{HTTP_ACCEPT} \*/turtle
-RewriteRule ^process$ https://kogn-io.github.io/arknet/ontology/arknet-actor.ttl [R=303,L]
+RewriteRule ^(core|ddd|provenance|project|requirements|architecture|privacy|resource|actor|process)$ https://kogn-io.github.io/arknet/ontology/arknet-$1.ttl [R=303,L]
 
 # Serve HTML content for ontology modules (latest GitHub release page until a generated doc site exists)
 RewriteCond %{HTTP_ACCEPT} !application/rdf\+xml.*(text/html|application/xhtml\+xml)
 RewriteCond %{HTTP_ACCEPT} text/html [OR]
 RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml [OR]
 RewriteCond %{HTTP_USER_AGENT} ^Mozilla/.*
-RewriteRule ^(core|ddd|provenance|project|requirements|architecture|privacy|resource)$ https://github.com/kogn-io/arknet/releases/latest [R=303,L]
-RewriteCond %{HTTP_ACCEPT} !application/rdf\+xml.*(text/html|application/xhtml\+xml)
-RewriteCond %{HTTP_ACCEPT} text/html [OR]
-RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml [OR]
-RewriteCond %{HTTP_USER_AGENT} ^Mozilla/.*
-RewriteRule ^process$ https://github.com/kogn-io/arknet/releases/latest [R=303,L]
+RewriteRule ^(core|ddd|provenance|project|requirements|architecture|privacy|resource|actor|process)$ https://github.com/kogn-io/arknet/releases/latest [R=303,L]
 
 # Serve RDF/XML content for ontology modules
 RewriteCond %{HTTP_ACCEPT} \*/\* [OR]
 RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
-RewriteRule ^(core|ddd|provenance|project|requirements|architecture|privacy|resource)$ https://kogn-io.github.io/arknet/ontology/arknet-$1.ttl [R=303,L]
-RewriteCond %{HTTP_ACCEPT} \*/\* [OR]
-RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
-RewriteRule ^process$ https://kogn-io.github.io/arknet/ontology/arknet-actor.ttl [R=303,L]
+RewriteRule ^(core|ddd|provenance|project|requirements|architecture|privacy|resource|actor|process)$ https://kogn-io.github.io/arknet/ontology/arknet-$1.ttl [R=303,L]
 
 
 ### SHACL shapes: out of scope for this fix, see arknet project notes
