@@ -1,8 +1,10 @@
 LSO – Literary Studies Ontologies
 
 
-maintainer contact: 
+maintainer contact:
 
-github id: @BOberreither 
+
+github id: @BOberreither
+
 
 contact: bernhard.oberreither@lbg.ac.at
