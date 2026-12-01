@@ -235,7 +235,7 @@ RewriteRule ^mapping-vocabulary/v([0-9]+\.[0-9]+\.[0-9]+)/(spec|specification)/?
 # --- Latest/current aliases and repository ---
 # Aliases retain negotiation or the explicitly requested destination.
 RewriteRule ^metadata-vocabulary/(latest|current)/?$ https://w3id.org/health-ri/metadata-vocabulary [R=302,L]
-RewriteRule ^metadata-vocabulary/(latest|current)/(ttl|shacl|example|spec|specification|doc|docs|documentation)/?$ https://w3id.org/health-ri/metadata-vocabulary/$2 [R=302,L]
+RewriteRule ^metadata-vocabulary/(latest|current)/(ttl|shacl|examples?|spec|specification|doc|docs|documentation)/?$ https://w3id.org/health-ri/metadata-vocabulary/$2 [R=302,L]
 RewriteRule ^metadata-vocabulary/(git|repo)/?$ https://github.com/Health-RI/health-ri-metadata-vocabulary [R=302,L]
 
 # Explicit Turtle requests take precedence over HTML when both are advertised.
@@ -257,14 +257,12 @@ RewriteRule ^metadata-vocabulary/(spec|specification|doc|docs|documentation)/?$ 
 
 # --- Supporting artifacts (not alternative vocabulary representations) ---
 RewriteRule ^metadata-vocabulary/shacl/?$ https://raw.githubusercontent.com/Health-RI/health-ri-metadata-vocabulary/refs/heads/main/validation/health-ri-metadata-shapes.ttl [R=302,L]
-RewriteRule ^metadata-vocabulary/example/?$ https://raw.githubusercontent.com/Health-RI/health-ri-metadata-vocabulary/refs/heads/main/examples/health-condition-of-interest.ttl [R=302,L]
+# Examples folder: singular and plural routes redirect to the official Health-RI repository.
+RewriteRule ^metadata-vocabulary/examples?/?$ https://github.com/Health-RI/health-ri-metadata-vocabulary/tree/main/examples [R=302,L]
 
-# Named examples: accept the filename with or without .ttl and deliver Turtle.
+# Named examples: accept singular and plural paths and filenames with or without .ttl.
 # Each name must correspond to an existing file in the repository's examples folder.
-RewriteRule ^metadata-vocabulary/example/([A-Za-z0-9][A-Za-z0-9._-]*?)(?:\.ttl)?/?$ https://raw.githubusercontent.com/Health-RI/health-ri-metadata-vocabulary/refs/heads/main/examples/$1.ttl [R=302,L]
-
-# Examples folder: use the personal fork explicitly requested for this directory link.
-RewriteRule ^metadata-vocabulary/examples/?$ https://github.com/pedropaulofb/health-ri-metadata-vocabulary/tree/main/examples/ [R=302,L]
+RewriteRule ^metadata-vocabulary/examples?/([A-Za-z0-9][A-Za-z0-9._-]*?)(?:\.ttl)?/?$ https://raw.githubusercontent.com/Health-RI/health-ri-metadata-vocabulary/refs/heads/main/examples/$1.ttl [R=302,L]
 
 # --------------------------------------------------------------------------------------------------------------
 # VERSIONED METADATA VOCABULARY (vX.Y.Z) — CONTENT NEGOTIATION + REPRESENTATION URIs
