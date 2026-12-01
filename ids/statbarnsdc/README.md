@@ -7,6 +7,6 @@ See online docs here: [https://ai-sdc.github.io/statbarnsdc/](https://ai-sdc.git
  - james.smith@uwe.ac.uk
  -  trupti.padiya@uwe.ac.uk
  
- github userids 
+ github userids
  - jim-smith
  - trupti-padiya
