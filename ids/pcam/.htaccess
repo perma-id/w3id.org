@@ -1,0 +1,31 @@
+# Permanent identifiers for the pcam application profile
+# Homepage: https://github.com/a-viani/pcam-ontology
+# Maintainer: Andrea Viani, GitHub @a-viani
+
+Options +FollowSymLinks
+RewriteEngine on
+
+# --- Version IRIs ---
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^([0-9]+\.[0-9]+)/?$ https://a-viani.github.io/pcam-ontology/$1/pcam.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^([0-9]+\.[0-9]+)/?$ https://a-viani.github.io/pcam-ontology/$1/pcam.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^([0-9]+\.[0-9]+)/?$ https://a-viani.github.io/pcam-ontology/$1/pcam.jsonld [R=303,L]
+
+RewriteRule ^([0-9]+\.[0-9]+)/?$ https://a-viani.github.io/pcam-ontology/$1/index-en.html [R=303,L]
+
+# --- Ontology IRI and terms of the latest version ---
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^([A-Za-z][A-Za-z0-9_-]*)?$ https://a-viani.github.io/pcam-ontology/pcam.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^([A-Za-z][A-Za-z0-9_-]*)?$ https://a-viani.github.io/pcam-ontology/pcam.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^([A-Za-z][A-Za-z0-9_-]*)?$ https://a-viani.github.io/pcam-ontology/pcam.jsonld [R=303,L]
+
+RewriteRule ^$ https://a-viani.github.io/pcam-ontology/index-en.html [R=303,L]
+RewriteRule ^([A-Za-z][A-Za-z0-9_-]*)$ https://a-viani.github.io/pcam-ontology/index-en.html#$1 [R=303,NE,L]
