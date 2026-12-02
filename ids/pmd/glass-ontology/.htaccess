@@ -1,6 +1,14 @@
 # .htaccess for platform material digital vocabs
 RewriteEngine On
 
+# --- Glass Ontology (glasso) release files ---
+# ontology IRIs -> latest release files
+RewriteRule ^(?:glasso/)?(glasso(?:-base|-full|-simple)?\.(?:owl|ttl))$ https://raw.githubusercontent.com/materialdigital/glasdigital-ontology/main/$1 [R=302,L]
+# version IRIs -> files at the release tag
+RewriteRule ^glasso/releases/([^/]+)/(.+)$ https://raw.githubusercontent.com/materialdigital/glasdigital-ontology/v$1/$2 [R=302,L]
+# component and import IRIs
+RewriteRule ^glasso/(components|imports)/(.+)$ https://raw.githubusercontent.com/materialdigital/glasdigital-ontology/main/src/ontology/$1/$2 [R=302,L]
+
 ##
 ## Edit the following two lines accordingly:
 ##     ^/ont_pub_tmplt/... is the name of your ontology in your name resolver (e.g. for https://w3id.org/pmd/tto it's 'tto')
