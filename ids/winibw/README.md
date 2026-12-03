@@ -27,4 +27,4 @@ These redirects provide stable, persistent URLs independent of the underlying se
 | SBB – ZDB Download Files | https://w3id.org/winibw/sbb/zdb/Files/ | http://winibw-repo.sbb.berlin/winibw/zdb/Files/ |
 
 ## Contact
-[Carsten Klee](mailto:mailme.klee@yahoo.de)
+Maintainer: [cKlee](https://github.com/cKlee)".
