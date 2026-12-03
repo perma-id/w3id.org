@@ -1,11 +1,11 @@
 # teka-vocab
 
-Namespace for controlled vocabularies (SKOS) used by the Archivarious/EERA project —
+Namespace for controlled vocabularies (SKOS) used by the Paraska/EERA project —
 metadata standards for archival records from Eastern European and post-Soviet historical collections.
 
 ## Status
 
-Place and fonds creator identifiers redirect to Archivarious. Other paths continue to redirect to the placeholder page.
+Place, fonds creator, and archive identifiers redirect to Paraska. Other paths continue to redirect to the placeholder page.
 
 ## Contact
 

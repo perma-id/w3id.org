@@ -8,7 +8,7 @@ provenance extensions (DataGeneratingActivity, Entity, AgenticEntity, Plan).
 * Documentation: https://portail-fresh.github.io/Health-DCAT-AP-plus/
 * Maintained by: Remy Ben Messaoud
 * Contact: remy.benmessaoud@gmail.com
-* GitHub username: [rbm1996](https://github.com/rbm1996)
+* GitHub username: [remyBenMess](https://github.com/remyBenMess)
 
 ## Redirects
 
