@@ -12,6 +12,5 @@ The root IRI returns a documentation redirect for HTML requests and complete RDF
 
 ## Maintainer
 
-- MAYA, Robert Gordon University
+- [@ike01](https://github.com/ike01), MAYA, Robert Gordon University
   - Email: <maya.eu@rgu.ac.uk>
-  - GitHub: [@RGU-Computing](https://github.com/RGU-Computing)
