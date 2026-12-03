@@ -32,5 +32,5 @@ W3IDs are currently supported for AT-\*, AU-\*, DE-\*, FI-\*, FR-\*, IT-\*, JP-\
 | CY | https://w3id.org/isil/CY-02-CUT | https://library.cut.ac.cy/en/node/1194#CY-02-CUT |
 
 ## Contact
-[Carsten Klee](mailto:mailme.klee@yahoo.de)
-[Michael Luggen](mailto:michael.luggen@zazuko.com)
+[cKlee](https://github.com/cKlee)
+[l00mi](https://github.com/l00mi)
