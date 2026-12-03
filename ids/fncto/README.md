@@ -1,4 +1,4 @@
-# /wcso/
+# /fncto/
 This [W3ID](https://w3id.org) provides a persistent URI namespace for the Full-Notch Creep Test Ontology (fncto) and respective vocabularies.
 
 ## Uses
