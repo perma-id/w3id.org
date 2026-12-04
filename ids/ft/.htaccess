@@ -2,22 +2,33 @@
 
 # Contact informations are provided in the markdown file.
 
-# 1) https://w3id.org/ft/ redirects to https://ft.mb.tu-dortmund.de/
-# 2) https://w3id.org/rdm/ redirects to https://gitlab.tu-dortmund.de/mb-ft/00_researchdatamanagement
-# 3) https://w3id.org/rdm/[uuid] redirects to https://gitlab.tu-dortmund.de/mb-ft/00_researchdatamanagement/-/tree/main/devices/[uuid]
-# 4) https://w3id.org/rdm/flowchart/[id] redirects to https://gitlab.tu-dortmund.de/mb-ft/00_researchdatamanagement/-/tree/main/flowchart/[id]
+# Redirects to the data repository used with 'FT RigAtlas':
+# 1) https://w3id.org/rdm/ redirects to https://gitlab.tu-dortmund.de/mb-ft/RigData
+# 2) https://w3id.org/rdm/[uuid] redirects to https://gitlab.tu-dortmund.de/mb-ft/RigData/-/tree/main/devices/[uuid]
+# 3) https://w3id.org/rdm/flowchart/[id] redirects to https://gitlab.tu-dortmund.de/mb-ft/RigData/-/tree/main/flowchart/[id]
+
+# Other optional redirects:
+# 4) https://w3id.org/ft/ redirects to department's website: https://ft.mb.tu-dortmund.de/
+# 5) https://w3id.org/rigatlas/ redirects to software repository of 'FT RigAtlas': https://gitlab.tu-dortmund.de/mb-ft/RigAtlas
+# 6) https://w3id.org/dataatlas/ redirects to software repository of 'FT DataAtlas': https://gitlab.tu-dortmund.de/mb-ft/DataAtlas
 
 
 RewriteEngine on
 
-# case 4: w3id.org/ft/rdm/flowchart/[id]
-RewriteRule ^rdm/flowchart/(.+)$ https://hartwich.github.io/01_researchdatamanagement/flowchart/$1.pdf [R=302,L]
+# case 1: w3id.org/ft/rdm
+RewriteRule ^rdm/?$ https://gitlab.tu-dortmund.de/mb-ft/RigData [R=302,L]
 
-# case 3: w3id.org/ft/rdm/[uuid]
-RewriteRule ^rdm/(.+)$ https://hartwich.github.io/01_researchdatamanagement/devices/$1/device.pdf [R=302,L]
+# case 2: w3id.org/ft/rdm/[uuid]
+RewriteRule ^rdm/([^/]+)/?$ https://gitlab.tu-dortmund.de/mb-ft/RigData/-/tree/main/devices/$1 [R=302,L]
 
-# case 2: w3id.org/ft/rdm
-RewriteRule ^rdm/?$ https://gitlab.tu-dortmund.de/mb-ft/00_researchdatamanagement [R=302,L]
+# case 3: w3id.org/ft/rdm/flowchart/[id]
+RewriteRule ^rdm/flowchart/([^/]+)/?$ https://gitlab.tu-dortmund.de/mb-ft/RigData/-/tree/main/flowchart/$1 [R=302,L]
 
-# case 1: w3id.org/ft
-RewriteRule ^$ https://ft.mb.tu-dortmund.de [R=302,L]
+# case 4: w3id.org/ft
+RewriteRule ^$ https://ft.mb.tu-dortmund.de/ [R=302,L]
+
+# case 5: w3id.org/ft/rigatlas
+RewriteRule ^rigatlas/?$ https://gitlab.tu-dortmund.de/mb-ft/RigAtlas [R=302,L]
+
+# case 6: w3id.org/ft/dataatlas
+RewriteRule ^dataatlas/?$ https://gitlab.tu-dortmund.de/mb-ft/DataAtlas [R=302,L]

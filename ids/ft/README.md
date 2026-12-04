@@ -2,7 +2,7 @@
 This W3ID provides a persistent URI namespace for the Chair of Fluidics of the TU Dortmund University.
 
 ## Use Cases
-This namespace is structured according to the application areas of the Chair of Fluidics. Currently, it only links to the internal research data management system.
+This namespace is structured according to the application areas of the Chair of Fluidics. Currently, it links to the internal repository for research data and to the repositories of recently published research data management software.
 
 ## Contact
 This namespace is currently administered by:
