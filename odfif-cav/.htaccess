@@ -1,0 +1,15 @@
+Options +FollowSymLinks
+RewriteEngine on
+
+# Redirect RDF/OWL content-negotiation requests for the base ontology IRI (https://w3id.org/odfif-cav)
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [OR]
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/owl\+xml [OR]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^$ https://raw.githubusercontent.com/MorinGACARE/ODFIF-CAV_Ontology/main/CAV-DFO%20v1.1.0_22Sep2026.owl [R=303,L]
+
+# Default redirect when opened directly in a web browser or without an explicit Accept header (e.g., FOOPS!)
+RewriteRule ^$ https://raw.githubusercontent.com/MorinGACARE/ODFIF-CAV_Ontology/main/CAV-DFO%20v1.1.0_22Sep2026.owl [R=303,L]
+
+# Version-specific IRI redirect (https://w3id.org/odfif-cav/1.1.0)
+RewriteRule ^1\.1\.0$ https://raw.githubusercontent.com/MorinGACARE/ODFIF-CAV_Ontology/main/CAV-DFO%20v1.1.0_22Sep2026.owl [R=303,L]
