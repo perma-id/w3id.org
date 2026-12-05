@@ -1,6 +1,14 @@
 # .htaccess for platform material digital vocabs
 RewriteEngine On
 
+# --- Glass Ontology (glasso) release files ---
+# ontology IRIs -> latest release files
+RewriteRule ^(?:glasso/)?(glasso(?:-base|-full|-simple)?\.(?:owl|ttl))$ https://raw.githubusercontent.com/materialdigital/glasdigital-ontology/main/$1 [R=302,L]
+# version IRIs -> files at the release tag
+RewriteRule ^glasso/releases/([^/]+)/(.+)$ https://raw.githubusercontent.com/materialdigital/glasdigital-ontology/v$1/$2 [R=302,L]
+# component and import IRIs
+RewriteRule ^glasso/(components|imports)/(.+)$ https://raw.githubusercontent.com/materialdigital/glasdigital-ontology/main/src/ontology/$1/$2 [R=302,L]
+
 ##
 ## Edit the following two lines accordingly:
 ##     ^/ont_pub_tmplt/... is the name of your ontology in your name resolver (e.g. for https://w3id.org/pmd/tto it's 'tto')
@@ -13,7 +21,7 @@ SetEnvIf Request_URI ^/pmd/glass-ontology/(.*)$ ONT_BASE=https://materialdigital
 # Rewrite rule to serve HTML content from the vocabulary URI if requested
 RewriteCond %{HTTP_ACCEPT} !application/rdf\+xml.*(text/html|application/xhtml\+xml)
 RewriteCond %{HTTP_ACCEPT} text/html [OR]
-RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml 
+RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml
 RewriteRule ^(.*)$ %{ENV:ONT_BASE}/index-en.html#%{ENV:ONT_ANCHOR} [R=303,L,NE]
 
 # Rewrite rule to serve JSON-LD content from the vocabulary URI if requested
@@ -34,9 +42,6 @@ RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
 RewriteCond %{HTTP_ACCEPT} text/\* [OR]
 RewriteCond %{HTTP_ACCEPT} \*/turtle
 RewriteRule ^(.*)$ %{ENV:ONT_BASE}/ontology.ttl [R=303,L]
-
-RewriteCond %{HTTP_ACCEPT} .+
-RewriteRule ^.*$ %{ENV:ONT_BASE}/406.html [R=406,L]
 
 # Default response
 # ---------------------------
