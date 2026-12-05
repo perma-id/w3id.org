@@ -38,6 +38,22 @@ RewriteCond %{HTTP_ACCEPT} \*/turtle
 RewriteRule ^$ https://raw.githubusercontent.com/FAIR-IMPACT/MOD/main/versions/3.4/mod-v3.4.ttl [R=303,L]
 
 
+# Old version IRIs whose archive folder has another name (1.4 -> 1.4.0, 1.2 -> 1.2.4)
+RewriteCond %{HTTP_ACCEPT} \*/\* [OR]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^1\.4$ https://raw.githubusercontent.com/FAIR-IMPACT/MOD/main/versions/1.4.0/mod-v1.4.0.owl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} \*/\* [OR]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^1\.2$ https://raw.githubusercontent.com/FAIR-IMPACT/MOD/main/versions/1.2.4/mod-v1.2.4.owl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} text/\* [OR]
+RewriteCond %{HTTP_ACCEPT} \*/turtle
+RewriteRule ^1\.4$ https://raw.githubusercontent.com/FAIR-IMPACT/MOD/main/versions/1.4.0/mod-v1.4.0.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} text/\* [OR]
+RewriteCond %{HTTP_ACCEPT} \*/turtle
+RewriteRule ^1\.2$ https://raw.githubusercontent.com/FAIR-IMPACT/MOD/main/versions/1.2.4/mod-v1.2.4.ttl [R=303,L]
+
 # Rewrite rules for any other version.
 # Commented out until HTML is supported for versions
 # RewriteCond %{HTTP_ACCEPT} !application/rdf\+xml.*(text/html|application/xhtml\+xml)
