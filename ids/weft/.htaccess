@@ -3,7 +3,9 @@
 # Permanent identifiers for Weft, a vocabulary for evidence-backed career graphs.
 #
 # https://w3id.org/weft is the ontology (terms are https://w3id.org/weft#used etc.),
-# https://w3id.org/weft/1.0 a specific version. Browsers get the HTML documentation;
+# https://w3id.org/weft/1.0 a specific version. https://w3id.org/weft/outcomes is the
+# Weft Outcomes module (terms are https://w3id.org/weft/outcomes#towards etc.), with its
+# own versions (/weft/outcomes/0.1). Browsers get the HTML documentation;
 # RDF clients get Turtle, JSON-LD, RDF/XML or N-Triples. Everything is hosted at
 # https://rishirajani.github.io/weft/
 #
@@ -32,6 +34,46 @@ RewriteCond %{HTTP_ACCEPT} application/n-triples
 RewriteRule ^$ https://rishirajani.github.io/weft/weft.nt [R=303,L]
 
 RewriteRule ^$ https://rishirajani.github.io/weft/ [R=303,L]
+
+# --- Weft Outcomes, a module: /weft/outcomes and /weft/outcomes/0.1 -------------
+# These come before the version rules below; neither set matches the other's paths.
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^outcomes/?$ https://rishirajani.github.io/weft/outcomes/outcomes.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^outcomes/?$ https://rishirajani.github.io/weft/outcomes/outcomes.jsonld [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^outcomes/?$ https://rishirajani.github.io/weft/outcomes/outcomes.rdf [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^outcomes/?$ https://rishirajani.github.io/weft/outcomes/outcomes.nt [R=303,L]
+
+RewriteRule ^outcomes/?$ https://rishirajani.github.io/weft/outcomes/ [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^outcomes/([0-9]+(\.[0-9]+)*)/?$ https://rishirajani.github.io/weft/outcomes/$1/outcomes.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^outcomes/([0-9]+(\.[0-9]+)*)/?$ https://rishirajani.github.io/weft/outcomes/$1/outcomes.jsonld [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^outcomes/([0-9]+(\.[0-9]+)*)/?$ https://rishirajani.github.io/weft/outcomes/$1/outcomes.rdf [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^outcomes/([0-9]+(\.[0-9]+)*)/?$ https://rishirajani.github.io/weft/outcomes/$1/outcomes.nt [R=303,L]
+
+RewriteRule ^outcomes/([0-9]+(\.[0-9]+)*)/?$ https://rishirajani.github.io/weft/outcomes/$1/ [R=303,L]
+
+RewriteRule ^outcomes/outcomes\.(ttl|jsonld|rdf|nt)$ https://rishirajani.github.io/weft/outcomes/outcomes.$1 [R=303,L]
+RewriteRule ^outcomes/([0-9]+(\.[0-9]+)*)/outcomes\.(ttl|jsonld|rdf|nt)$ https://rishirajani.github.io/weft/outcomes/$1/outcomes.$3 [R=303,L]
+# The shapes (shapes-private: the extra shapes for the private copy) and the example, for the
+# current version and for each version, which keeps its own.
+RewriteRule ^outcomes/(shapes|shapes-private)(\.ttl)?$ https://rishirajani.github.io/weft/outcomes/$1.ttl [R=303,L]
+RewriteRule ^outcomes/([0-9]+(\.[0-9]+)*)/(shapes|shapes-private)(\.ttl)?$ https://rishirajani.github.io/weft/outcomes/$1/$3.ttl [R=303,L]
+RewriteRule ^outcomes/examples/([a-z0-9-]+\.ttl)$ https://rishirajani.github.io/weft/outcomes/examples/$1 [R=303,L]
+RewriteRule ^outcomes/([0-9]+(\.[0-9]+)*)/examples/([a-z0-9-]+\.ttl)$ https://rishirajani.github.io/weft/outcomes/$1/examples/$3 [R=303,L]
 
 # --- A specific version, e.g. /weft/1.0 ----------------------------------------
 
