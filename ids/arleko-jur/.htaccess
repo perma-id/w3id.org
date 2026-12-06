@@ -5,7 +5,9 @@
 # https://w3id.org/arleko-jur                 current ontology IRI
 # https://w3id.org/arleko-jur/vocab           controlled vocabularies, defined in the same document
 # https://w3id.org/arleko-jur/1.0.1           version IRI of release 1.0.1
-# https://w3id.org/arleko-jur/shapes/1.0.1    SHACL profile of release 1.0.1
+# https://w3id.org/arleko-jur/shapes/1.0.1       SHACL profile of release 1.0.1
+# https://w3id.org/arleko-jur/alignments          alignments with AR-LEKO and AR-LEKO-PER
+# https://w3id.org/arleko-jur/alignments/1.0.1    alignments pinned to tag 1.0.1
 #
 # Browsers receive the HTML documentation on GitHub Pages.
 # RDF clients receive a serialization from jsDelivr, which serves Turtle,
@@ -20,6 +22,22 @@
 # GitHub username: ar-leko
 
 RewriteEngine on
+
+# --- alignments 1.0.1 -------------------------------------------------------
+
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} text/n3
+RewriteRule ^alignments/1\.0\.1/?$ https://cdn.jsdelivr.net/gh/ar-leko/ar-leko-jur-ontology@1.0.1/docs/alignments/arlekojur-alignments.ttl [R=303,L]
+
+RewriteRule ^alignments/1\.0\.1/?$ https://ar-leko.github.io/ar-leko-jur-ontology/alignments/ [R=303,L]
+
+# --- alignments, current ----------------------------------------------------
+
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} text/n3
+RewriteRule ^alignments/?$ https://cdn.jsdelivr.net/gh/ar-leko/ar-leko-jur-ontology@main/docs/alignments/arlekojur-alignments.ttl [R=303,L]
+
+RewriteRule ^alignments/?$ https://ar-leko.github.io/ar-leko-jur-ontology/alignments/ [R=303,L]
 
 # --- SHACL profile 1.0.1 ----------------------------------------------------
 
