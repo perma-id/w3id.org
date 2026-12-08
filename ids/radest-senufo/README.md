@@ -10,3 +10,8 @@ Senufo ontology from RADEST project - models Senufo cosmology, e.g. Porpianong n
 ## Redirects
 
 - `https://w3id.org/radest-senufo` -> `https://radest.top/ontology/senufo`
+
+## Contact
+
+- Radoslav Ganev, radoslav@radest.top,
+  GitHub: [@radoslav-1973](https://github.com/radoslav-1973)

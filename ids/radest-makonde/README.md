@@ -10,3 +10,7 @@ Makonde ontology from RADEST project - models Makonde ritual concepts, e.g. Anwa
 ## Redirects
 
 - `https://w3id.org/radest-makonde` -> `https://radest.top/ontology/makonde`
+## Contact
+
+- Radoslav Ganev, radoslav@radest.top,
+  GitHub: [@radoslav-1973](https://github.com/radoslav-1973)
