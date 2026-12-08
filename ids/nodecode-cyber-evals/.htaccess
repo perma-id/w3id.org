@@ -1,0 +1,22 @@
+# Persistent identifier for Nodecode Cyber v1 Paired Evaluation Dataset (CC BY 4.0)
+# Source: https://github.com/nodecode-ai/cyber-v1-evals
+# Maintainer: Foresight Labs (GitHub: ThomShark)
+
+Header set Access-Control-Allow-Origin *
+Options +FollowSymLinks
+RewriteEngine on
+
+# Direct JSON and JSON-LD downloads
+RewriteRule ^data\.json$ https://raw.githubusercontent.com/nodecode-ai/cyber-v1-evals/main/data/cyber-v1-benchmarks.json [R=302,L]
+RewriteRule ^data\.jsonld$ https://raw.githubusercontent.com/nodecode-ai/cyber-v1-evals/main/data/cyber-v1-benchmarks.jsonld [R=302,L]
+RewriteRule ^schema$ https://raw.githubusercontent.com/nodecode-ai/cyber-v1-evals/main/schema/benchmark.schema.json [R=302,L]
+
+# Content negotiation for JSON-LD and JSON clients
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^$ https://raw.githubusercontent.com/nodecode-ai/cyber-v1-evals/main/data/cyber-v1-benchmarks.jsonld [R=302,L]
+
+RewriteCond %{HTTP_ACCEPT} application/json
+RewriteRule ^$ https://raw.githubusercontent.com/nodecode-ai/cyber-v1-evals/main/data/cyber-v1-benchmarks.json [R=302,L]
+
+# Default human-readable landing page
+RewriteRule ^$ https://nodecode.ai/research/cyber-v1-benchmarks [R=302,L]
