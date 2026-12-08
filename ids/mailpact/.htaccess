@@ -1,0 +1,32 @@
+# # /mailpact/
+#
+# Mailpact is an open, royalty-free profile that lets AI agents send email
+# that people and other agents can trust. This space holds the IRIs of its
+# JSON-LD vocabulary, for example https://w3id.org/mailpact/ns/0.1
+#
+# Content is hosted at https://rektyrekt.github.io/mailpact-ns/
+# Source: https://github.com/rektyrekt/mailpact-ns
+#
+# ## Contact
+# This space is administered by:
+#
+# Rekt
+# GitHub username: rektyrekt
+
+RewriteEngine on
+
+# --- A specific vocabulary version, e.g. /mailpact/ns/0.1 ---------------
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json [OR]
+RewriteCond %{HTTP_ACCEPT} application/json
+RewriteRule ^ns/([0-9]+(\.[0-9]+)*)/?$ https://rektyrekt.github.io/mailpact-ns/$1/context.jsonld [R=303,L]
+
+RewriteRule ^ns/([0-9]+(\.[0-9]+)*)/?$ https://rektyrekt.github.io/mailpact-ns/$1/ [R=303,L]
+
+# --- Explicit file, e.g. /mailpact/ns/0.1/context.jsonld -----------------
+
+RewriteRule ^ns/([0-9]+(\.[0-9]+)*)/context\.jsonld$ https://rektyrekt.github.io/mailpact-ns/$1/context.jsonld [R=303,L]
+
+# --- Vocabulary home and project home --------------------------------------
+
+RewriteRule ^(ns/?)?$ https://rektyrekt.github.io/mailpact-ns/ [R=302,L]
