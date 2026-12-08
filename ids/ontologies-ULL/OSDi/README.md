@@ -14,10 +14,10 @@ Content negotiation is supported, so different representations (HTML documentati
 - `https://w3id.org/ontologies-ULL/OSDi` → Persistent IRI for the ontology  
   - **HTML**: Shown in web browsers (Widoco documentation).  
   - **Turtle / RDF/XML / JSON-LD**: Returned to semantic web clients via content negotiation.
-- `https://w3id.org/ontologies-ULL/OSDi/X.Y` → A specific version (e.g., `1.3`), with the same content negotiation.
-- `https://w3id.org/ontologies-ULL/OSDi/individuals/<name>` and `.../OSDi/X.Y/individuals/<name>` → The Turtle file of a set of individuals (e.g., `PBD`). Paths with the file name (`<name>.ttl`) also work.
-- `https://w3id.org/ontologies-ULL/OSDi/examples/<case>` and `.../OSDi/X.Y/examples/<case>` → A validation example (e.g., `evans1997-migraine`).
-  - **HTML**: Its description on GitHub (for `X.Y`, that of the release tag `vX.Y`).
+- `https://w3id.org/ontologies-ULL/OSDi/X.Y` or `.../OSDi/X.Y.Z` → A specific version (e.g., `1.3` or `1.3.1`), with the same content negotiation.
+- `https://w3id.org/ontologies-ULL/OSDi/individuals/<name>` and `.../OSDi/X.Y[.Z]/individuals/<name>` → The Turtle file of a set of individuals (e.g., `PBD`). Paths with the file name (`<name>.ttl`) also work.
+- `https://w3id.org/ontologies-ULL/OSDi/examples/<case>` and `.../OSDi/X.Y[.Z]/examples/<case>` → A validation example (e.g., `evans1997-migraine`).
+  - **HTML**: Its description on GitHub (for a version, that of its release tag, e.g., `v1.3.1`).
   - **Any other client**: Its ontology in Turtle.
   - The other files of an example are available at `.../examples/<case>/<file>`.
 
