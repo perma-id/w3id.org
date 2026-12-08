@@ -1,0 +1,22 @@
+# https://w3id.org/worldbibliotech/ : permanent identifiers for vocabularies of the World Library
+# (worldbibliotech.com).
+# Regenerative Knowledge Taxonomy (SKOS, CC0, by Antoine Lucas): https://w3id.org/worldbibliotech/taxonomy/
+# Each concept is https://w3id.org/worldbibliotech/taxonomy/<numeric id>. Data tools that ask for
+# Turtle get the SKOS file; everyone else gets the human-readable page. 303 = "see this document about it".
+RewriteEngine on
+
+# The namespace root: the taxonomy for now (302, since other vocabularies may join it)
+RewriteRule ^$ https://pondenterprise.com/taxonomy/ [R=302,L]
+
+# The whole taxonomy
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^taxonomy/?$ https://pondenterprise.com/taxonomy/ttl/taxonomy.ttl [R=303,L]
+RewriteRule ^taxonomy/?$ https://pondenterprise.com/taxonomy/ [R=303,L]
+
+# One concept, explicitly as Turtle
+RewriteRule ^taxonomy/([0-9]+)\.ttl$ https://pondenterprise.com/taxonomy/ttl/$1.ttl [R=303,L]
+
+# One concept, by content negotiation
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^taxonomy/([0-9]+)/?$ https://pondenterprise.com/taxonomy/ttl/$1.ttl [R=303,L]
+RewriteRule ^taxonomy/([0-9]+)/?$ https://pondenterprise.com/taxonomy/$1/ [R=303,L]
