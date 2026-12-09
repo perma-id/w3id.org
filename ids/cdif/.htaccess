@@ -78,8 +78,7 @@ SetEnvIf Request_URI ^.*$ DOC_DDDS=https://cross-domain-interoperability-framewo
 # repointed at Pages (or at the 2.0 tag) the moment 2.0 is merged and released.
 # raw serves text/plain; measured harmless for every CDIF consumer, which names
 # the format rather than sniffing it.
-# profile-provenance has never been released, and its first release will be
-# provenance/1.0 (below), so provenance/2.0 is deliberately absent.
+# profile-provenance has NO updates branch, so provenance/2.0 is deliberately absent.
 SetEnvIf Request_URI ^.*$ UPD_CORE=https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/profile-core/updates
 SetEnvIf Request_URI ^.*$ UPD_DISCOVERY=https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/profile-discovery/updates
 SetEnvIf Request_URI ^.*$ UPD_DATADESC=https://raw.githubusercontent.com/Cross-Domain-Interoperability-Framework/profile-datadescription/updates
@@ -150,7 +149,7 @@ SetEnvIf Request_URI ^.*$ MBB_XAS_1_0_TREE=https://github.com/Cross-Domain-Inter
 #   data_description/1.1 → profile-datadescription
 #   data_structure/1.1  → profile-datastructure
 #   manifest/1.1        → profile-manifest
-#   provenance/1.0      → profile-provenance
+#   provenance/1.1      → profile-provenance
 #   provenance/activityType[/<concept>] → profile-provenance vocabularies/ (SKOS, deprecated v0.1)
 #   concepts/provenance/activity[/<concept>] → profile-provenance vocabularies/ (SKOS, CDIF activities)
 #   concepts/GSBPM-5.2/activity[/<concept>]  → profile-provenance vocabularies/ (SKOS, GSBPM 5.2)
@@ -226,11 +225,11 @@ RewriteRule ^manifest/1\.1/resolved/?$ %{ENV:PROFILE_MANIFEST}/cdifManifestStruc
 RewriteRule ^manifest/1\.1/shacl/?$    %{ENV:PROFILE_MANIFEST}/manifestRules.shacl [R=303,L]
 RewriteRule ^manifest/1\.1/guide/?$    %{ENV:PROFILE_MANIFEST}/CDIFManifestImplementationGuide.html [R=303,L]
 
-# --- provenance/1.0 sub-paths → profile-provenance ---
-RewriteRule ^provenance/1\.0/schema/?$   %{ENV:PROFILE_PROV}/cdifProvenanceStructuredSchema.json [R=303,L]
-RewriteRule ^provenance/1\.0/resolved/?$ %{ENV:PROFILE_PROV}/cdifProvenanceStructuredSchema.json [R=303,L]
-RewriteRule ^provenance/1\.0/shacl/?$    %{ENV:PROFILE_PROV}/provenanceRules.shacl [R=303,L]
-RewriteRule ^provenance/1\.0/guide/?$    %{ENV:PROFILE_PROV}/CDIFProvenanceImplementationGuide.html [R=303,L]
+# --- provenance/1.1 sub-paths → profile-provenance ---
+RewriteRule ^provenance/1\.1/schema/?$   %{ENV:PROFILE_PROV}/cdifProvenanceStructuredSchema.json [R=303,L]
+RewriteRule ^provenance/1\.1/resolved/?$ %{ENV:PROFILE_PROV}/cdifProvenanceStructuredSchema.json [R=303,L]
+RewriteRule ^provenance/1\.1/shacl/?$    %{ENV:PROFILE_PROV}/provenanceRules.shacl [R=303,L]
+RewriteRule ^provenance/1\.1/guide/?$    %{ENV:PROFILE_PROV}/CDIFProvenanceImplementationGuide.html [R=303,L]
 
 # --- conceptscheme/1.1 sub-paths → profile-conceptscheme ---
 RewriteRule ^conceptscheme/1\.1/schema/?$   %{ENV:PROFILE_CS}/cdifConceptSchemeStructuredSchema.json [R=303,L]
@@ -533,13 +532,13 @@ RewriteCond %{HTTP_ACCEPT} text/turtle
 RewriteRule ^manifest/1\.1/?$ %{ENV:PROFILE_MANIFEST}/manifestRules.shacl [R=303,L]
 RewriteRule ^manifest/1\.1/?$ %{ENV:PROFILE_MANIFEST}/CDIFManifestImplementationGuide.html [R=303,L]
 
-# --- provenance/1.0 → profile-provenance ---
+# --- provenance/1.1 → profile-provenance ---
 RewriteCond %{HTTP_ACCEPT} application/schema\+json [OR]
 RewriteCond %{HTTP_ACCEPT} application/json
-RewriteRule ^provenance/1\.0/?$ %{ENV:PROFILE_PROV}/cdifProvenanceStructuredSchema.json [R=303,L]
+RewriteRule ^provenance/1\.1/?$ %{ENV:PROFILE_PROV}/cdifProvenanceStructuredSchema.json [R=303,L]
 RewriteCond %{HTTP_ACCEPT} text/turtle
-RewriteRule ^provenance/1\.0/?$ %{ENV:PROFILE_PROV}/provenanceRules.shacl [R=303,L]
-RewriteRule ^provenance/1\.0/?$ %{ENV:PROFILE_PROV}/CDIFProvenanceImplementationGuide.html [R=303,L]
+RewriteRule ^provenance/1\.1/?$ %{ENV:PROFILE_PROV}/provenanceRules.shacl [R=303,L]
+RewriteRule ^provenance/1\.1/?$ %{ENV:PROFILE_PROV}/CDIFProvenanceImplementationGuide.html [R=303,L]
 
 # --- provenance/activityType → profile-provenance vocabularies/ (SKOS concept scheme) ---
 # Scheme IRI: the whole vocabulary as Turtle or JSON-LD, else its HTML page.
@@ -1116,8 +1115,8 @@ RewriteRule ^data_structure/(schema|resolved|shacl|guide)/?$  /cdif/data_structu
 RewriteRule ^manifest/?$                                /cdif/manifest/1.1/ [R=302,L]
 RewriteRule ^manifest/(schema|resolved|shacl|guide)/?$  /cdif/manifest/1.1/$1 [R=302,L]
 
-RewriteRule ^provenance/?$                                /cdif/provenance/1.0/ [R=302,L]
-RewriteRule ^provenance/(schema|resolved|shacl|guide)/?$  /cdif/provenance/1.0/$1 [R=302,L]
+RewriteRule ^provenance/?$                                /cdif/provenance/1.1/ [R=302,L]
+RewriteRule ^provenance/(schema|resolved|shacl|guide)/?$  /cdif/provenance/1.1/$1 [R=302,L]
 
 RewriteRule ^conceptscheme/?$                                /cdif/conceptscheme/1.1/ [R=302,L]
 RewriteRule ^conceptscheme/(schema|resolved|shacl|guide)/?$  /cdif/conceptscheme/1.1/$1 [R=302,L]
