@@ -21,10 +21,10 @@ The ontology covers the following key features:
 
 ## Contact
 
-Beyza Cinar<br>
-Email: cinarb@hsu-hh.de<br>
-GitHub: https://github.com/Beyza-Cinar<br>
-ORCID: https://orcid.org/0009-0006-3617-0134
+- Beyza Cinar
+- Email: cinarb@hsu-hh.de
+- GitHub: https://github.com/Beyza-Cinar
+- ORCID: https://orcid.org/0009-0006-3617-0134
 
 ## Documentation
 
@@ -45,7 +45,6 @@ If you are using a BiBTex-file, you can copy the following:
 ```
 
 ```
-
 
 ## License
 All resources are licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International.
