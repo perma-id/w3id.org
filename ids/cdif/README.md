@@ -21,7 +21,7 @@ CDIF specification components have persistent conformance URIs that metadata rec
 | `https://w3id.org/cdif/data_description/1.1/` | CDIF Data Description |
 | `https://w3id.org/cdif/data_structure/1.1/` | CDIF Data Structure |
 | `https://w3id.org/cdif/manifest/1.1/` | CDIF Manifest (archive distribution) |
-| `https://w3id.org/cdif/provenance/1.0/` | CDIF Provenance |
+| `https://w3id.org/cdif/provenance/1.1/` | CDIF Provenance |
 | `https://w3id.org/cdif/conceptscheme/1.1/` | CDIF Concept Scheme |
 | `https://w3id.org/cdif/codelist/1.1/` | CDIF Codelist |
 | `https://w3id.org/cdif/niaid/1.0/` | CDIF NIAID (NIAID Data Discovery Portal records) |
