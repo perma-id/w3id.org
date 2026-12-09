@@ -8,7 +8,7 @@ Developed in alignment with the FAIR principles (Findability, Accessibility, Int
 
 ## Key Features
 
-PeDia transforms tabular clinical trial data into a structured semantic representation consisting of classes, object properties, datatype properties, and named individuals. The ontology comprises 182 classes, 367 object properties, and 360 datatype properties, organized into a logical structure that represents clinical, demographic, technological, and study-related information. 
+PeDia transforms tabular clinical trial data into a structured semantic representation consisting of classes, object properties, datatype properties, and named individuals. The ontology comprises 182 classes, 367 object properties, and 360 datatype properties, organized into a logical structure that represents clinical, demographic, technological, and study-related information.
 
 The ontology covers the following key features:
 
