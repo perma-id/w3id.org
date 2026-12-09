@@ -6,6 +6,6 @@ LEO is an OWL ontology for the structured description of Large Language Model (L
 
 **Repository:** https://github.com/daan-ds/LEO
 
-**Maintainer:** Daan Di Scala
+**Maintainer:** Daan Di Scala ([@daan-ds](https://github.com/daan-ds/LEO))
 
 **Organisation:** TNO
