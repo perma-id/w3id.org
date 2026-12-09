@@ -1,4 +1,4 @@
-# Turn off MultiViews 
+# Turn off MultiViews
 Options -MultiViews
 
 # Directive to ensure *.rdf files served as appropriate content type,
@@ -34,7 +34,7 @@ RewriteRule ^$ https://raw.githubusercontent.com/FAIR-IMPACT/MOD/main/versions/3
 # Rewrite rule to serve TTL content from the vocabulary URI if requested
 RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
 RewriteCond %{HTTP_ACCEPT} text/\* [OR]
-RewriteCond %{HTTP_ACCEPT} \*/turtle 
+RewriteCond %{HTTP_ACCEPT} \*/turtle
 RewriteRule ^$ https://raw.githubusercontent.com/FAIR-IMPACT/MOD/main/versions/3.4/mod-v3.4.ttl [R=303,L]
 
 
@@ -78,14 +78,12 @@ RewriteRule ^(.+)$ https://raw.githubusercontent.com/FAIR-IMPACT/MOD/main/versio
 # Rewrite rule to serve TTL content from the vocabulary URI if requested
 RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
 RewriteCond %{HTTP_ACCEPT} text/\* [OR]
-RewriteCond %{HTTP_ACCEPT} \*/turtle 
+RewriteCond %{HTTP_ACCEPT} \*/turtle
 RewriteRule ^(.+)$ https://raw.githubusercontent.com/FAIR-IMPACT/MOD/main/versions/$1/mod-v$1.ttl [R=303,L]
 
-
-
-RewriteCond %{HTTP_ACCEPT} .+
-RewriteRule ^(.*)$ https://www.isibang.ac.in/ns/mod/406.html [R=406,L]
 # Default response
 # ---------------------------
 # Rewrite rule to serve the TTL content from the vocabulary URI by default
 RewriteRule ^$ https://raw.githubusercontent.com/FAIR-IMPACT/MOD/main/versions/3.4/mod-v3.4.ttl [R=303,L]
+# Any other path or format: the HTML documentation
+RewriteRule ^.+$ https://fair-impact.github.io/MOD/index-en.html [R=303,L]
