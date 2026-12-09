@@ -1,15 +1,35 @@
 # w3id.org/kcro — KCRO: Kubernetes Cybersecurity Research Ontology
 # Maintainer: A. Dorneanu (see README.md)
+# Documentation and serialisations are served by GitHub Pages from the docs/
+# folder of https://github.com/endaibos/KCRO
 
 Options +FollowSymLinks
 RewriteEngine on
 
-# Machine-readable: RDF accept headers get the Turtle file directly
+# Version IRIs, e.g. https://w3id.org/kcro/0.5.0: the files of that release
 RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
-RewriteCond %{HTTP_ACCEPT} application/x-turtle [OR]
-RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [OR]
+RewriteCond %{HTTP_ACCEPT} application/x-turtle
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://endaibos.github.io/KCRO/$1/kcro.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://endaibos.github.io/KCRO/$1/kcro.owl [R=303,L]
 RewriteCond %{HTTP_ACCEPT} application/ld\+json
-RewriteRule ^$ https://raw.githubusercontent.com/endaibos/KCRO/main/kcro.ttl [R=303,L]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://endaibos.github.io/KCRO/$1/kcro.jsonld [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://endaibos.github.io/KCRO/$1/kcro.nt [R=303,L]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://endaibos.github.io/KCRO/$1/ [R=303,L]
 
-# Everything else: the repository page
-RewriteRule ^$ https://github.com/endaibos/KCRO [R=303,L]
+# The ontology, https://w3id.org/kcro (terms are hash IRIs, kcro#Pod):
+# the requested serialisation, otherwise the HTML documentation
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/x-turtle
+RewriteRule ^$ https://endaibos.github.io/KCRO/kcro.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^$ https://endaibos.github.io/KCRO/kcro.owl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^$ https://endaibos.github.io/KCRO/kcro.jsonld [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^$ https://endaibos.github.io/KCRO/kcro.nt [R=303,L]
+RewriteRule ^$ https://endaibos.github.io/KCRO/ [R=303,L]
+
+# Direct links to a serialisation, e.g. https://w3id.org/kcro/kcro.ttl
+RewriteRule ^(kcro\.(ttl|owl|jsonld|nt))$ https://endaibos.github.io/KCRO/$1 [R=303,L]
