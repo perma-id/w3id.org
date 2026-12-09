@@ -1,0 +1,10 @@
+Options -MultiViews
+AddType text/turtle .ttl
+
+RewriteEngine On
+
+# Content negotiation: Turtle clients get the ontology file,
+# everyone else gets the project page.
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^$ https://raw.githubusercontent.com/Sangeeth-Talluri/agent-net-kg/v0.1.0/ontology.ttl [R=303,L]
+RewriteRule ^$ https://github.com/Sangeeth-Talluri/agent-net-kg [R=303,L]
