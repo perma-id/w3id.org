@@ -2,4 +2,28 @@
 # GitHub username: marmit92
 
 RewriteEngine On
-RewriteRule ^$ https://raw.githubusercontent.com/marmit92/ontoaif/main/OntoAIF.ttl [R=303,L]
+
+# Content negotiation for the ontology IRI https://w3id.org/ontoaif/
+# The targets are the documentation and serialisations generated with WIDOCO
+# and served by GitHub Pages with the correct media types.
+
+# RDF clients get the serialisation they ask for.
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^$ https://marmit92.github.io/ontoaif/ontology.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^$ https://marmit92.github.io/ontoaif/ontology.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^$ https://marmit92.github.io/ontoaif/ontology.jsonld [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^$ https://marmit92.github.io/ontoaif/ontology.nt [R=303,L]
+
+# Browsers get the HTML documentation.
+RewriteCond %{HTTP_ACCEPT} text/html [OR]
+RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml
+RewriteRule ^$ https://marmit92.github.io/ontoaif/index-en.html [R=303,L]
+
+# Everything else (no Accept header, */*, other types) gets Turtle, as before.
+RewriteRule ^$ https://marmit92.github.io/ontoaif/ontology.ttl [R=303,L]
