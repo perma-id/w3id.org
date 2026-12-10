@@ -24,6 +24,7 @@
 **RML FNML**
 * https://w3id.org/rml/fnml
 * https://w3id.org/rml/fnml/spec
+* https://w3id.org/rml/fn and its terms, such as https://w3id.org/rml/fn/equals (the functions, as FnO descriptions)
 * https://w3id.org/rml/ReturnMap
 * https://w3id.org/rml/Execution
 * https://w3id.org/rml/Input
@@ -43,7 +44,7 @@
 * https://w3id.org/rml/Source
 * https://w3id.org/rml/Target
 
-## Contacts: 
+## Contacts:
 * Pano Maria <pano@skemu.com> @pmaria (RML CORE)
 * Frank Michel <franck.michel@inria.fr> @frmichel (RML CC)
 * Christophe Debruyne <christophe.debruyne@gmail.com> @chrdebru (RML CC)
