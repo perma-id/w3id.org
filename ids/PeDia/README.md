@@ -2,7 +2,7 @@
 
 [![Format](https://img.shields.io/badge/Format-JSON_LD-blue.svg)](https://beyza-cinar.github.io/PeDia/documentation/ontology.jsonld) [![Format](https://img.shields.io/badge/Format-RDF/XML-blue.svg)](https://beyza-cinar.github.io/PeDia/documentation/ontology.owl) [![Format](https://img.shields.io/badge/Format-N_Triples-blue.svg)](https://beyza-cinar.github.io/PeDia/documentation/ontology.nt) [![Format](https://img.shields.io/badge/Format-TTL-blue.svg)](https://beyza-cinar.github.io/PeDia/documentation/ontology.ttl)
 
-PeDia is a domain-specific ontology representing clinical trial data of children with Type 1 Diabetes (T1D). The ontology was developed from two clinical trial databases, PEDAP and SENCE, which comprised 61 source tables, harmonized into 33 canonical tables. It incorporates semantic mappings to established biomedical terminologies, including SNOMED CT, the National Cancer Institute Thesaurus (NCIt), and LOINC.
+PeDia is a domain-specific ontology representing clinical trial data of children with Type 1 Diabetes (T1D). The ontology was developed from two clinical trial databases, PEDAP and SENCE, which comprised 61 source tables, harmonized into 33 canonical tables. It incorporates semantic mappings to established biomedical terminologies including SNOMED CT, the National Cancer Institute Thesaurus (NCIt), and LOINC.
 
 Developed in alignment with the FAIR principles (Findability, Accessibility, Interoperability, and Reusability), PeDia captures the semantics of heterogeneous tabular data and provides an extensible framework for integrating future clinical studies through ontology-based annotations and traceable mappings to canonical data sources.
 
