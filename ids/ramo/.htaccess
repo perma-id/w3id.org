@@ -1,0 +1,20 @@
+# # /ramo/
+# Persistent IRIs for the Resource Access Management Ontology (RAMO).
+#
+# ## Contact
+# GitHub username: Angatar
+
+RewriteEngine on
+Header always merge Vary Accept
+
+# Explicit Turtle requests for the ontology and its terms.
+RewriteCond %{HTTP_ACCEPT} (?:^|,)[[:space:]]*text/turtle(?![^,]*;[[:space:]]*q=0(?:\.0{0,3})?[[:space:]]*(?:[;,]|$))[[:space:]]*(?:[;,]|$) [NC]
+RewriteRule ^(?:[A-Za-z][A-Za-z0-9]*)?$ https://isidore-ii.github.io/ramo-ontology/downloads/ramo.owl.ttl [R=303,L]
+
+# HTML is the default for the namespace and each documented term.
+RewriteRule ^$ https://isidore-ii.github.io/ramo-ontology/ [R=303,L]
+RewriteRule ^(AccessChannel|AccessDecision|AccessEvaluation|AccessProvision|AccessRequest|Agreement|CostComponent|CriterionAssessment|Decision|EvaluationPanel|FundingDecision|Message|Output|ProjectContext|ProviderFeedback|RequestedItem|Revision|UserFeedback|UserProfile)$ https://isidore-ii.github.io/ramo-ontology/classes/$1.html [R=303,L]
+RewriteRule ^(accessChannel|accessRequest|actualCostLine|actualPeriod|agreement|agreementDocument|agreementPeriod|agreementType|amount|amountAwarded|amountPayable|applicationMotivation|assignedFundingSource|assignedProvider|attachment|basedOnDecision|basedOnEvaluation|billedItemOrProvision|billedParty|body|booleanResult|changeSummary|channelType|conclusion|conclusionMethod|conclusionMethodText|conclusionText|consideredVersion|considersCriterion|contactPerson|content|costBasis|costComponent|costType|coveredRecord|criterionAssessment|criterionLabelAndDefinition|decisionCondition|deliveredOutput|effectiveDate|endpointURL|estimatedCost|estimatedCostLine|evaluates|evaluationPanel|evidenceConsidered|exchangeProfile|externalApprovalReference|externalReferenceIRI|externalReferenceRecord|feedbackTarget|file|finalCost|finalCostLine|fulfilledItem|fundedAmount|fundingFallback|fundingRequested|fundingSource|fundingSourceUnderReview|informedByEvaluation|intendedUse|intendedUseDetails|interfaceDescription|invoice|issuedBy|issuer|materialConcerned|materialDescription|member|message|modifiedBy|numericResult|offerDescriptionAtSubmission|offerVersionAtSubmission|operatedBy|otherCoveredObject|outcome|parentRequest|participatingOrganisation|preferredFundingSource|preferredPeriod|preservedState|projectContext|projectFunding|projectLead|projectPeriod|proofOfDelivery|provider|providerFeedback|qualificationDocument|qualificationHolder|quantity|quotation|rationale|receivingParty|recipient|recordedAt|referenceIssuer|relatedPublication|requestSpecificRequirement|requestedItem|requestedResource|researcherStatus|responseFormat|responseGuidance|responsibleAgent|resultingPublication|reviewAuthor|reviewDate|revisionHistory|scientificBackground|scope|sender|sentAt|specificNeed|status|subRequest|supplyingParty|templateUsed|userAccount|userProfile|validityPeriod)$ https://isidore-ii.github.io/ramo-ontology/slots/$1.html [R=303,L]
+RewriteRule ^(FundingFallbackChoice|continueWithoutFunding|withdrawIfNotFunded)$ https://isidore-ii.github.io/ramo-ontology/enums/FundingFallbackChoice.html [R=303,L]
+RewriteRule ^(KnownAccessChannelType|orderingAPI)$ https://isidore-ii.github.io/ramo-ontology/enums/KnownAccessChannelType.html [R=303,L]
+RewriteRule ^(ManagedAccountState|active|blocked)$ https://isidore-ii.github.io/ramo-ontology/enums/ManagedAccountState.html [R=303,L]
