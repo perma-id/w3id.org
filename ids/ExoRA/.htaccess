@@ -1,0 +1,20 @@
+RewriteEngine on
+
+# RDF/XML
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^$ https://github.com/davide1797/ExoRA/ontology/exora.rdf [R=303,L]
+
+# Turtle
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^$ https://github.com/davide1797/ExoRA/ontology/exora.ttl [R=303,L]
+
+# Browsers get the HTML documentation
+RewriteCond %{HTTP_ACCEPT} text/html [OR]
+RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml
+RewriteRule ^$ https://github.com/davide1797/ExoRA/index.html [R=303,L]
+
+# Default: Turtle
+RewriteRule ^$ https://github.com/davide1797/ExoRA/ontology/exora.ttl [R=303,L]
+
+# Shapes (optional)
+RewriteRule ^shapes$ https://github.com/davide1797/ExoRA/shapes/exora_shapes.ttl [R=303,L]
