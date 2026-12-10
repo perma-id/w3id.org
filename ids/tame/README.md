@@ -1,7 +1,7 @@
 # TAME
 
 Permanent identifiers for TAME (Tamper-resistant, Auditable, Model-independent
-Enforcement of agent contracts): contract-based, ontology-grounded and verifiable
+Enforcement of agent contracts): contract-based, ontology-grounded, and verifiable
 governance of LLM agents.
 
 | Identifier | Resolves to |
