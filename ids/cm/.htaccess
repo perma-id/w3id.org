@@ -1,0 +1,36 @@
+# https://w3id.org/cm/ redirects to https://corpus-monodicum.github.io/dataset/
+#
+# ## Contact
+# This space is administered by:
+#
+# Tim Eipert
+# timeipert at gmail.com
+# GitHub username: timeipert
+
+RewriteEngine on
+Header always append Vary Accept
+
+RewriteRule ^s/(.+)\.(ttl|jsonld)$ https://corpus-monodicum.github.io/dataset/sources/$1/$1.$2 [R=302,L]
+RewriteRule ^([^/]+)\.(ttl|jsonld|mei)$ https://corpus-monodicum.github.io/dataset/d/$1/$1.$2 [R=302,L]
+
+RewriteCond %{HTTP_ACCEPT} !text/html [NC]
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^([^/]+)$ https://corpus-monodicum.github.io/dataset/d/$1/$1.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} !text/html [NC]
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^s/(.+)$ https://corpus-monodicum.github.io/dataset/sources/$1/$1.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} !text/html [NC]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json [NC]
+RewriteRule ^([^/]+)$ https://corpus-monodicum.github.io/dataset/d/$1/$1.jsonld [R=303,L]
+RewriteCond %{HTTP_ACCEPT} !text/html [NC]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json [NC]
+RewriteRule ^s/(.+)$ https://corpus-monodicum.github.io/dataset/sources/$1/$1.jsonld [R=303,L]
+RewriteCond %{HTTP_ACCEPT} !text/html [NC]
+RewriteCond %{HTTP_ACCEPT} application/mei\+xml [NC]
+RewriteRule ^([^/]+)$ https://corpus-monodicum.github.io/dataset/d/$1/$1.mei [R=303,L]
+
+RewriteRule ^s/(.+)$ https://corpus-monodicum.github.io/dataset/sources/$1/ [R=302,L]
+RewriteRule ^(.+)/viewer$ https://corpus-monodicum.github.io/dataset/d/$1/viewer/ [R=302,L]
+RewriteRule ^(.+)/dataset$ https://corpus-monodicum.github.io/dataset/d/$1/dataset/ [R=302,L]
+RewriteRule ^([^/]+)$ https://corpus-monodicum.github.io/dataset/d/$1/ [R=302,L]
+RewriteRule ^$ https://corpus-monodicum.github.io/dataset/ [R=302,L]
