@@ -23,6 +23,9 @@ COPY conf/httpd.conf conf/w3id.conf /usr/local/apache2/conf/
 # being mounted in order to parse.
 RUN httpd -t
 
+RUN useradd -U -u 1000 appuser && chown -R 1000:1000 /usr/local/apache2
+USER 1000
+
 EXPOSE 80
 
 # NOT FOR PRODUCTION. This image serves plain HTTP, has no TLS, and expects
