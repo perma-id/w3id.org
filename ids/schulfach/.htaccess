@@ -1,15 +1,19 @@
 # .htaccess for schulfach ontology
 RewriteEngine On
 
-SetEnvIf Request_URI ^/schulfach$ ONT_BASE=https://fwu-de.github.io/schulfach-ontologie
-SetEnvIf Request_URI ^/schulfach(.*)$ ONT_ANCHOR=$1 ONT_BASE=https://fwu-de.github.io/schulfach-ontologie
-SetEnvIf Request_URI ^/schulfach(\d+\.\d+\.\d+)$ ONT_VERSION=/$1 ONT_BASE=https://fwu-de.github.io/schulfach-ontologie 
-SetEnvIf Request_URI ^/schulfach/(\d+\.\d+\.\d+)/(.*)$ ONT_VERSION=/$1 ONT_ANCHOR=$2 ONT_BASE=https://fwu-de.github.io/schulfach-ontologie
+# Default: latest version, no anchor
+SetEnvIf Request_URI ^/schulfach ONT_BASE=https://fwu-de.github.io/schulfach-ontologie
+# Term IRI: /schulfach/BB_0000001 -> anchor BB_0000001
+SetEnvIf Request_URI ^/schulfach/([^/]+)$ ONT_ANCHOR=$1
+# Version IRI: /schulfach/1.0.2 -> folder /1.0.2, no anchor
+SetEnvIf Request_URI ^/schulfach/(\d+\.\d+\.\d+)$ ONT_VERSION=/$1 !ONT_ANCHOR
+# Versioned term IRI: /schulfach/1.0.2/BB_0000001 -> folder /1.0.2, anchor BB_0000001
+SetEnvIf Request_URI ^/schulfach/(\d+\.\d+\.\d+)/(.*)$ ONT_VERSION=/$1 ONT_ANCHOR=$2
 
 # Rewrite rule to serve HTML content from the vocabulary URI if requested
 RewriteCond %{HTTP_ACCEPT} !application/rdf\+xml.*(text/html|application/xhtml\+xml)
 RewriteCond %{HTTP_ACCEPT} text/html [OR]
-RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml 
+RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml
 RewriteRule ^(.*)$ %{ENV:ONT_BASE}%{ENV:ONT_VERSION}/index-en.html#%{ENV:ONT_ANCHOR} [R=303,L,NE]
 
 # Rewrite rule to serve JSON-LD content from the vocabulary URI if requested
@@ -31,10 +35,7 @@ RewriteCond %{HTTP_ACCEPT} text/\* [OR]
 RewriteCond %{HTTP_ACCEPT} \*/turtle
 RewriteRule ^(.*)$ %{ENV:ONT_BASE}%{ENV:ONT_VERSION}/ontology.ttl [R=303,L]
 
-RewriteCond %{HTTP_ACCEPT} .+
-RewriteRule ^.*$ %{ENV:ONT_BASE}%{ENV:ONT_VERSION}/406.html [R=406,L]
-
 # Default response
 # ---------------------------
-# Rewrite rule to serve the RDF/XML content from the vocabulary URI by default
-RewriteRule ^(.*)$ %{ENV:ONT_BASE}%{ENV:ONT_VERSION}/base_ontology.rdf [R=303,L]
+# Anything else, including requests without an Accept header, gets the documentation
+RewriteRule ^(.*)$ %{ENV:ONT_BASE}%{ENV:ONT_VERSION}/index-en.html#%{ENV:ONT_ANCHOR} [R=303,L,NE]

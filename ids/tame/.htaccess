@@ -1,0 +1,26 @@
+# w3id.org/tame: permanent identifiers of the TAME project
+# (contract-based, ontology-grounded and verifiable governance of LLM agents).
+#
+#   https://w3id.org/tame/aco#       Agent Contract Ontology (ACO), namespace
+#   https://w3id.org/tame/aco/0.6    ACO version 0.6 (owl:versionIRI); any
+#                                    released version X.Y resolves to tag vX.Y
+#   https://w3id.org/tame/aco-shapes SHACL shapes for ACO contracts
+#
+# Source: https://github.com/YannisTzitzikas/tame-agents
+# The files are served from GitHub as raw Turtle. The targets can be changed
+# later without changing any ACO IRI.
+
+Options +FollowSymLinks
+RewriteEngine on
+
+# ---------------------------------------------------------------- ACO
+RewriteRule ^aco(\.ttl)?/?$ https://raw.githubusercontent.com/YannisTzitzikas/tame-agents/main/poc/poc/ontology/aco.ttl [R=303,L]
+
+# Versioned IRIs, pinned to release tags (e.g. tag v0.6 in the source repository).
+RewriteRule ^aco/([0-9]+\.[0-9]+)/?$ https://raw.githubusercontent.com/YannisTzitzikas/tame-agents/v$1/poc/poc/ontology/aco.ttl [R=303,L]
+
+# ---------------------------------------------------------------- SHACL shapes
+RewriteRule ^aco-shapes(\.ttl)?/?$ https://raw.githubusercontent.com/YannisTzitzikas/tame-agents/main/poc/poc/ontology/aco-shapes.ttl [R=303,L]
+
+# ---------------------------------------------------------------- project page
+RewriteRule ^$ https://github.com/YannisTzitzikas/tame-agents [R=302,L]
