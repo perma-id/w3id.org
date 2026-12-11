@@ -68,10 +68,11 @@ RewriteRule ^outcomes/([0-9]+(\.[0-9]+)*)/?$ https://rishirajani.github.io/weft/
 
 RewriteRule ^outcomes/outcomes\.(ttl|jsonld|rdf|nt)$ https://rishirajani.github.io/weft/outcomes/outcomes.$1 [R=303,L]
 RewriteRule ^outcomes/([0-9]+(\.[0-9]+)*)/outcomes\.(ttl|jsonld|rdf|nt)$ https://rishirajani.github.io/weft/outcomes/$1/outcomes.$3 [R=303,L]
-# The shapes (shapes-private: the extra shapes for the private copy) and the example, for the
+# The shapes (shapes-private and shapes-public: the extra shapes for the private and the
+# published copy) and the example, for the
 # current version and for each version, which keeps its own.
-RewriteRule ^outcomes/(shapes|shapes-private)(\.ttl)?$ https://rishirajani.github.io/weft/outcomes/$1.ttl [R=303,L]
-RewriteRule ^outcomes/([0-9]+(\.[0-9]+)*)/(shapes|shapes-private)(\.ttl)?$ https://rishirajani.github.io/weft/outcomes/$1/$3.ttl [R=303,L]
+RewriteRule ^outcomes/(shapes|shapes-private|shapes-public)(\.ttl)?$ https://rishirajani.github.io/weft/outcomes/$1.ttl [R=303,L]
+RewriteRule ^outcomes/([0-9]+(\.[0-9]+)*)/(shapes|shapes-private|shapes-public)(\.ttl)?$ https://rishirajani.github.io/weft/outcomes/$1/$3.ttl [R=303,L]
 RewriteRule ^outcomes/examples/([a-z0-9-]+\.ttl)$ https://rishirajani.github.io/weft/outcomes/examples/$1 [R=303,L]
 RewriteRule ^outcomes/([0-9]+(\.[0-9]+)*)/examples/([a-z0-9-]+\.ttl)$ https://rishirajani.github.io/weft/outcomes/$1/examples/$3 [R=303,L]
 
@@ -99,6 +100,8 @@ RewriteRule ^([0-9]+(\.[0-9]+)*)/weft\.(ttl|jsonld|rdf|nt)$ https://rishirajani.
 # The JSON-LD context (fetched by JSON-LD processors) and the SHACL shapes.
 RewriteRule ^context(\.jsonld)?$ https://rishirajani.github.io/weft/context.jsonld [R=303,L]
 RewriteRule ^shapes(\.ttl)?$ https://rishirajani.github.io/weft/shapes.ttl [R=303,L]
+RewriteRule ^([0-9]+(\.[0-9]+)*)/shapes(\.ttl)?$ https://rishirajani.github.io/weft/$1/shapes.ttl [R=303,L]
 
 # The example.
 RewriteRule ^examples/([a-z0-9-]+\.ttl)$ https://rishirajani.github.io/weft/examples/$1 [R=303,L]
+RewriteRule ^([0-9]+(\.[0-9]+)*)/examples/([a-z0-9-]+\.ttl)$ https://rishirajani.github.io/weft/$1/examples/$3 [R=303,L]
