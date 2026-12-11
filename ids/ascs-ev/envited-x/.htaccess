@@ -13,7 +13,7 @@ RewriteEngine on
 
 # =============================================================================
 # ENVITED-X Simulation Asset Ontologies - Static GitHub Pages resolution
-# Pattern: /ascs-ev/envited-x/{ontology}/{version}[/][shapes|context]
+# Pattern: /ascs-ev/envited-x/{ontology}/{version}[/][shapes|context|schema]
 #   {version} is v{major} (v6) or a SemVer form v{major}.{minor}.{patch}[-{pre}]
 #   (v1.1.0-alpha); "latest" is also accepted.
 # Target:  ascs-ev.github.io/ontology-management-base/w3id/ascs-ev/envited-x/...
@@ -64,6 +64,16 @@ RewriteRule ^([^/]+)/(v[0-9]+(?:\.[0-9]+){0,2}(?:-[0-9A-Za-z.-]+)?|latest)/conte
 
 # Bare context (no version) → latest
 RewriteRule ^([^/]+)/context/?$ https://ascs-ev.github.io/ontology-management-base/w3id/ascs-ev/envited-x/$1/latest/context.jsonld [R=303,L]
+
+# --- Schema sub-path (direct URL for JSON Schema $id / $ref references) ---
+# JSON Schema validators fetch schema URLs with a plain GET (no Accept header),
+# so these rules have no content-negotiation guard.
+
+# Versioned JSON Schema
+RewriteRule ^([^/]+)/(v[0-9]+(?:\.[0-9]+){0,2}(?:-[0-9A-Za-z.-]+)?|latest)/schema/?$ https://ascs-ev.github.io/ontology-management-base/w3id/ascs-ev/envited-x/$1/$2/schema.json [R=303,L]
+
+# Bare JSON Schema (no version) → latest
+RewriteRule ^([^/]+)/schema/?$ https://ascs-ev.github.io/ontology-management-base/w3id/ascs-ev/envited-x/$1/latest/schema.json [R=303,L]
 
 # -----------------------------------------------------------------------------
 # HTML fallback — redirect browsers to MkDocs documentation pages
