@@ -1,0 +1,107 @@
+# # /hisqu/
+#
+# Permanent identifiers for HisQu, a research project on historical sources
+# (https://www.hisqu.de/). One root with sub-namespaces, each with one owner:
+#
+#   /hisqu/                   the project's home page
+#   /hisqu/dmw/process        the DMW process ontology; terms are /hisqu/dmw/process#<Name>,
+#                             releases /hisqu/dmw/process/<major>.<minor>.<patch>
+#   /hisqu/dmw/terms          the DMW terms vocabulary; terms are /hisqu/dmw/terms#<Name>
+#   /hisqu/data/              instance data of the hosted DMW server (reserved)
+#   /hisqu/ontology/          the core ontology modules (reserved)
+#   /hisqu/rg/                Repertorium Germanicum data (reserved)
+#
+# A reserved sub-namespace has no rule yet, so it answers 404 until its owner adds one.
+# The files are served by GitHub Pages from HisQu/hisqu.github.io (public/dmw/), as DMW's
+# release Workflow publishes them.
+#
+# ## Contact
+# This space is administered by:
+#
+# Johannes Mitschunas
+# GitHub username: Krarilotus
+
+RewriteEngine on
+
+# --- A release's other files, by name -------------------------------------------
+# ODK's base and full, the shapes, the competency questions and the check report.
+
+RewriteRule ^dmw/process/([0-9]+\.[0-9]+\.[0-9]+)-(base\.ttl|full\.ttl|shapes\.ttl|cqs\.json|cqs\.html|report\.md)$ https://www.hisqu.de/dmw/process/$1-$2 [R=303,L]
+RewriteRule ^dmw/process-(base|full)\.ttl$ https://www.hisqu.de/dmw/process-$1.ttl [R=303,L]
+RewriteRule ^dmw/terms/([0-9]+\.[0-9]+\.[0-9]+)-(base\.ttl|full\.ttl|shapes\.ttl|report\.md)$ https://www.hisqu.de/dmw/terms/$1-$2 [R=303,L]
+
+# --- DMW terms vocabulary (dmwt:), latest and one release ---------------------
+# Terms are /hisqu/dmw/terms#<Name>. HTML goes to its documentation page.
+
+RewriteRule ^dmw/terms/([0-9]+\.[0-9]+\.[0-9]+)\.(ttl|jsonld|rdf|html)$ https://www.hisqu.de/dmw/terms/$1.$2 [R=303,L]
+RewriteRule ^dmw/terms\.(ttl|jsonld|rdf)$ https://www.hisqu.de/dmw/terms.$1 [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^dmw/terms(/[0-9]+\.[0-9]+\.[0-9]+)?/?$ https://www.hisqu.de/dmw/terms$1.jsonld [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^dmw/terms(/[0-9]+\.[0-9]+\.[0-9]+)?/?$ https://www.hisqu.de/dmw/terms$1.rdf [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteRule ^dmw/terms/?$ https://www.hisqu.de/dmw/terms/ [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteRule ^dmw/terms/([0-9]+\.[0-9]+\.[0-9]+)$ https://www.hisqu.de/dmw/terms/$1.html [R=303,L]
+
+RewriteRule ^dmw/terms(/[0-9]+\.[0-9]+\.[0-9]+)?/?$ https://www.hisqu.de/dmw/terms$1.ttl [R=303,L]
+
+# --- DMW process ontology, its modules (core alone; platform on top) -----------
+# Each module is also served on its own; the namespace document holds both, so
+# every term resolves. HTML goes to the ontology's documentation page.
+
+RewriteRule ^dmw/process/(core|platform)/([0-9]+\.[0-9]+\.[0-9]+)\.(ttl|jsonld|rdf)$ https://www.hisqu.de/dmw/process/$1/$2.$3 [R=303,L]
+RewriteRule ^dmw/process/(core|platform)\.(ttl|jsonld|rdf)$ https://www.hisqu.de/dmw/process/$1.$2 [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^dmw/process/(core|platform)(/[0-9]+\.[0-9]+\.[0-9]+)?$ https://www.hisqu.de/dmw/process/$1$2.jsonld [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^dmw/process/(core|platform)(/[0-9]+\.[0-9]+\.[0-9]+)?$ https://www.hisqu.de/dmw/process/$1$2.rdf [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteRule ^dmw/process/(core|platform)(/[0-9]+\.[0-9]+\.[0-9]+)?$ https://www.hisqu.de/dmw/process/ [R=303,L]
+
+RewriteRule ^dmw/process/(core|platform)(/[0-9]+\.[0-9]+\.[0-9]+)?$ https://www.hisqu.de/dmw/process/$1$2.ttl [R=303,L]
+
+# --- DMW process ontology, one release ----------------------------------------
+# Its owl:versionIRI. Only a semantic version matches, so typos are not redirected.
+
+RewriteRule ^dmw/process/([0-9]+\.[0-9]+\.[0-9]+)\.(ttl|jsonld|rdf|html)$ https://www.hisqu.de/dmw/process/$1.$2 [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^dmw/process/([0-9]+\.[0-9]+\.[0-9]+)$ https://www.hisqu.de/dmw/process/$1.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^dmw/process/([0-9]+\.[0-9]+\.[0-9]+)$ https://www.hisqu.de/dmw/process/$1.jsonld [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^dmw/process/([0-9]+\.[0-9]+\.[0-9]+)$ https://www.hisqu.de/dmw/process/$1.rdf [R=303,L]
+
+RewriteRule ^dmw/process/([0-9]+\.[0-9]+\.[0-9]+)$ https://www.hisqu.de/dmw/process/$1.html [R=303,L]
+
+# --- DMW process ontology, the latest release ---------------------------------
+# The ontology IRI. Clients ask for it when they resolve a term such as
+# https://w3id.org/hisqu/dmw/process#Workflow (the fragment is never sent).
+
+RewriteRule ^dmw/process\.(ttl|jsonld|rdf)$ https://www.hisqu.de/dmw/process.$1 [R=303,L]
+RewriteRule ^dmw/process\.html$ https://www.hisqu.de/dmw/process/ [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^dmw/process/?$ https://www.hisqu.de/dmw/process.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^dmw/process/?$ https://www.hisqu.de/dmw/process.jsonld [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^dmw/process/?$ https://www.hisqu.de/dmw/process.rdf [R=303,L]
+
+RewriteRule ^dmw/process/?$ https://www.hisqu.de/dmw/process/ [R=303,L]
+
+# --- The project's home page ----------------------------------------------------
+
+RewriteRule ^$ https://www.hisqu.de/ [R=302,L]
