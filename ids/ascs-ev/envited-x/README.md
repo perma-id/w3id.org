@@ -17,6 +17,8 @@ Refer to the documentation site for the current ontology catalog, version detail
 - `https://w3id.org/ascs-ev/envited-x/{ontology}/v{version}/` - Ontology namespace (for prefix)
 - `https://w3id.org/ascs-ev/envited-x/{ontology}/v{version}` - Ontology IRI (for owl:Ontology)
 - `https://w3id.org/ascs-ev/envited-x/{ontology}/v{version}/shapes` - SHACL shapes
+- `https://w3id.org/ascs-ev/envited-x/{ontology}/v{version}/context` - JSON-LD context
+- `https://w3id.org/ascs-ev/envited-x/{ontology}/v{version}/schema` - JSON Schema
 
 `{version}` is a major version (`v6`) or a SemVer version (`v1.1.0-alpha`).
 
