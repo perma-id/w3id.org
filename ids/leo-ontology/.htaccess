@@ -7,15 +7,18 @@
 # of Large Language Model evaluation metrics.
 #
 # Maintainer:
-# Daan Di Scala
+# Maintainer: Daan Di Scala
 # GitHub username: daan-ds
-#
 # Publisher: TNO
 
 RewriteEngine on
 
-# Ontology homepage
-RewriteRule ^$ https://github.com/daan-ds/LEO [R=302,L]
+# Turtle representation
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^$ https://raw.githubusercontent.com/daan-ds/LEO/main/leo.ttl [R=303,L]
 
-# Machine-readable ontology
+# Direct Turtle download
 RewriteRule ^leo\.ttl$ https://raw.githubusercontent.com/daan-ds/LEO/main/leo.ttl [R=302,L]
+
+# Human-readable documentation
+RewriteRule ^$ https://daan-ds.github.io/LEO/ [R=303,L]
