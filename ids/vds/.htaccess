@@ -11,6 +11,10 @@
 # - https://w3id.org/vds/<version>/ (e.g. 1.0/), a version IRI: the same,
 #   from the tag v<version> of the repository, with the repository at that
 #   tag in place of the documentation.
+# - https://w3id.org/vds/alignments, the alignment module of VDS with
+#   standard vocabularies, and https://w3id.org/vds/<version>/alignments, its
+#   version IRIs (from 2.3): the file alignments.ttl or alignments.owl, by
+#   the same content negotiation, from main or from the tag v<version>.
 #
 # ## Contact
 # This space is administered by:
@@ -24,6 +28,22 @@
 # GitHub username: anuzzolese
 
 RewriteEngine on
+
+# The alignment module (before the terms, whose pattern also matches "alignments")
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^([0-9]+\.[0-9]+(\.[0-9]+)?)/alignments$ https://raw.githubusercontent.com/hacid-project/vds/v$1/alignments.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^([0-9]+\.[0-9]+(\.[0-9]+)?)/alignments$ https://raw.githubusercontent.com/hacid-project/vds/v$1/alignments.owl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteRule ^([0-9]+\.[0-9]+(\.[0-9]+)?)/alignments$ https://github.com/hacid-project/vds/tree/v$1 [R=303,L]
+RewriteRule ^([0-9]+\.[0-9]+(\.[0-9]+)?)/alignments$ https://raw.githubusercontent.com/hacid-project/vds/v$1/alignments.owl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^alignments$ https://raw.githubusercontent.com/hacid-project/vds/main/alignments.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^alignments$ https://raw.githubusercontent.com/hacid-project/vds/main/alignments.owl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteRule ^alignments$ https://semantics.istc.cnr.it/hacid/lode/extract?url=https://w3id.org/vds/alignments [R=303,L]
+RewriteRule ^alignments$ https://raw.githubusercontent.com/hacid-project/vds/main/alignments.owl [R=303,L]
 
 # Version IRIs
 RewriteCond %{HTTP_ACCEPT} text/turtle
