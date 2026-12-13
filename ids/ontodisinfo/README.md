@@ -1,9 +1,9 @@
 # /ontodisinfo/
 
 Permanent URL for the **OntoDisinfo-Electoral** ontology, an OWL-DL modular
-ontology for representation of electoral disinformation in social media,
-developed at the Center for Informatics (CIn) of the Federal University of
-Pernambuco (UFPE), Brazil.
+ontology for representation of electoral disinformation in social media.
+Initially developed at the Center for Informatics (CIn) of the Federal
+University of Pernambuco (UFPE), Brazil; maintained by its author.
 
 ## Redirect map
 
@@ -20,6 +20,7 @@ Pernambuco (UFPE), Brazil.
 | `https://w3id.org/ontodisinfo/gufo-alignment` | Top-level alignment with UFO / gUFO (ISO/IEC 21838) |
 | `https://w3id.org/ontodisinfo/policy` | Policy module (operational thresholds and time windows) |
 | `https://w3id.org/ontodisinfo/policy/rules` | Policy rules (SHACL rules that read the policy parameters) |
+| `https://w3id.org/ontodisinfo/instances` | Sample individuals of the documented scenarios (Turtle); documentation page for browsers |
 | `https://w3id.org/ontodisinfo/full` | Integrated ontology (explicit) |
 | `https://w3id.org/ontodisinfo/docs` | Human-readable HTML documentation (hosted on GitLab Pages) |
 | `https://w3id.org/ontodisinfo/<module>/<X.Y.Z>` | Version IRI of a module, as declared by `owl:versionIRI`, pinned to Git tag `v<X.Y.Z>` |
@@ -38,9 +39,9 @@ https://gustavosouto.gitlab.io/ontodisinfo-electoral/.
 ## Maintainer
 
 - **Name:** Gustavo Souto Silva de Barros Santos
-- **Affiliation:** MSc student, Center for Informatics (CIn), Federal University
-  of Pernambuco (UFPE), Brazil
-- **Email:** gssbs@cin.ufpe.br
+- **Affiliation:** PPGEC, Polytechnic School of Pernambuco (POLI), University of
+  Pernambuco (UPE), Brazil
+- **Email:** gustavo.soutosbs@upe.br
 - **GitHub:** [@gustavosouto](https://github.com/gustavosouto)
 - **GitLab:** [@gustavosouto](https://gitlab.com/gustavosouto)
 
