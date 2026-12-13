@@ -1,0 +1,39 @@
+# # /arango-solutions/
+#
+# Permanent identifiers for ontologies published by Arango
+# (https://github.com/arango-solutions-org).
+#
+# https://w3id.org/arango-solutions/aws-ontology is the AWS Ontology
+# (https://github.com/arango-solutions-org/aws-ontology). Its term IRIs are hash IRIs
+# (aws-ontology#EC2Instance); the fragment never reaches the server, so every term resolves
+# through the rules for the ontology document itself.
+#
+# Source of truth: w3id/arango-solutions/ in https://github.com/arango-solutions-org/aws-ontology
+#
+# ## Contact
+# This space is administered by:
+#
+# Arthur Keen
+# GitHub username: ArthurKeen
+
+RewriteEngine on
+
+# The namespace root: the GitHub organization
+RewriteRule ^$ https://github.com/arango-solutions-org [R=302,L]
+
+# Example instances (Turtle only)
+RewriteRule ^aws-ontology/examples/?$ https://raw.githubusercontent.com/arango-solutions-org/aws-ontology/main/ontology/examples.ttl [R=303,L]
+
+# Version IRIs, e.g. aws-ontology/0.6.0: the files at release tag v0.6.0; the release page for browsers
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^aws-ontology/([0-9]+\.[0-9]+\.[0-9]+)/?$ https://raw.githubusercontent.com/arango-solutions-org/aws-ontology/v$1/ontology/aws.owl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteRule ^aws-ontology/([0-9]+\.[0-9]+\.[0-9]+)/?$ https://github.com/arango-solutions-org/aws-ontology/releases/tag/v$1 [R=302,L]
+RewriteRule ^aws-ontology/([0-9]+\.[0-9]+\.[0-9]+)/?$ https://raw.githubusercontent.com/arango-solutions-org/aws-ontology/v$1/ontology/aws.ttl [R=303,L]
+
+# Current ontology: RDF/XML for OWL tools, the repository page for browsers, Turtle otherwise
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^aws-ontology/?$ https://raw.githubusercontent.com/arango-solutions-org/aws-ontology/main/ontology/aws.owl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteRule ^aws-ontology/?$ https://github.com/arango-solutions-org/aws-ontology [R=302,L]
+RewriteRule ^aws-ontology/?$ https://raw.githubusercontent.com/arango-solutions-org/aws-ontology/main/ontology/aws.ttl [R=303,L]
