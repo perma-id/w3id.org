@@ -13,3 +13,6 @@ This namespace is currently administered by the **Chair of Fluidics** at **TU Do
 - **Sven Brock (M.Sc.)**, Research Assistant
   - GitHub: [@sven-brock](https://github.com/sven-brock)
   - ORCID: [0009-0000-0430-5408](https://orcid.org/0009-0000-0430-5408)
+- **Patrick S. Hartwich (M.Sc.)**, Research Assistant
+  - GitHub: [@hartwich](https://github.com/hartwich)
+  - ORCID: [0009-0002-9413-2997](https://orcid.org/0009-0002-9413-2997)
