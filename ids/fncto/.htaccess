@@ -1,0 +1,31 @@
+# .htaccess for fncto
+RewriteEngine On
+
+# Human-readable documentation, including subpaths.
+RewriteRule ^docs/?$ https://MarkusSchilling.github.io/fncto/docs/ [R=302,L]
+RewriteRule ^docs/(.+)$ https://MarkusSchilling.github.io/fncto/docs/$1 [R=302,L]
+
+# Version-specific ontology serializations (immutable release directories).
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/fncto\.owl$ https://MarkusSchilling.github.io/fncto/$1/fncto.owl [R=302,L]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/fncto\.ttl$ https://MarkusSchilling.github.io/fncto/$1/fncto.ttl [R=302,L]
+
+# Version-specific HTML documentation.
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://MarkusSchilling.github.io/fncto/$1/ [R=302,L]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/docs/?$ https://MarkusSchilling.github.io/fncto/$1/docs/ [R=302,L]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/docs/(.+)$ https://MarkusSchilling.github.io/fncto/$1/docs/$2 [R=302,L]
+
+# Latest stable ontology files.
+RewriteRule ^fncto\.owl$ https://MarkusSchilling.github.io/fncto/fncto.owl [R=302,L]
+RewriteRule ^fncto\.ttl$ https://MarkusSchilling.github.io/fncto/fncto.ttl [R=302,L]
+
+# Content negotiation at the unversioned ontology namespace root.
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^$ https://MarkusSchilling.github.io/fncto/fncto.ttl [R=302,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [NC]
+RewriteRule ^$ https://MarkusSchilling.github.io/fncto/fncto.owl [R=302,L]
+
+# Human-readable entry point (default).
+RewriteRule ^$ https://MarkusSchilling.github.io/fncto/ [R=302,L]
+
+# Entity IRIs use the current documentation, with the entity ID as fragment.
+RewriteRule ^(FNCTO_[0-9]{7})$ https://MarkusSchilling.github.io/fncto/index.html#$1 [R=302,L,NE]

@@ -1,0 +1,36 @@
+# https://w3id.org/linkedpipes/<ANTYTHING> - permanent identifiers for Linked Pipes
+#
+# Addresses in use:
+#
+#   /linkedpipes/             start page
+#   /linkedpipes/pipe/<id>    a pipe (Turtle and JSON-LD by Accept header, otherwise HTML)
+#   /linkedpipes/tool/<id>    a tool in the registry
+#   /linkedpipes/ontology/    the ontology (Turtle by Accept header, otherwise HTML)
+#
+# Everything leads to the pages on GitHub Pages of the repository
+# https://github.com/Research-Squirrel-Engineers/LinkedPipes
+#
+# ## Contact
+# This space is administered by:
+#
+# Florian Thiery
+# GitHub username: @florianthiery
+# email: mail@fthiery.de
+
+RewriteEngine On
+
+RewriteRule ^$ https://research-squirrel-engineers.github.io/LinkedPipes/ [R=302,L]
+
+RewriteCond %{HTTP_ACCEPT} text/turtle|application/x-turtle
+RewriteRule ^pipe/([A-Za-z0-9_-]+)/?$ https://research-squirrel-engineers.github.io/LinkedPipes/rdf/$1.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/(ld\+)?json
+RewriteRule ^pipe/([A-Za-z0-9_-]+)/?$ https://research-squirrel-engineers.github.io/LinkedPipes/rdf/$1.jsonld [R=303,L]
+RewriteRule ^pipe/([A-Za-z0-9_-]+)/?$ https://research-squirrel-engineers.github.io/LinkedPipes/pipe/$1.html [R=303,L]
+RewriteRule ^pipe/?$ https://research-squirrel-engineers.github.io/LinkedPipes/pipe/ [R=302,L]
+
+RewriteRule ^tool/([A-Za-z0-9]+)/?$ https://research-squirrel-engineers.github.io/LinkedPipes/tools/#$1 [R=302,NE,L]
+RewriteRule ^tool/?$ https://research-squirrel-engineers.github.io/LinkedPipes/tools/ [R=302,L]
+
+RewriteCond %{HTTP_ACCEPT} text/turtle|application/x-turtle
+RewriteRule ^ontology/?$ https://research-squirrel-engineers.github.io/LinkedPipes/ontology/dfd_lp_ext.ttl [R=303,L]
+RewriteRule ^ontology/?$ https://research-squirrel-engineers.github.io/LinkedPipes/ontology.html [R=303,L]

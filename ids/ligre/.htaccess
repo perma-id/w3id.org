@@ -1,9 +1,14 @@
 # LiGre - Lemma Bank for Ancient Greek
 # https://w3id.org/ligre/       -> https://ligre-lod.github.io/ (project page)
-# https://w3id.org/ligre/<path> -> https://ligre.ugent.be/<path>
+# https://w3id.org/ligre/sparql -> https://ligre-lod.github.io/sparql/ (SPARQL page)
+# https://w3id.org/ligre/data/... requested by a browser (HTML)
+#                               -> https://ligre-lod.github.io/ligre_lemmabank/?iri=<the IRI>
+# https://w3id.org/ligre/data/... otherwise
+#                               -> the static Turtle file that describes the resource
 #
-# The full path is passed through unchanged; content negotiation
-# (HTML vs. Turtle, RDF/XML, JSON-LD, ...) is handled by the target server.
+# Every lemma has its own file, and the resources of a corpus are in a file per
+# text. The knowledge base, the lemma bank, the corpora and the linksets are
+# described in void.ttl.
 # 302/303 (not 301) so clients don't cache the target host permanently.
 #
 # ## Contact
@@ -17,4 +22,15 @@ Options +FollowSymLinks
 RewriteEngine on
 
 RewriteRule ^$ https://ligre-lod.github.io/ [R=302,L]
-RewriteRule ^(.*)$ https://ligre.ugent.be/$1 [R=303,L]
+RewriteRule ^sparql/?$ https://ligre-lod.github.io/sparql/ [R=303,L]
+
+# Browsers: HTML wanted, and no RDF format asked for first. The former pages
+# of the resources were at <the IRI>.html.
+RewriteCond %{HTTP_ACCEPT} (text/html|application/xhtml\+xml)
+RewriteCond %{HTTP_ACCEPT} !^\s*(text/turtle|application/rdf\+xml|application/ld\+json|application/n-triples|application/n-quads|application/trig|text/n3)
+RewriteRule ^(data/.+?)(\.html)?$ https://ligre-lod.github.io/ligre_lemmabank/?iri=https://w3id.org/ligre/$1 [R=303,L,NE]
+
+# Everything else: Turtle.
+RewriteRule ^data/id/lemma/([0-9]+)(\.html)?$ https://ligre-lod.github.io/ligre_lemmabank/lemma/$1.ttl [R=303,L]
+RewriteRule ^data/corpora/([^/]+)/id/corpus/([^/]+) https://ligre-lod.github.io/ligre_lemmabank/corpora/$1/$2.ttl [R=303,L]
+RewriteRule ^ https://ligre-lod.github.io/ligre_lemmabank/void.ttl [R=303,L]

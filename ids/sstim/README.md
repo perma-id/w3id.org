@@ -81,8 +81,8 @@ way, with a release page for browsers, but never answers `406`: anything else
 gets the Turtle it always got. The rules set `Vary: Accept`, but w3id.org
 does not emit it on redirects; these `303` responses carry no caching headers,
 so a conformant shared cache does not store them. The manifest and
-schema are JSON; VoID, versioned snapshots, and the instance routes below are
-Turtle resources.
+schema are JSON; VoID and versioned snapshots are Turtle resources, and the
+catalog and record routes below negotiate Turtle and JSON-LD.
 
 `/sstim` and `/sstim/exposure` are namespace catalogues rather than single
 files, because the terms in those two hash namespaces are spread across several
@@ -99,18 +99,22 @@ Committed records route by one pattern per family, so a new record needs no
 change here either. An RDF client is sent to a Turtle document describing that
 record alone: its own file for presets, protocols and experiments, and for
 evidence records and references, whose source files are shared, a document
-generated for each committed record. A name that is no record redirects to a
+generated for each committed record. A client that asks for JSON-LD
+(`application/ld+json`) and does not name Turtle gets the same document in
+JSON-LD, which the SSTIM build writes beside each Turtle document. On these
+routes HTML comes first, then Turtle when the client names it, JSON-LD, and
+Turtle again for `*/*` or no `Accept`. A name that is no record redirects to a
 document that does not exist and answers 404 at the target, as an unknown
 version does. A path outside a family's grammar answers 404 here.
 
-Audited static catalog routes send RDF clients to the owning Turtle instance
-file. General live ecosystem namespace rules send RDF clients to the mutable,
-live-only `current.ttl` projection. Current synthetic contract subjects reserve
-a `synthetic-*` slug rejected by those rules and are available only through the
-direct fixture artifact; there are no fixture-specific routes. Previously
-published frozen snapshots remain unchanged. HTML requests for static catalog,
-record and live ecosystem identifiers reach that identifier's node in the
-knowledge browser.
+Audited static catalog routes send RDF clients to the owning instance file,
+negotiated the same way. General live ecosystem namespace rules send RDF
+clients to the mutable, live-only `current.ttl` projection. Current synthetic
+contract subjects reserve a `synthetic-*` slug rejected by those rules and are
+available only through the direct fixture artifact; there are no
+fixture-specific routes. Previously published frozen snapshots remain
+unchanged. HTML requests for static catalog, record and live ecosystem
+identifiers reach that identifier's node in the knowledge browser.
 
 The BSC vocabulary reuses the local names of the SSTIM terms it replaced, so
 its HTML route passes the namespace as `?ns=bsc-v`. The browser re-attaches the

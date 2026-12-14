@@ -23,6 +23,13 @@
 # index.jsonld, anything else gets the HTML page. Every other path under
 # sidospar/ goes to the same path on the GitHub Pages site.
 #
+# workbench/ is the namespace for kerfors/workbench, projects in her
+# professional field (clinical trial data, standards and Linked Data)
+# published on GitHub Pages at https://kerfors.github.io/workbench/. It
+# follows the same pattern as sidospar/: workbench/<project>/id/<local-id>
+# for things, with the same content negotiation, and every other path to
+# the same path on the site.
+#
 # tweetsreborn/ and soa2usdm-collections/ are the GitHub Pages sites of
 # kerfors/tweetsreborn (an archive of her tweets) and
 # kerfors/soa2usdm-collections (protocol outputs of kerfors/soa2usdm).
@@ -58,6 +65,23 @@ RewriteRule ^sidospar/([a-z0-9-]+)/id/$ https://kerfors.github.io/sidospar/$1/id
 #     themselves, to the same path on the site.
 RewriteRule ^sidospar/(.*)$ https://kerfors.github.io/sidospar/$1 [R=302,L]
 RewriteRule ^sidospar$ https://kerfors.github.io/sidospar/ [R=302,L]
+
+# --- workbench: a thing IRI (no trailing slash, no file extension).
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^workbench/([a-z0-9-]+)/id/([A-Za-z0-9_-]+)$ https://kerfors.github.io/workbench/$1/id/$2/index.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^workbench/([a-z0-9-]+)/id/([A-Za-z0-9_-]+)$ https://kerfors.github.io/workbench/$1/id/$2/index.jsonld [R=303,L]
+RewriteRule ^workbench/([a-z0-9-]+)/id/([A-Za-z0-9_-]+)$ https://kerfors.github.io/workbench/$1/id/$2/ [R=303,L]
+
+# --- workbench: the register of a project's identifiers.
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^workbench/([a-z0-9-]+)/id/$ https://kerfors.github.io/workbench/$1/id/index.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^workbench/([a-z0-9-]+)/id/$ https://kerfors.github.io/workbench/$1/id/index.jsonld [R=303,L]
+
+# --- workbench: everything else, to the same path on the site.
+RewriteRule ^workbench/(.*)$ https://kerfors.github.io/workbench/$1 [R=302,L]
+RewriteRule ^workbench$ https://kerfors.github.io/workbench/ [R=302,L]
 
 # --- tweetsreborn and soa2usdm-collections: same path on the site.
 RewriteRule ^tweetsreborn/(.*)$ https://kerfors.github.io/tweetsreborn/$1 [R=302,L]

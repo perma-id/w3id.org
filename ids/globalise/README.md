@@ -1,10 +1,7 @@
-# GLOBALISE
+# Globalise
 
-## GLOBALISE ontology
+More info on Globalise project: https://globalise.nl/
 
-*Under development*
+## Contact
 
-More info on GLOBALISE project: https://globalise.huygens.knaw.nl/
-
-## Contact:
-Lodewijk Petram lodewijk.petram@huygens.knaw.nl
+- Lodewijk Petram, <lodewijk.petram@huygens.knaw.nl>, GitHub: [@lodewijk81](https://github.com/lodewijk81)

@@ -1,0 +1,22 @@
+# Construct-X Core Ontologies
+# Project: https://github.com/project-construct-x/constructx-ontologies
+# Maintainer: Sven Zentgraf <sven.zentgraf@rub.de> (GitHub: TC131425)
+# Core module IDs map to stable filenames under modules/core/ on GitHub Pages.
+
+RewriteEngine On
+RewriteRule ^$ https://project-construct-x.github.io/constructx-ontologies/ [R=302,L]
+
+# Leave the other project resource families available for their own rules.
+RewriteRule ^(?:shapes/)?(?:alignment|catalog|docs|id|shapes|vocab)(?:/core)?/?$ - [L]
+
+RewriteRule ^shapes/([a-z][a-z0-9-]*)/core/?$ https://project-construct-x.github.io/constructx-ontologies/modules/core/$1/shapes/core.ttl [R=303,L]
+
+RewriteRule ^[a-z][a-z0-9-]*/?$ - [E=CONSTRUCTX_MODULE:1]
+<IfModule mod_headers.c>
+    Header always merge Vary Accept env=CONSTRUCTX_MODULE
+</IfModule>
+
+RewriteCond %{HTTP_ACCEPT} "(^|,)\s*text/turtle\s*(;[^,]*)?(,|$)" [NC]
+RewriteCond %{HTTP_ACCEPT} "!(^|,)\s*text/turtle\s*;[^,]*\bq=0(?:\.0*)?\s*(;|,|$)" [NC]
+RewriteRule ^([a-z][a-z0-9-]*)/?$ https://project-construct-x.github.io/constructx-ontologies/modules/core/$1/ontology/ontology.ttl [R=303,L]
+RewriteRule ^([a-z][a-z0-9-]*)/?$ https://project-construct-x.github.io/constructx-ontologies/modules/core/$1/docs/$1.html [R=303,L]

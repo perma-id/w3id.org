@@ -1,12 +1,55 @@
 RewriteEngine On
+Header always merge Vary Accept
 
-# Turtle
+# Main ontology
+
 RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
-RewriteRule ^ https://raw.githubusercontent.com/D2KLab/llm_persona_ontology/refs/heads/master/src/llmp-ontology.ttl [R=302,L]
+RewriteRule ^$ https://d2klab.github.io/llm_persona_ontology/llmp-ontology.ttl [R=303,L]
 
-# HTML
-RewriteCond %{HTTP_ACCEPT} text/html [NC]
-RewriteRule ^ https://d2klab.github.io/llm_persona_ontology/ [R=302,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [NC]
+RewriteRule ^$ https://d2klab.github.io/llm_persona_ontology/llmp-ontology.rdf [R=303,L]
 
-# Default fallback
-RewriteRule ^ https://d2klab.github.io/llm_persona_ontology/ [R=302,L]
+RewriteRule ^$ https://d2klab.github.io/llm_persona_ontology/ [R=303,L]
+
+
+# Individual vocabulary module downloads
+
+RewriteRule ^vocab/modules/(llmp-[a-z0-9-]+-skos\.(ttl|rdf))$ https://d2klab.github.io/llm_persona_ontology/vocab/modules/$1 [R=303,L]
+
+
+# Combined vocabulary and individual SKOS resources
+
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^vocab(/[^/]+)?/?$ https://d2klab.github.io/llm_persona_ontology/vocab/llmp-vocab.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [NC]
+RewriteRule ^vocab(/[^/]+)?/?$ https://d2klab.github.io/llm_persona_ontology/vocab/llmp-vocab.rdf [R=303,L]
+
+RewriteRule ^vocab(/[^/]+)?/?$ https://d2klab.github.io/llm_persona_ontology/vocab/ [R=303,L]
+
+
+# Versioned ontology
+
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://d2klab.github.io/llm_persona_ontology/releases/$1/llmp-ontology.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [NC]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://d2klab.github.io/llm_persona_ontology/releases/$1/llmp-ontology.rdf [R=303,L]
+
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://d2klab.github.io/llm_persona_ontology/releases/$1/ [R=303,L]
+
+
+# Versioned vocabulary module downloads
+
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/vocab/modules/(llmp-[a-z0-9-]+-skos\.(ttl|rdf))$ https://d2klab.github.io/llm_persona_ontology/releases/$1/vocab/modules/$2 [R=303,L]
+
+
+# Versioned combined vocabulary
+
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/vocab/?$ https://d2klab.github.io/llm_persona_ontology/releases/$1/vocab/llmp-vocab.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [NC]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/vocab/?$ https://d2klab.github.io/llm_persona_ontology/releases/$1/vocab/llmp-vocab.rdf [R=303,L]
+
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/vocab/?$ https://d2klab.github.io/llm_persona_ontology/releases/$1/vocab/ [R=303,L]

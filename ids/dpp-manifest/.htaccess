@@ -1,0 +1,24 @@
+# # /dpp-manifest/
+#
+# Persistent identifiers of DPP Manifest, the signed list of every
+# version of a digital product passport. They redirect to the GitHub
+# Pages of https://github.com/transpareo/dpp-manifest at
+# https://transpareo.github.io/dpp-manifest/
+#
+# The owner and the maintainers are listed in README.md.
+
+RewriteEngine on
+
+# The project page
+RewriteRule ^$ https://transpareo.github.io/dpp-manifest/ [R=302,L]
+
+# Version 1: the JSON-LD context for JSON-LD and JSON clients, the
+# specification for every other client, and the JSON Schema
+RewriteCond %{HTTP_ACCEPT} application/ld\+json [OR]
+RewriteCond %{HTTP_ACCEPT} application/json
+RewriteRule ^v1$ https://transpareo.github.io/dpp-manifest/context/v1.jsonld [R=303,L]
+RewriteRule ^v1$ https://transpareo.github.io/dpp-manifest/spec/dpp-manifest-v1.html [R=303,L]
+RewriteRule ^v1/schema\.json$ https://transpareo.github.io/dpp-manifest/schema/dpp-manifest-v1.schema.json [R=302,L]
+
+# Extensions defined by the specification: ext/ and ext/<name>/v<n>
+RewriteRule ^ext/([a-z0-9-]+/v[1-9][0-9]*)?$ https://transpareo.github.io/dpp-manifest/ext/ [R=302,L]
