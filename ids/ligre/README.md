@@ -9,9 +9,9 @@ The identifier root redirects (302) to the project page. Other requests under
 
 - browsers (HTML) asking for a resource under `data/` go to its page on the
   [LiGre website](https://ligre-lod.github.io/ligre_lemmabank/);
-- all other requests go to the static file that describes the resource, in
-  Turtle (the default), JSON-LD, RDF/XML or N-Triples. Lemmas are in files of
-  100, and the resources of a corpus in a file per text.
+- all other requests go to the static Turtle file that describes the resource.
+  Every lemma has its own file, and the resources of a corpus are in a file per
+  text.
 
 For example:
 
@@ -19,10 +19,8 @@ For example:
 - `https://w3id.org/ligre/sparql` -> `https://ligre-lod.github.io/sparql/`
 - `https://w3id.org/ligre/data/id/lemma/15308`, in a browser ->
   `https://ligre-lod.github.io/ligre_lemmabank/?iri=https://w3id.org/ligre/data/id/lemma/15308`
-- `https://w3id.org/ligre/data/id/lemma/15308`, as Turtle ->
-  `https://ligre-lod.github.io/ligre_lemmabank/lemma/153.ttl`
-- `https://w3id.org/ligre/data/id/lemma/15308`, as JSON-LD ->
-  `https://ligre-lod.github.io/ligre_lemmabank/lemma/153.jsonld`
+- `https://w3id.org/ligre/data/id/lemma/15308`, for other clients ->
+  `https://ligre-lod.github.io/ligre_lemmabank/lemma/15308.ttl`
 
 ## Contacts
 
