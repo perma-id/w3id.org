@@ -1,11 +1,66 @@
 Options +FollowSymLinks
 RewriteEngine On
 
-# OAKE – Ontology for the Astronomical Knowledge Ecosystem
-# Persistent namespace maintained by AstroSemantics.
+# OAKE - Ontology for the Astronomical Knowledge Ecosystem
+# Maintainer: Steven Piel
+# GitHub username: spiel-ifremer
 
-# Ontology documentation
-RewriteRule ^$ https://github.com/astrosemantics/oake [R=302,L]
+Header always merge Vary Accept
 
-# Automatic redirection of versioned ontology identifiers
+# Turtle
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^$ https://astrosemantics.github.io/oake/ontology.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://astrosemantics.github.io/oake/$1/ontology.ttl [R=303,L]
+
+# RDF/XML
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [NC]
+RewriteRule ^$ https://astrosemantics.github.io/oake/ontology.owl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [NC]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://astrosemantics.github.io/oake/$1/ontology.owl [R=303,L]
+
+# JSON-LD
+RewriteCond %{HTTP_ACCEPT} application/ld\+json [NC]
+RewriteRule ^$ https://astrosemantics.github.io/oake/ontology.jsonld [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json [NC]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://astrosemantics.github.io/oake/$1/ontology.jsonld [R=303,L]
+
+# N-Triples
+RewriteCond %{HTTP_ACCEPT} application/n-triples [NC]
+RewriteRule ^$ https://astrosemantics.github.io/oake/ontology.nt [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/n-triples [NC]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://astrosemantics.github.io/oake/$1/ontology.nt [R=303,L]
+
+# Notation3
+RewriteCond %{HTTP_ACCEPT} text/n3 [NC]
+RewriteRule ^$ https://astrosemantics.github.io/oake/ontology.n3 [R=303,L]
+RewriteCond %{HTTP_ACCEPT} text/n3 [NC]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://astrosemantics.github.io/oake/$1/ontology.n3 [R=303,L]
+
+# HTML documentation
+RewriteCond %{HTTP_ACCEPT} text/html [NC]
+RewriteRule ^$ https://astrosemantics.github.io/oake/ [R=302,L]
+RewriteCond %{HTTP_ACCEPT} text/html [NC]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://github.com/astrosemantics/oake/releases/tag/v$1 [R=302,L]
+
+# JSON
+RewriteCond %{HTTP_ACCEPT} application/json [NC]
+RewriteRule ^$ https://astrosemantics.github.io/oake/ontology.json [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/json [NC]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://astrosemantics.github.io/oake/$1/ontology.json [R=303,L]
+
+# XML
+RewriteCond %{HTTP_ACCEPT} application/xml [NC]
+RewriteRule ^$ https://astrosemantics.github.io/oake/ontology.xml [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/xml [NC]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://astrosemantics.github.io/oake/$1/ontology.xml [R=303,L]
+
+# Plain text
+RewriteCond %{HTTP_ACCEPT} text/plain [NC]
+RewriteRule ^$ https://astrosemantics.github.io/oake/ontology.txt [R=303,L]
+RewriteCond %{HTTP_ACCEPT} text/plain [NC]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://astrosemantics.github.io/oake/$1/ontology.txt [R=303,L]
+
+# Default redirections
+RewriteRule ^$ https://astrosemantics.github.io/oake/ [R=302,L]
 RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://github.com/astrosemantics/oake/releases/tag/v$1 [R=302,L]
