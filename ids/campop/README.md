@@ -22,18 +22,21 @@ recorded in the data as sources and contributors rather than in the URI path.
 | Pattern | Entity type | Example |
 |---------|-------------|---------|
 | `/campop/` | CAMPOP homepage | |
+| `/campop/places` | CAMPOP Places gazetteer home page | |
+| `/campop/places.json` | The whole collection | |
 | `/campop/place/{County}.{Place}` | Place | `/campop/place/AGY.Beaumaris` |
 | `/campop/context` | JSON-LD context document | |
 
-Places and the context both resolve to <https://docuracy.github.io/CAMPOP-Places/>.
+**CAMPOP Places**, a gazetteer of places in England and Wales attested in historical sources,
+is at <https://w3id.org/campop/places>. It, its places and the context all resolve to
+<https://docuracy.github.io/CAMPOP-Places/>.
 
 ### Place identifiers
 
 A place identifier is **`{County}.{Place}`** — a three-letter
 [Chapman code](https://en.wikipedia.org/wiki/Chapman_code) for the historic county and the
-place's canonical name with spaces as hyphens, e.g. `AGY.Beaumaris`, `NFK.Kings-Lynn`. The name is
-a curated Wikidata label where one matched strongly, and otherwise a spelling checked by hand, so
-it is not always the modern form. The county code leads so that a column of identifiers
+place's canonical name with spaces as hyphens, e.g. `AGY.Beaumaris`, `NFK.Kings-Lynn`. The county code
+leads so that a column of identifiers
 sorts into county order.
 
 **The whole string is authoritative**, and the identifier is deliberately human-legible: it can

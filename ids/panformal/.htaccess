@@ -1,0 +1,39 @@
+# # /panformal/
+#
+# Permanent identifiers for panformal, an open-source converter between legal rule
+# languages (LegalRuleML, L4, Lean 4, Catala, s(CASP)):
+# https://github.com/prisonblues/panformal
+#
+# - /panformal/ns/profile is the vocabulary of the panformal profile of LegalRuleML
+#   (terms such as /panformal/ns/profile#Judgement). Turtle for RDF clients, the
+#   documentation for everyone else.
+# - /panformal/ns/profile/<version> is that vocabulary at one version, and
+#   /panformal/ns/profile/<version>/panformal.schema.json its JSON Schema.
+# - /panformal/readings/<name>/ is the base of one of the project's example
+#   readings of the law.
+# - Anything else goes to the project.
+#
+# ## Contact
+# This space is administered by:
+#
+# Rich Folsom
+# GitHub username: prisonblues
+
+RewriteEngine on
+
+# The vocabulary, current version
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^ns/profile$ https://prisonblues.github.io/panformal/ns/profile.ttl [R=303,L]
+RewriteRule ^ns/profile$ https://github.com/prisonblues/panformal/blob/main/docs/PROFILE.md [R=303,L]
+
+# The vocabulary at one version, and its JSON Schema
+RewriteRule ^ns/profile/([0-9]+\.[0-9]+)/panformal\.schema\.json$ https://prisonblues.github.io/panformal/ns/profile/$1/panformal.schema.json [R=302,L]
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^ns/profile/([0-9]+\.[0-9]+)$ https://prisonblues.github.io/panformal/ns/profile/$1/profile.ttl [R=303,L]
+RewriteRule ^ns/profile/([0-9]+\.[0-9]+)$ https://github.com/prisonblues/panformal/blob/main/docs/PROFILE.md [R=303,L]
+
+# Example readings
+RewriteRule ^readings/([a-z0-9-]+)/?$ https://github.com/prisonblues/panformal/tree/main/fixtures/$1 [R=302,L]
+
+# Everything else
+RewriteRule ^ https://github.com/prisonblues/panformal [R=302,L]

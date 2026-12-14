@@ -6,7 +6,7 @@ Permanent identifiers for GEMS, a database of enteric methane measurements from 
 - `https://w3id.org/gems/ontology/<version>` redirects to one release, e.g. `0.2.0`.
 - `https://w3id.org/gems/id/...` names records in the GEMS knowledge graph and redirects to the documentation.
 
-Documentation: <https://github.com/pcn287/gems-ontology>
+Documentation: <https://github.com/Bovi-analytics/gems-ontology>
 
 ## Contacts
 

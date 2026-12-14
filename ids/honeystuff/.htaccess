@@ -1,0 +1,47 @@
+# # /honeystuff/
+#
+# Public ontology, module, term, and version IRIs for Honeystuff.
+# Current HTML: https://ogabiruuu.github.io/honeystuff/
+#
+# ## Contact
+# Gabriel Antunes
+# antunes.gabriel.345@gmail.com
+# GitHub username: OGabiruuu
+#
+# Renan Scarpin
+# renanparpinelliscarpin@gmail.com
+# GitHub username: RenanScarpin
+
+RewriteEngine on
+
+# Keep caches from mixing HTML and RDF redirects.
+Header always merge Vary "Accept"
+
+# Explicit immutable version destinations, before current routes.
+RewriteRule ^0\.1\.0$ https://raw.githubusercontent.com/OGabiruuu/honeystuff/201d465095b81164b4ca6469b6f5685b54fabd50/ontology/honeypot.ttl [R=303,L]
+RewriteRule ^(infrastructure|interaction|evidence|enrichment)/0\.1\.0$ https://raw.githubusercontent.com/OGabiruuu/honeystuff/201d465095b81164b4ca6469b6f5685b54fabd50/ontology/$1.ttl [R=303,L]
+
+# Current entry ontology.
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^$ https://raw.githubusercontent.com/OGabiruuu/honeystuff/main/ontology/honeypot.ttl [R=303,L]
+RewriteRule ^$ https://ogabiruuu.github.io/honeystuff/ [R=303,L]
+
+# Infrastructure module.
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^infrastructure(?:/[A-Za-z][A-Za-z0-9]*)?/?$ https://raw.githubusercontent.com/OGabiruuu/honeystuff/main/ontology/infrastructure.ttl [R=303,L]
+RewriteRule ^infrastructure(?:/[A-Za-z][A-Za-z0-9]*)?/?$ https://ogabiruuu.github.io/honeystuff/ [R=303,L]
+
+# Interaction module.
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^interaction(?:/[A-Za-z][A-Za-z0-9]*)?/?$ https://raw.githubusercontent.com/OGabiruuu/honeystuff/main/ontology/interaction.ttl [R=303,L]
+RewriteRule ^interaction(?:/[A-Za-z][A-Za-z0-9]*)?/?$ https://ogabiruuu.github.io/honeystuff/ [R=303,L]
+
+# Evidence module.
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^evidence(?:/[A-Za-z][A-Za-z0-9]*)?/?$ https://raw.githubusercontent.com/OGabiruuu/honeystuff/main/ontology/evidence.ttl [R=303,L]
+RewriteRule ^evidence(?:/[A-Za-z][A-Za-z0-9]*)?/?$ https://ogabiruuu.github.io/honeystuff/ [R=303,L]
+
+# Enrichment module.
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^enrichment(?:/[A-Za-z][A-Za-z0-9]*)?/?$ https://raw.githubusercontent.com/OGabiruuu/honeystuff/main/ontology/enrichment.ttl [R=303,L]
+RewriteRule ^enrichment(?:/[A-Za-z][A-Za-z0-9]*)?/?$ https://ogabiruuu.github.io/honeystuff/ [R=303,L]

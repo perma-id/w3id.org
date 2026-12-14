@@ -11,4 +11,9 @@
 # GitHub username: GopinathC2D
 
 RewriteEngine on
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^ctx/([^.]+)$ https://care2data.github.io/ns/ctx/$1.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^ctx/([^.]+)$ https://care2data.github.io/ns/ctx/$1.rdf [R=303,L]
+RewriteRule ^ctx/([^.]+)$ https://care2data.github.io/ns/ctx/$1.html [R=303,L]
 RewriteRule ^(.*)$ https://care2data.github.io/ns/$1 [R=302,L]
