@@ -34,15 +34,19 @@ RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
 RewriteRule ^CXSO_[0-9]{7}$ https://cathexis-health.github.io/cxso/cxso.owl [R=303,L]
 RewriteRule ^(CXSO_[0-9]{7})$ https://cathexis-health.github.io/cxso/#$1 [R=303,NE,L]
 
-# The modules: https://w3id.org/cxso/core and https://w3id.org/cxso/clinical
+# The modules: https://w3id.org/cxso/core, https://w3id.org/cxso/clinical and https://w3id.org/cxso/domains
 RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
-RewriteRule ^(core|clinical)$ https://cathexis-health.github.io/cxso/cxso-$1.owl [R=303,L]
-RewriteRule ^(core|clinical)$ https://cathexis-health.github.io/cxso/cxso-$1.ttl [R=303,L]
+RewriteRule ^(core|clinical|domains)$ https://cathexis-health.github.io/cxso/cxso-$1.owl [R=303,L]
+RewriteRule ^(core|clinical|domains)$ https://cathexis-health.github.io/cxso/cxso-$1.ttl [R=303,L]
 
 # The data rules and their shapes: https://w3id.org/cxso/shapes
 RewriteRule ^shapes(/.*)?$ https://cathexis-health.github.io/cxso/cxso-shapes.ttl [R=303,L]
 
 # The FHIR package: value sets, profiles and the package itself
 RewriteRule ^fhir/ValueSet/([a-z-]+)$ https://cathexis-health.github.io/cxso/fhir/input/resources/ValueSet-cxso-$1.json [R=302,L]
+RewriteRule ^fhir/Questionnaire/([a-z-]+)$ https://cathexis-health.github.io/cxso/fhir/input/resources/Questionnaire-cxso-$1.json [R=302,L]
 RewriteRule ^fhir/StructureDefinition/([a-z-]+)$ https://cathexis-health.github.io/cxso/fhir/fsh-generated/resources/StructureDefinition-$1.json [R=302,L]
 RewriteRule ^fhir/?$ https://github.com/cathexis-health/cxso/tree/main/fhir [R=302,L]
+
+# The mapping files: https://w3id.org/cxso/mappings/cxso-hpo.sssom.tsv
+RewriteRule ^mappings/(.+)$ https://cathexis-health.github.io/cxso/mappings/$1 [R=302,L]
