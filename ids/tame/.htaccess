@@ -2,25 +2,48 @@
 # (contract-based, ontology-grounded and verifiable governance of LLM agents).
 #
 #   https://w3id.org/tame/aco#       Agent Contract Ontology (ACO), namespace
-#   https://w3id.org/tame/aco/0.6    ACO version 0.6 (owl:versionIRI); any
+#   https://w3id.org/tame/aco/0.7    ACO version 0.7 (owl:versionIRI); any
 #                                    released version X.Y resolves to tag vX.Y
 #   https://w3id.org/tame/aco-shapes SHACL shapes for ACO contracts
 #
 # Source: https://github.com/YannisTzitzikas/tame-agents
-# The files are served from GitHub as raw Turtle. The targets can be changed
-# later without changing any ACO IRI.
+# Documentation (GitHub Pages): https://yannistzitzikas.github.io/tame-agents/
+#
+# Content negotiation: browsers (Accept: text/html) get the HTML documentation,
+# RDF clients get Turtle, RDF/XML, JSON-LD or N-Triples, as they ask; Turtle is
+# the default. A file extension selects a serialization explicitly.
 
 Options +FollowSymLinks
 RewriteEngine on
 
 # ---------------------------------------------------------------- ACO
-RewriteRule ^aco(\.ttl)?/?$ https://raw.githubusercontent.com/YannisTzitzikas/tame-agents/main/poc/poc/ontology/aco.ttl [R=303,L]
+RewriteRule ^aco\.ttl$     https://yannistzitzikas.github.io/tame-agents/aco/aco.ttl [R=303,L]
+RewriteRule ^aco\.rdf$     https://yannistzitzikas.github.io/tame-agents/aco/aco.rdf [R=303,L]
+RewriteRule ^aco\.jsonld$  https://yannistzitzikas.github.io/tame-agents/aco/aco.jsonld [R=303,L]
+RewriteRule ^aco\.nt$      https://yannistzitzikas.github.io/tame-agents/aco/aco.nt [R=303,L]
+RewriteRule ^aco\.html$    https://yannistzitzikas.github.io/tame-agents/aco/ [R=303,L]
 
-# Versioned IRIs, pinned to release tags (e.g. tag v0.6 in the source repository).
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^aco/?$ https://yannistzitzikas.github.io/tame-agents/aco/aco.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^aco/?$ https://yannistzitzikas.github.io/tame-agents/aco/aco.rdf [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^aco/?$ https://yannistzitzikas.github.io/tame-agents/aco/aco.jsonld [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^aco/?$ https://yannistzitzikas.github.io/tame-agents/aco/aco.nt [R=303,L]
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteRule ^aco/?$ https://yannistzitzikas.github.io/tame-agents/aco/ [R=303,L]
+RewriteRule ^aco/?$ https://yannistzitzikas.github.io/tame-agents/aco/aco.ttl [R=303,L]
+
+# Versioned IRIs, pinned to release tags (e.g. tag v0.7 in the source repository), as Turtle.
 RewriteRule ^aco/([0-9]+\.[0-9]+)/?$ https://raw.githubusercontent.com/YannisTzitzikas/tame-agents/v$1/poc/poc/ontology/aco.ttl [R=303,L]
 
 # ---------------------------------------------------------------- SHACL shapes
-RewriteRule ^aco-shapes(\.ttl)?/?$ https://raw.githubusercontent.com/YannisTzitzikas/tame-agents/main/poc/poc/ontology/aco-shapes.ttl [R=303,L]
+RewriteRule ^aco-shapes\.ttl$ https://yannistzitzikas.github.io/tame-agents/aco-shapes/aco-shapes.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteCond %{HTTP_ACCEPT} !text/turtle
+RewriteRule ^aco-shapes/?$ https://yannistzitzikas.github.io/tame-agents/aco-shapes/ [R=303,L]
+RewriteRule ^aco-shapes/?$ https://yannistzitzikas.github.io/tame-agents/aco-shapes/aco-shapes.ttl [R=303,L]
 
 # ---------------------------------------------------------------- project page
-RewriteRule ^$ https://github.com/YannisTzitzikas/tame-agents [R=302,L]
+RewriteRule ^$ https://yannistzitzikas.github.io/tame-agents/ [R=302,L]
