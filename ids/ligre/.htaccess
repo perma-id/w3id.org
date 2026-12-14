@@ -1,13 +1,15 @@
 # LiGre - Lemma Bank for Ancient Greek
 # https://w3id.org/ligre/       -> https://ligre-lod.github.io/ (project page)
+# https://w3id.org/ligre/sparql -> https://ligre-lod.github.io/sparql/ (SPARQL page)
 # https://w3id.org/ligre/data/... requested by a browser (HTML)
-#                               -> https://ligre-lod.github.io/query-interface/?iri=<the IRI>
-# https://w3id.org/ligre/<path> otherwise (Turtle, RDF/XML, JSON-LD, ...)
-#                               -> https://ligre.ugent.be/<path>, which negotiates the RDF format
+#                               -> https://ligre-lod.github.io/ligre_lemmabank/?iri=<the IRI>
+# https://w3id.org/ligre/data/... otherwise
+#                               -> the static file that describes the resource, in
+#                                  Turtle, JSON-LD, RDF/XML or N-Triples
 #
-# The resource page of the query interface shows the resource from the LiGre
-# Knowledge Base, which it queries as a static file in the browser. RDF
-# clients still get their format from the server at ligre.ugent.be.
+# Lemmas are in files of 100 (lemma 15308 in lemma/153.ttl, lemma 8 in
+# lemma/0.ttl), the resources of a corpus in a file per text. The knowledge
+# base, the lemma bank, the corpora and the linksets are described in void.ttl.
 # 302/303 (not 301) so clients don't cache the target host permanently.
 #
 # ## Contact
@@ -21,13 +23,24 @@ Options +FollowSymLinks
 RewriteEngine on
 
 RewriteRule ^$ https://ligre-lod.github.io/ [R=302,L]
+RewriteRule ^sparql/?$ https://ligre-lod.github.io/sparql/ [R=303,L]
 
-# Browsers: HTML wanted, and no RDF format asked for first. Requests with a
-# query string (e.g. LodView's ?output=) keep going to ligre.ugent.be.
-RewriteCond %{QUERY_STRING} ^$
+# Browsers: HTML wanted, and no RDF format asked for first. The former pages
+# of the resources were at <the IRI>.html.
 RewriteCond %{HTTP_ACCEPT} (text/html|application/xhtml\+xml)
 RewriteCond %{HTTP_ACCEPT} !^\s*(text/turtle|application/rdf\+xml|application/ld\+json|application/n-triples|application/n-quads|application/trig|text/n3)
-RewriteRule ^(data/.+)$ https://ligre-lod.github.io/query-interface/?iri=https://w3id.org/ligre/$1 [R=303,L,NE]
+RewriteRule ^(data/.+?)(\.html)?$ https://ligre-lod.github.io/ligre_lemmabank/?iri=https://w3id.org/ligre/$1 [R=303,L,NE]
 
-# Everything else: the server at ligre.ugent.be, which negotiates the format.
-RewriteRule ^(.*)$ https://ligre.ugent.be/$1 [R=303,L]
+# Everything else: the format that the client names first, by default Turtle.
+RewriteRule ^ - [E=FORMAT:ttl]
+RewriteCond %{HTTP_ACCEPT} ^((?!text/turtle|application/rdf\+xml|application/n-triples).)*application/ld\+json
+RewriteRule ^ - [E=FORMAT:jsonld]
+RewriteCond %{HTTP_ACCEPT} ^((?!text/turtle|application/ld\+json|application/n-triples).)*application/rdf\+xml
+RewriteRule ^ - [E=FORMAT:rdf]
+RewriteCond %{HTTP_ACCEPT} ^((?!text/turtle|application/ld\+json|application/rdf\+xml).)*application/n-triples
+RewriteRule ^ - [E=FORMAT:nt]
+
+RewriteRule ^data/id/lemma/([0-9]+)[0-9][0-9](\.html)?$ https://ligre-lod.github.io/ligre_lemmabank/lemma/$1.%{ENV:FORMAT} [R=303,L]
+RewriteRule ^data/id/lemma/[0-9][0-9]?(\.html)?$ https://ligre-lod.github.io/ligre_lemmabank/lemma/0.%{ENV:FORMAT} [R=303,L]
+RewriteRule ^data/corpora/([^/]+)/id/corpus/([^/]+) https://ligre-lod.github.io/ligre_lemmabank/corpora/$1/$2.%{ENV:FORMAT} [R=303,L]
+RewriteRule ^ https://ligre-lod.github.io/ligre_lemmabank/void.%{ENV:FORMAT} [R=303,L]
