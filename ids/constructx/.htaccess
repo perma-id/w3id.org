@@ -1,22 +1,40 @@
-# Construct-X Core Ontologies
+# Construct-X Ontologies
 # Project: https://github.com/project-construct-x/constructx-ontologies
 # Maintainer: Sven Zentgraf <sven.zentgraf@rub.de> (GitHub: TC131425)
-# Core module IDs map to stable filenames under modules/core/ on GitHub Pages.
 
 RewriteEngine On
 RewriteRule ^$ https://project-construct-x.github.io/constructx-ontologies/ [R=302,L]
 
-# Leave the other project resource families available for their own rules.
-RewriteRule ^(?:shapes/)?(?:alignment|catalog|docs|id|shapes|vocab)(?:/core)?/?$ - [L]
+# Exact vocabulary editions always serve Turtle.
+RewriteRule ^vocab/((?:[a-z][a-z0-9-]*/)*[a-z][a-z0-9-]*)/([0-9]+\.[0-9]+\.[0-9]+)/?$ https://project-construct-x.github.io/constructx-ontologies/datasets/published/$1/versions/$2.ttl [R=303,L]
 
-RewriteRule ^shapes/([a-z][a-z0-9-]*)/core/?$ https://project-construct-x.github.io/constructx-ontologies/modules/core/$1/shapes/core.ttl [R=303,L]
-
-RewriteRule ^[a-z][a-z0-9-]*/?$ - [E=CONSTRUCTX_MODULE:1]
+# Current ontologies and vocabularies have HTML and Turtle representations.
+RewriteRule ^(?:[a-z][a-z0-9-]*|vocab/(?:[a-z][a-z0-9-]*/)*[a-z][a-z0-9-]*)/?$ - [E=CONSTRUCTX_NEGOTIATE:1]
 <IfModule mod_headers.c>
-    Header always merge Vary Accept env=CONSTRUCTX_MODULE
+    Header always merge Vary Accept env=CONSTRUCTX_NEGOTIATE
 </IfModule>
-
+RewriteCond %{ENV:CONSTRUCTX_NEGOTIATE} =1
 RewriteCond %{HTTP_ACCEPT} "(^|,)\s*text/turtle\s*(;[^,]*)?(,|$)" [NC]
 RewriteCond %{HTTP_ACCEPT} "!(^|,)\s*text/turtle\s*;[^,]*\bq=0(?:\.0*)?\s*(;|,|$)" [NC]
-RewriteRule ^([a-z][a-z0-9-]*)/?$ https://project-construct-x.github.io/constructx-ontologies/modules/core/$1/ontology/ontology.ttl [R=303,L]
-RewriteRule ^([a-z][a-z0-9-]*)/?$ https://project-construct-x.github.io/constructx-ontologies/modules/core/$1/docs/$1.html [R=303,L]
+RewriteRule ^ - [E=CONSTRUCTX_TURTLE:1]
+
+RewriteCond %{ENV:CONSTRUCTX_TURTLE} =1
+RewriteRule ^vocab/((?:[a-z][a-z0-9-]*/)*[a-z][a-z0-9-]*)/?$ https://project-construct-x.github.io/constructx-ontologies/datasets/published/$1/data.ttl [R=303,L]
+RewriteRule ^vocab/((?:[a-z][a-z0-9-]*/)*[a-z][a-z0-9-]*)/?$ https://project-construct-x.github.io/constructx-ontologies/datasets/published/$1/index.html [R=303,L]
+
+# Any object type with a GUID and numbered revision follows the same storage layout.
+RewriteRule ^id/([a-z][a-z0-9-]*)/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/?$ https://project-construct-x.github.io/constructx-ontologies/datasets/reference/objects/$1/$2/current.ttl [R=303,L]
+RewriteRule ^id/([a-z][a-z0-9-]*)/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/revision/([1-9][0-9]*)/?$ https://project-construct-x.github.io/constructx-ontologies/datasets/reference/objects/$1/$2/revision/$3.ttl [R=303,L]
+
+# Reserve resource families before applying ontology and named shape rules.
+RewriteRule ^(?:alignment|catalog|docs|id|vocab)(?:/|$) - [L]
+RewriteRule ^shapes/(?:alignment|catalog|docs|id|shapes|vocab)(?:/|$) - [L]
+
+RewriteRule ^shapes/([a-z][a-z0-9-]*)/([a-z][a-z0-9-]*)/([0-9]+\.[0-9]+\.[0-9]+)/?$ https://project-construct-x.github.io/constructx-ontologies/modules/$1/versions/$3/shapes/$2.ttl [R=303,L]
+RewriteRule ^shapes/([a-z][a-z0-9-]*)/([a-z][a-z0-9-]*)/?$ https://project-construct-x.github.io/constructx-ontologies/modules/$1/shapes/$2.ttl [R=303,L]
+RewriteRule ^shapes(?:/|$) - [L]
+RewriteRule ^([a-z][a-z0-9-]*)/([0-9]+\.[0-9]+\.[0-9]+)/?$ https://project-construct-x.github.io/constructx-ontologies/modules/$1/versions/$2/ontology.ttl [R=303,L]
+
+RewriteCond %{ENV:CONSTRUCTX_TURTLE} =1
+RewriteRule ^([a-z][a-z0-9-]*)/?$ https://project-construct-x.github.io/constructx-ontologies/modules/$1/ontology/ontology.ttl [R=303,L]
+RewriteRule ^([a-z][a-z0-9-]*)/?$ https://project-construct-x.github.io/constructx-ontologies/modules/$1/docs/$1.html [R=303,L]
