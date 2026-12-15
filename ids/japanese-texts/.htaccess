@@ -31,17 +31,26 @@ RewriteCond %{HTTP_ACCEPT} text/turtle
 RewriteRule ^vocab/?$ https://jt.ldas.jp/vocab.ttl [R=303,L]
 RewriteRule ^vocab/?$ https://jt.ldas.jp/vocab.ttl [R=303,L]
 
-# Work URIs: HTML goes to the work page (the list of its passages); Turtle goes
-# to the dump, which describes the work (there is no Turtle file per work yet).
+# Work URIs (single path segment, e.g. kokin, ogura-hyakunin, genji):
+# HTML goes to the work page (the list of its passages); Turtle goes to the
+# full dump, which describes every work (there is no Turtle file per work yet).
 RewriteCond %{HTTP_ACCEPT} text/turtle
-RewriteRule ^(kokin|ogura-hyakunin)/?$ https://jt.ldas.jp/japanese-texts.ttl [R=303,L]
-RewriteRule ^(kokin|ogura-hyakunin)/?$ https://jt.ldas.jp/$1/ [R=303,L]
+RewriteRule ^([^/]+)/?$ https://jt.ldas.jp/japanese-texts.ttl [R=303,L]
+RewriteRule ^([^/]+)/?$ https://jt.ldas.jp/$1/ [R=303,L]
 
-# Passage URIs
-# (e.g. kokin/poem/406, kokin/preface/kana, ogura-hyakunin/poem/7).
+# Assertion (relation) URIs (e.g. relation/rd5a928efe0):
+# There is no per-assertion page or Turtle file; Turtle goes to the full dump
+# and HTML goes to the top page. Must precede the generic passage rules below.
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^relation/.+$ https://jt.ldas.jp/japanese-texts.ttl [R=303,L]
+RewriteRule ^relation/.+$ https://jt.ldas.jp/ [R=303,L]
+
+# Passage URIs (two or more path segments,
+# e.g. kokin/poem/406, kokin/preface/kana, ogura-hyakunin/poem/7,
+# genji/chapter/12, genji/poem/1).
 # 303 (See Other) is used because these URIs name abstract works and passages
 # (non-information resources), not the HTML or Turtle documents describing them.
 RewriteCond %{HTTP_ACCEPT} text/turtle
-RewriteRule ^((?:[^/]+/)*[^/]+)/?$ https://jt.ldas.jp/$1.ttl [R=303,L]
+RewriteRule ^([^/]+/(?:[^/]+/)*[^/]+)/?$ https://jt.ldas.jp/$1.ttl [R=303,L]
 
-RewriteRule ^((?:[^/]+/)*[^/]+)/?$ https://jt.ldas.jp/$1 [R=303,L]
+RewriteRule ^([^/]+/(?:[^/]+/)*[^/]+)/?$ https://jt.ldas.jp/$1 [R=303,L]

@@ -13,6 +13,9 @@ Examples:
 - `https://w3id.org/japanese-texts/kokin/poem/406` — passage URI (HTML by default, Turtle when `Accept: text/turtle`)
 - `https://w3id.org/japanese-texts/kokin/preface/kana` — passage URI (Kana preface)
 - `https://w3id.org/japanese-texts/ogura-hyakunin/poem/7` — passage URI (Ogura hyakunin isshu 7)
+- `https://w3id.org/japanese-texts/genji` — work URI (The Tale of Genji)
+- `https://w3id.org/japanese-texts/genji/chapter/12` — passage URI (The Tale of Genji, chapter 12 Suma)
+- `https://w3id.org/japanese-texts/genji/poem/1` — passage URI (The Tale of Genji, poem 1)
 - `https://w3id.org/japanese-texts/vocab` — vocabulary (`vocab.ttl`, terms such as `vocab#samePoem`)
 - `https://w3id.org/japanese-texts/dump` — full RDF dump (`japanese-texts.ttl`)
 
