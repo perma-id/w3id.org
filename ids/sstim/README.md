@@ -54,9 +54,9 @@ still compacts and expands as it did.
 | `/sstim/framework/bsc` | BSC framework catalog record |
 | `/sstim/framework/bsc/vocab` | The BSC framework's own vocabulary, not part of SSTIM (Turtle; browsers open the knowledge browser) |
 | `/sstim/framework/bsc/shapes` | The BSC framework's SHACL shapes (Turtle only) |
-| `/sstim/implementation/bsclab` | BSC Lab implementation catalog record |
-| `/sstim/implementation/biosyncare` | BioSynCare application catalog record |
-| `/sstim/implementation/bsclab/component/patch-studio` | Patch Studio software-component catalog record |
+| `/sstim/implementation/bsclab` | BSC Lab implementation catalog record; browsers open its profile page |
+| `/sstim/implementation/biosyncare` | BioSynCare application catalog record; browsers open its profile page |
+| `/sstim/implementation/bsclab/component/patch-studio` | Patch Studio software-component catalog record; browsers open its profile page |
 | `/sstim/implementation/bsclab/{preset,protocol,experiment}/{name}` | Committed presets, protocols and experiments, one Turtle file each |
 | `/sstim/implementation/bsclab/evidence/{path}` | Committed evidence records, nested paths included |
 | `/sstim/ref/{KEY}` | Committed bibliographic references |
