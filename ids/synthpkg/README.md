@@ -7,4 +7,4 @@ Maintainers:
 - Andreas Ekelhart, SBA Research (aekelhart@sba-research.org)
 - Cristóbal Veas (GitHub: @cristobalvch)
 
-Source and documentation: https://github.com/cristobalvch/synthpkg
+Source and documentation: https://github.com/sbaresearch/synthPKG
