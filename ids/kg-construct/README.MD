@@ -25,7 +25,7 @@ YARRRML
 * Test-cases: https://w3id.org/kg-construct/yarrrml/test-cases
 * Schema: https://w3id.org/kg-construct/yarrrml/schema
 
-Contacts: 
+Contacts:
 * David Chaves-Fraga
 	* Email: <david.chaves@usc.es>
 	* GitHub ID : [@dachafra](https://github.com/dachafra)
