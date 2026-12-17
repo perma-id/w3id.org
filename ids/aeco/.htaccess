@@ -3,9 +3,13 @@
 # Permanent identifiers for the Aecoware Open Taxonomy, an open SKOS taxonomy
 # for architecture, engineering, construction and operations.
 #
-# https://w3id.org/aeco/ and every concept IRI under it, such as
-# https://w3id.org/aeco/aeco-01008, redirect to https://aecoware.github.io/aecxonomy/
-# RDF clients get Turtle or JSON-LD. Browsers get the explorer, opened at the concept.
+# https://w3id.org/aeco/ redirects to https://aecoware.github.io/aecxonomy/
+# RDF clients get the whole taxonomy as Turtle or JSON-LD; browsers get the explorer.
+#
+# A concept IRI such as https://w3id.org/aeco/aeco-01008 redirects to that one
+# concept under https://aecoware.github.io/aecxonomy/c/: its Turtle, its JSON-LD,
+# or its page.
+#
 # https://w3id.org/aeco/mappings gives the links to outside standards in Turtle.
 #
 # ## Contact
@@ -20,14 +24,23 @@ RewriteEngine on
 # Links to outside standards
 RewriteRule ^mappings$ https://aecoware.github.io/aecxonomy/aeco-mappings.ttl [R=303,L]
 
-# Turtle
+# One concept, named by its code: its own Turtle, its own JSON-LD, or its page.
+# These come before the rules for the whole taxonomy, so a code is matched first.
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^(aeco-[0-9]{5})$ https://aecoware.github.io/aecxonomy/c/$1.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^(aeco-[0-9]{5})$ https://aecoware.github.io/aecxonomy/c/$1.jsonld [R=303,L]
+
+RewriteRule ^(aeco-[0-9]{5})$ https://aecoware.github.io/aecxonomy/c/$1.html [R=303,L]
+
+# The whole taxonomy, as Turtle
 RewriteCond %{HTTP_ACCEPT} text/turtle
 RewriteRule ^ https://aecoware.github.io/aecxonomy/aeco.ttl [R=303,L]
 
-# JSON-LD
+# The whole taxonomy, as JSON-LD
 RewriteCond %{HTTP_ACCEPT} application/ld\+json
 RewriteRule ^ https://aecoware.github.io/aecxonomy/aeco.jsonld [R=303,L]
 
-# Browsers and everything else: the explorer, opened at the concept when one is named
-RewriteRule ^(aeco-[0-9]{5})$ https://aecoware.github.io/aecxonomy/#$1 [R=303,NE,L]
+# Browsers and everything else: the explorer
 RewriteRule ^ https://aecoware.github.io/aecxonomy/ [R=303,L]
