@@ -1,0 +1,45 @@
+# # /kognio/
+#
+# Persistent IRIs for kognio building blocks. Each building block has its own
+# path below /kognio/.
+#
+# /kognio/records/  Records taxonomy (SKOS concept schemes) for document
+#                   management, https://github.com/kogn-io/records
+#                   Scheme IRIs:  /kognio/records/<scheme>
+#                   Concept IRIs: /kognio/records/<scheme>/<slug>
+#
+# ## Contact
+# This space is administered by:
+#
+# Fred Robert Hauschel
+# info@hauschel.de
+# GitHub username: hauschel
+
+RewriteEngine on
+
+# --- records: ontology -----------------------------------------------------
+# Not published yet; until it is, the IRI goes to the viewer.
+
+RewriteRule ^records/ontology$ https://kogn-io.github.io/records/ [R=303,L]
+
+# --- records: Turtle -------------------------------------------------------
+# One Turtle file per scheme, vocab/<scheme>.ttl, covering the scheme and all
+# of its concepts. doctype is the one exception to that file name.
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^records/doctype(/[a-z0-9-]+)?$ https://kogn-io.github.io/records/vocab/facet-doctype.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^records/([a-z0-9-]+)(/[a-z0-9-]+)?$ https://kogn-io.github.io/records/vocab/$1.ttl [R=303,L]
+
+# --- records: HTML ---------------------------------------------------------
+# Concepts have their own page; schemes and anything else under records/
+# go to the viewer.
+
+RewriteRule ^records/([a-z0-9-]+)/([a-z0-9-]+)$ https://kogn-io.github.io/records/$1/$2/ [R=303,L]
+
+RewriteRule ^records(/.*)?$ https://kogn-io.github.io/records/ [R=303,L]
+
+# --- kognio ----------------------------------------------------------------
+
+RewriteRule ^$ https://github.com/kogn-io [R=302,L]
