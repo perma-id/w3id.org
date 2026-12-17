@@ -7,7 +7,7 @@
 # Source repository: https://gitlab.com/gustavosouto/ontodisinfo-electoral
 # Documentation:     https://gustavosouto.gitlab.io/ontodisinfo-electoral/
 # License:           CC-BY-4.0
-# Maintainer:        Gustavo Souto Silva de Barros Santos <gssbs@cin.ufpe.br>
+# Maintainer:        Gustavo Souto Silva de Barros Santos <gustavo.soutosbs@upe.br>
 #
 # Content negotiation strategy:
 #   - `Accept: text/html` (browsers)     -> human-readable documentation
@@ -46,9 +46,9 @@ RewriteCond %{HTTP_ACCEPT} text/html
 RewriteRule ^$  https://gustavosouto.gitlab.io/ontodisinfo-electoral/  [R=302,L]
 # RDF tools -> consolidated Turtle pinned to the latest release tag
 RewriteCond %{HTTP_ACCEPT} (text/turtle|application/(rdf\+xml|x-turtle|ld\+json|n-triples|n-quads))
-RewriteRule ^$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.11.0/ontology/composition/ontodis-full.ttl  [R=302,L]
+RewriteRule ^$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.12.0/ontology/composition/ontodis-full.ttl  [R=302,L]
 # Default (no Accept header, curl, etc.) -> Turtle, Linked Data convention
-RewriteRule ^$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.11.0/ontology/composition/ontodis-full.ttl  [R=302,L]
+RewriteRule ^$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.12.0/ontology/composition/ontodis-full.ttl  [R=302,L]
 
 # =============================================================================
 # 2. Individual modules with content negotiation
@@ -58,44 +58,49 @@ RewriteRule ^$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.1
 # --- core ---
 RewriteCond %{HTTP_ACCEPT} text/html
 RewriteRule ^core/?$  https://gustavosouto.gitlab.io/ontodisinfo-electoral/modules/core/  [R=302,L]
-RewriteRule ^core/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.11.0/ontology/domain/core/ontodis-core.ttl  [R=302,L]
+RewriteRule ^core/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.12.0/ontology/domain/core/ontodis-core.ttl  [R=302,L]
 
 # --- ml ---
 RewriteCond %{HTTP_ACCEPT} text/html
 RewriteRule ^ml/?$  https://gustavosouto.gitlab.io/ontodisinfo-electoral/modules/ml/  [R=302,L]
-RewriteRule ^ml/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.11.0/ontology/domain/ml/ontodis-ml.ttl  [R=302,L]
+RewriteRule ^ml/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.12.0/ontology/domain/ml/ontodis-ml.ttl  [R=302,L]
 
 # --- electoral ---
 RewriteCond %{HTTP_ACCEPT} text/html
 RewriteRule ^electoral/?$  https://gustavosouto.gitlab.io/ontodisinfo-electoral/modules/electoral/  [R=302,L]
-RewriteRule ^electoral/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.11.0/ontology/domain/electoral/ontodis-elec.ttl  [R=302,L]
+RewriteRule ^electoral/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.12.0/ontology/domain/electoral/ontodis-elec.ttl  [R=302,L]
 
 # --- legal ---
 RewriteCond %{HTTP_ACCEPT} text/html
 RewriteRule ^legal/?$  https://gustavosouto.gitlab.io/ontodisinfo-electoral/modules/legal/  [R=302,L]
-RewriteRule ^legal/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.11.0/ontology/domain/legal/ontodis-legal.ttl  [R=302,L]
+RewriteRule ^legal/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.12.0/ontology/domain/legal/ontodis-legal.ttl  [R=302,L]
 
 # --- inference ---
 RewriteCond %{HTTP_ACCEPT} text/html
 RewriteRule ^inference/?$  https://gustavosouto.gitlab.io/ontodisinfo-electoral/modules/inference/  [R=302,L]
-RewriteRule ^inference/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.11.0/ontology/application/ontodis-inference.ttl  [R=302,L]
+RewriteRule ^inference/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.12.0/ontology/application/ontodis-inference.ttl  [R=302,L]
 
 # --- alignments (external) ---
 RewriteCond %{HTTP_ACCEPT} text/html
 RewriteRule ^alignments/?$  https://gustavosouto.gitlab.io/ontodisinfo-electoral/reference/alignments/  [R=302,L]
-RewriteRule ^alignments/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.11.0/ontology/adapter/ontodis-alignments.ttl  [R=302,L]
+RewriteRule ^alignments/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.12.0/ontology/adapter/ontodis-alignments.ttl  [R=302,L]
 
 # --- gufo-alignment (no dedicated doc page; always Turtle) ---
-RewriteRule ^gufo-alignment/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.11.0/ontology/adapter/ontodis-gufo-alignment.ttl  [R=302,L]
+RewriteRule ^gufo-alignment/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.12.0/ontology/adapter/ontodis-gufo-alignment.ttl  [R=302,L]
+
+# --- instances (sample individuals used in the documented scenarios) ---
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteRule ^instances/?$  https://gustavosouto.gitlab.io/ontodisinfo-electoral/reference/individuals/  [R=302,L]
+RewriteRule ^instances/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.12.0/data/instances/sample-scde-2022.ttl  [R=302,L]
 
 # --- policy (no dedicated doc page; always Turtle) ---
-RewriteRule ^policy/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.11.0/ontology/policy/ontodis-policy.ttl  [R=302,L]
+RewriteRule ^policy/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.12.0/ontology/policy/ontodis-policy.ttl  [R=302,L]
 
 # --- policy/rules (no dedicated doc page; always Turtle) ---
-RewriteRule ^policy/rules/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.11.0/ontology/policy/policy-rules.ttl  [R=302,L]
+RewriteRule ^policy/rules/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.12.0/ontology/policy/policy-rules.ttl  [R=302,L]
 
 # --- full integrated (entry point for Protege/reasoners) ---
-RewriteRule ^full/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.11.0/ontology/composition/ontodis-full.ttl  [R=302,L]
+RewriteRule ^full/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.12.0/ontology/composition/ontodis-full.ttl  [R=302,L]
 
 # =============================================================================
 # 3. Versioned IRIs (owl:versionIRI)
@@ -380,6 +385,23 @@ RewriteRule ^2\.11\.0/alignments$       https://gitlab.com/gustavosouto/ontodisi
 RewriteRule ^2\.11\.0/gufo-alignment$   https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.11.0/ontology/adapter/ontodis-gufo-alignment.ttl  [R=302,L]
 RewriteRule ^2\.11\.0/full$             https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.11.0/ontology/composition/ontodis-full.ttl  [R=302,L]
 
+
+# --- 2.12.0 ---
+# Minor: signature, availability, publication and start of force of the norms
+# are now separate dates. New properties legal:dataPublicacaoNorma
+# (dcterms:issued) and legal:dataDisponibilizacao (dcterms:available);
+# legal:dataNorma now means signature or judgment only. Start of force
+# corrected for 13 norms, and four SHACL shapes check the order of the dates.
+# No IRI removed or renamed.
+RewriteRule ^2\.12\.0/core$             https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.12.0/ontology/domain/core/ontodis-core.ttl  [R=302,L]
+RewriteRule ^2\.12\.0/ml$               https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.12.0/ontology/domain/ml/ontodis-ml.ttl  [R=302,L]
+RewriteRule ^2\.12\.0/electoral$        https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.12.0/ontology/domain/electoral/ontodis-elec.ttl  [R=302,L]
+RewriteRule ^2\.12\.0/legal$            https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.12.0/ontology/domain/legal/ontodis-legal.ttl  [R=302,L]
+RewriteRule ^2\.12\.0/inference$        https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.12.0/ontology/application/ontodis-inference.ttl  [R=302,L]
+RewriteRule ^2\.12\.0/alignments$       https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.12.0/ontology/adapter/ontodis-alignments.ttl  [R=302,L]
+RewriteRule ^2\.12\.0/gufo-alignment$   https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.12.0/ontology/adapter/ontodis-gufo-alignment.ttl  [R=302,L]
+RewriteRule ^2\.12\.0/full$             https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.12.0/ontology/composition/ontodis-full.ttl  [R=302,L]
+
 # =============================================================================
 # 3b. Versioned IRIs as declared by owl:versionIRI and owl:priorVersion
 #     Pattern <module>/<X.Y.Z>, and <X.Y.Z> alone for the integrated ontology.
@@ -408,7 +430,7 @@ RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)$  https://gitlab.com/gustavosouto/ontodisi
 # =============================================================================
 RewriteRule ^docs/?$             https://gustavosouto.gitlab.io/ontodisinfo-electoral/                    [R=302,L]
 RewriteRule ^about/?$            https://gustavosouto.gitlab.io/ontodisinfo-electoral/about/              [R=302,L]
-RewriteRule ^cite/?$             https://gustavosouto.gitlab.io/ontodisinfo-electoral/about/#como-citar   [R=302,L]
+RewriteRule ^cite/?$             https://gustavosouto.gitlab.io/ontodisinfo-electoral/about/#como-citar   [R=302,NE,L]
 RewriteRule ^scenarios/?$        https://gustavosouto.gitlab.io/ontodisinfo-electoral/scenarios/          [R=302,L]
 RewriteRule ^pipeline/?$         https://gustavosouto.gitlab.io/ontodisinfo-electoral/pipeline/           [R=302,L]
 RewriteRule ^reproducibility/?$  https://gustavosouto.gitlab.io/ontodisinfo-electoral/reproducibility/    [R=302,L]
@@ -417,5 +439,5 @@ RewriteRule ^metrics/?$          https://gustavosouto.gitlab.io/ontodisinfo-elec
 # =============================================================================
 # 5. Convenience redirects
 # =============================================================================
-RewriteRule ^latest/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.11.0/ontology/composition/ontodis-full.ttl  [R=302,L]
+RewriteRule ^latest/?$  https://gitlab.com/gustavosouto/ontodisinfo-electoral/-/raw/v2.12.0/ontology/composition/ontodis-full.ttl  [R=302,L]
 RewriteRule ^repo/?$    https://gitlab.com/gustavosouto/ontodisinfo-electoral                                                      [R=302,L]

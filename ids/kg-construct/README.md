@@ -20,10 +20,15 @@ KROWN:
 W3C-Chater
 * https://w3id.org/kg-construct/rml-wg-charter
 
-Contacts: 
+YARRRML
+* Spec: https://w3id.org/kg-construct/yarrrml/spec
+* Test-cases: https://w3id.org/kg-construct/yarrrml/test-cases
+* Schema: https://w3id.org/kg-construct/yarrrml/schema
+
+Contacts:
 * David Chaves-Fraga
 	* Email: <david.chaves@usc.es>
 	* GitHub ID : [@dachafra](https://github.com/dachafra)
-* Anastasia Dimou 
-	* Email: <anastasia.dimou@kuleuven.be>
-	* GitHub ID : [@andimou](https://github.com/andimou)
+* Ben de Meester
+	* Email: <Ben.DeMeester@UGent.be>
+	* GitHub ID : [@bjdmeest](https://github.com/bjdmeest)

@@ -15,12 +15,14 @@ The ontology has been created by Tomas Bueno Momčilović, scientific researcher
 | Path under `https://w3id.org/OntoGSN` | Target |
 | :--- | :--- |
 | `/` | the website, https://fortiss.github.io/OntoGSN/ |
-| `/ontology` | the current ontology on the `main` branch of https://github.com/fortiss/OntoGSN, as Turtle, JSON-LD or RDF/XML by the `Accept` header |
-| `/ontology/{x.y.z}` | the same three files at the git tag `v{x.y.z}`. A new version needs no new rule |
-| `/ontology/core`, `/pattern`, `/modular`, `/confidence`, `/dialectic` | the ontology cut by section of the GSN standard, Turtle |
-| `/shapes`, `/shapes/{section}` | the SHACL shapes, Turtle |
-| `/augmentation`, `/augmentation/shapes`, `/alignment` | the augmentation, its shapes and the alignment, Turtle |
-| `/design`, `/design/{data,queries,augmentations}`, `/alignment/design`, `/augmentation/design` | the design record, Turtle |
+| `/ontology` | the current ontology on the `main` branch of https://github.com/fortiss/OntoGSN, as Turtle, JSON-LD or RDF/XML by the `Accept` header. `text/html` leads to the documentation on the website |
+| `/ontology/{x.y.z}` | the same three files at the git tag `v{x.y.z}`. A new version needs no new rule. The tags up to `v1.4.0` hold the files at other paths, so they have rules of their own |
+| `/shapes` | the SHACL shapes, Turtle |
+| `/augmentation` | the augmentation, content negotiated: Turtle, JSON-LD or RDF/XML. `text/html` leads to its page on the website |
+| `/augmentation/shapes` | the shapes of the augmentation, Turtle |
+| `/alignment`, `/alignment/{argo,aif,amo,sacm}` | the alignments: the file that imports all four, and one file for each model, Turtle |
+| `/augmentation/{x.y.z}` | the same three files at the git tag `augmentation-v{x.y.z}`. A new version needs no new rule. The tags up to `augmentation-v0.7.0` hold Turtle only, so they have a rule of their own |
+| `/design` | the design record, Turtle |
 | `/playground` | the playground on the website |
 
 Any other path answers 404.

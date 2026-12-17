@@ -1,0 +1,53 @@
+# # /sitolub/
+#
+# SiToLub Ontology, the vocabulary of the SiToLub platform (Horizon Europe
+# project, Grant Agreement No. 101138807).
+#
+# https://w3id.org/sitolub and its terms (https://w3id.org/sitolub#...)
+# redirect to the documentation and ontology files published with GitHub
+# Pages from https://github.com/fundaciontekniker/sitolub-ontology.
+# RDF clients get the format they ask for; everything else gets the HTML
+# documentation.
+#
+# ## Contact
+# This space is administered by:
+#
+# Fundación Tekniker
+# GitHub username: fundaciontekniker
+#
+# Riccardo Cocola
+# GitHub username: rcocola
+
+RewriteEngine on
+
+# Ontology IRI
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^$ https://fundaciontekniker.github.io/sitolub-ontology/ontology.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^$ https://fundaciontekniker.github.io/sitolub-ontology/ontology.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^$ https://fundaciontekniker.github.io/sitolub-ontology/ontology.jsonld [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^$ https://fundaciontekniker.github.io/sitolub-ontology/ontology.nt [R=303,L]
+
+RewriteRule ^$ https://fundaciontekniker.github.io/sitolub-ontology/index-en.html [R=303,L]
+
+# Version IRIs, e.g. https://w3id.org/sitolub/5.3.1
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://fundaciontekniker.github.io/sitolub-ontology/$1/ontology.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://fundaciontekniker.github.io/sitolub-ontology/$1/ontology.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://fundaciontekniker.github.io/sitolub-ontology/$1/ontology.jsonld [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://fundaciontekniker.github.io/sitolub-ontology/$1/ontology.nt [R=303,L]
+
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://fundaciontekniker.github.io/sitolub-ontology/index-en.html [R=303,L]

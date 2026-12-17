@@ -8,7 +8,8 @@
 # https://w3id.org/causalway/CausalNode, and the instance IRIs CausalWay mints
 # under graph/, model/, query/, answer/, ...) redirects (303):
 #   Accept: text/turtle  -> the vocabulary as Turtle
-#   anything else        -> the vocabulary's documentation
+#   anything else        -> the vocabulary's HTML documentation; a term IRI
+#                           goes to that term's entry in it
 #
 # ## Contact
 # This space is administered by:
@@ -21,4 +22,5 @@ RewriteEngine on
 RewriteCond %{HTTP_ACCEPT} text/turtle
 RewriteRule ^.*$ https://cdn.jsdelivr.net/gh/SDM-TIB/CausalWay@main/causalway/ontology.ttl [R=303,L]
 
-RewriteRule ^.*$ https://github.com/SDM-TIB/CausalWay#rdf-output-and-the-cw-vocabulary [R=303,L,NE]
+RewriteRule ^([A-Za-z]+)$ https://sdm-tib.github.io/CausalWay/vocab/#$1 [R=303,L,NE]
+RewriteRule ^.*$ https://sdm-tib.github.io/CausalWay/vocab/ [R=303,L]
