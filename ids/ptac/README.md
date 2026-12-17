@@ -14,4 +14,4 @@ entry on the homepage, or to the RDF for clients that send `Accept: text/turtle`
 
 ## Contacts
 
-* Public Transit Archive, admin@publictransitarchive.org, GitHub: ThePublicTransitArchive
+* Public Transit Archive, admin@publictransitarchive.org, GitHub: @simgaymer, GitHub Organization: @ThePublicTransitArchive
