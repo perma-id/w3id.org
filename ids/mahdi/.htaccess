@@ -1,0 +1,33 @@
+# # /mahdi/
+#
+# Personal test space for vocabulary identifiers
+# (AmCAT team, Societal Analytics Lab, VU Amsterdam).
+#
+# https://w3id.org/mahdi/ redirects to https://geo-mahdi.github.io/w3id-test/
+# Term IRIs such as https://w3id.org/mahdi/vocab/test/1/1 are content-negotiated:
+# Turtle and JSON-LD for machines, HTML for everything else.
+#
+# ## Contact
+# This space is administered by:
+#
+# - Mahdi Rahimi
+#   - GitHub username: Geo-Mahdi
+
+RewriteEngine on
+
+# Vocabulary (concept scheme): https://w3id.org/mahdi/vocab/test/1/
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^vocab/test/1/$ https://geo-mahdi.github.io/w3id-test/vocab/test/1/term.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^vocab/test/1/$ https://geo-mahdi.github.io/w3id-test/vocab/test/1/term.jsonld [R=303,L]
+RewriteRule ^vocab/test/1/$ https://geo-mahdi.github.io/w3id-test/vocab/test/1/ [R=303,L]
+
+# Terms (concepts): https://w3id.org/mahdi/vocab/test/1/<code>
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^vocab/test/1/([A-Za-z0-9._-]+)$ https://geo-mahdi.github.io/w3id-test/vocab/test/1/$1/term.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^vocab/test/1/([A-Za-z0-9._-]+)$ https://geo-mahdi.github.io/w3id-test/vocab/test/1/$1/term.jsonld [R=303,L]
+RewriteRule ^vocab/test/1/([A-Za-z0-9._-]+)$ https://geo-mahdi.github.io/w3id-test/vocab/test/1/$1/ [R=303,L]
+
+# Everything else keeps its path on the test site.
+RewriteRule ^(.*)$ https://geo-mahdi.github.io/w3id-test/$1 [R=302,L]
