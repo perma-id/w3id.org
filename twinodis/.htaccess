@@ -1,0 +1,23 @@
+# w3id.org/twinodis : TwinODIS knowledge graph (MFAO-XAI ontology, SHACL shapes)
+# Maintainer: GitHub philipposg
+# Target: https://philipposg.github.io/twinodis-kg (GitHub Pages of github.com/philipposg/twinodis-kg)
+Options +FollowSymLinks
+RewriteEngine on
+
+# Versioned ontology document (any Accept header)
+RewriteRule ^mfao/([0-9.]+)/?$ https://philipposg.github.io/twinodis-kg/ontology/$1/meteorology_v1.ttl [R=303,L]
+
+# Ontology: mfao# and xai# terms live in one document. RDF clients get Turtle, browsers the HTML page.
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [OR]
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^(mfao|xai)/?$ https://philipposg.github.io/twinodis-kg/ontology/meteorology_v1.ttl [R=303,L]
+RewriteRule ^(mfao|xai)/?$ https://philipposg.github.io/twinodis-kg/ontology/ [R=303,L]
+
+# SHACL shapes
+RewriteRule ^shapes/?$ https://philipposg.github.io/twinodis-kg/ontology/shapes.ttl [R=303,L]
+
+# Instance data: no public per-resource service; point to the documentation
+RewriteRule ^data/(.*)$ https://philipposg.github.io/twinodis-kg/ [R=303,L]
+
+RewriteRule ^$ https://philipposg.github.io/twinodis-kg/ [R=302,L]
