@@ -8,67 +8,120 @@
 # GitHub username: IlyesTebourski
 # Email: ilyes.tebourski@lisn.fr
 #
-# Identifier examples:
-# https://w3id.org/ns4kge/ontology
-# https://w3id.org/ns4kge/ontology#Article
-# https://w3id.org/ns4kge/ontology#hasConfiguration
-# https://w3id.org/ns4kge/ontology/1.0.0
+# Identifier examples (version 3):
+# https://w3id.org/ns4kge/core
+# https://w3id.org/ns4kge/core#Configuration
+# https://w3id.org/ns4kge/core/3.0.0
+# https://w3id.org/ns4kge/kge
+# https://w3id.org/ns4kge/kge-vocab
+# https://w3id.org/ns4kge/gnn
+# https://w3id.org/ns4kge/mls-alignment
+# https://w3id.org/ns4kge/shapes
 # https://w3id.org/ns4kge/kg
-# https://w3id.org/ns4kge/kg/1.0.0
-# https://w3id.org/ns4kge/id/article/eans
+# https://w3id.org/ns4kge/kg/3.0.0
+# https://w3id.org/ns4kge/id/article/a001
+#
+# Version 1 identifiers (https://w3id.org/ns4kge/ontology, .../ontology/1.0.0,
+# .../kg/1.0.0) keep resolving to the version 1 files.
 Options -MultiViews
 AddType text/turtle .ttl
 Header set Access-Control-Allow-Origin *
 RewriteEngine On
 # Project landing page
 RewriteRule ^$ https://github.com/IlyesTebourski/ns4kge-ontology [R=303,L]
-# Ontology, latest version, human-readable
+
+### Version 3 ontology modules
+# Ontology module, version 3.0.0, human-readable
 RewriteCond %{HTTP_ACCEPT} text/html [OR]
 RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml [OR]
 RewriteCond %{HTTP_USER_AGENT} ^Mozilla/.*
-RewriteRule ^ontology/?$ https://github.com/IlyesTebourski/ns4kge-ontology [R=303,L]
-# Ontology, latest version, Turtle
+RewriteRule ^(core|kge|kge-vocab|gnn|mls-alignment)/3\.0\.0/?$ https://ilyestebourski.github.io/ns4kge-ontology/widoco/$1/index-en.html [R=303,L]
+# Ontology module, version 3.0.0, Turtle
 RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
 RewriteCond %{HTTP_ACCEPT} application/x-turtle [OR]
 RewriteCond %{HTTP_ACCEPT} \*/\*
-RewriteRule ^ontology/?$ https://raw.githubusercontent.com/IlyesTebourski/ns4kge-ontology/v1.0.0/ontology/NSArticles_ontology.ttl [R=303,L]
-# Ontology, version 1.0.0, human-readable
+RewriteRule ^(core|kge|kge-vocab|gnn|mls-alignment)/3\.0\.0/?$ https://raw.githubusercontent.com/IlyesTebourski/ns4kge-ontology/v3.0.0/ontology/ns4kge-$1.ttl [R=303,L]
+# Ontology module, latest version, human-readable
 RewriteCond %{HTTP_ACCEPT} text/html [OR]
 RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml [OR]
 RewriteCond %{HTTP_USER_AGENT} ^Mozilla/.*
-RewriteRule ^ontology/1\.0\.0/?$ https://github.com/IlyesTebourski/ns4kge-ontology/tree/v1.0.0 [R=303,L]
-# Ontology, version 1.0.0, Turtle
+RewriteRule ^(core|kge|kge-vocab|gnn|mls-alignment)/?$ https://ilyestebourski.github.io/ns4kge-ontology/widoco/$1/index-en.html [R=303,L]
+# Ontology module, latest version, Turtle
 RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
 RewriteCond %{HTTP_ACCEPT} application/x-turtle [OR]
 RewriteCond %{HTTP_ACCEPT} \*/\*
-RewriteRule ^ontology/1\.0\.0/?$ https://raw.githubusercontent.com/IlyesTebourski/ns4kge-ontology/v1.0.0/ontology/NSArticles_ontology.ttl [R=303,L]
-# Knowledge graph dataset, latest version, human-readable
+RewriteRule ^(core|kge|kge-vocab|gnn|mls-alignment)/?$ https://raw.githubusercontent.com/IlyesTebourski/ns4kge-ontology/main/ontology/ns4kge-$1.ttl [R=303,L]
+# SHACL shapes (namespace ns4kge/shapes#), human-readable
 RewriteCond %{HTTP_ACCEPT} text/html [OR]
 RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml [OR]
 RewriteCond %{HTTP_USER_AGENT} ^Mozilla/.*
-RewriteRule ^kg/?$ https://github.com/IlyesTebourski/ns4kge-kg [R=303,L]
-# Knowledge graph dataset, latest version, Turtle
+RewriteRule ^shapes/?$ https://github.com/IlyesTebourski/ns4kge-ontology/tree/main/shapes [R=303,L]
+# SHACL shapes (namespace ns4kge/shapes#), Turtle
 RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
 RewriteCond %{HTTP_ACCEPT} application/x-turtle [OR]
 RewriteCond %{HTTP_ACCEPT} \*/\*
-RewriteRule ^kg/?$ https://raw.githubusercontent.com/IlyesTebourski/ns4kge-kg/v1.0.0-paper/kg/NSArticles_populated.ttl [R=303,L]
-# Knowledge graph dataset, version 1.0.0, human-readable
+RewriteRule ^shapes/?$ https://raw.githubusercontent.com/IlyesTebourski/ns4kge-ontology/main/shapes/ns4kge-core-shapes.ttl [R=303,L]
+
+### Knowledge graph
+# Knowledge graph, version 3.0.0, human-readable
+RewriteCond %{HTTP_ACCEPT} text/html [OR]
+RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml [OR]
+RewriteCond %{HTTP_USER_AGENT} ^Mozilla/.*
+RewriteRule ^kg/3\.0\.0/?$ https://github.com/IlyesTebourski/ns4kge-kg/tree/v3.0.0 [R=303,L]
+# Knowledge graph, version 3.0.0, Turtle
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/x-turtle [OR]
+RewriteCond %{HTTP_ACCEPT} \*/\*
+RewriteRule ^kg/3\.0\.0/?$ https://raw.githubusercontent.com/IlyesTebourski/ns4kge-kg/v3.0.0/kg/ns4kge_kg_v3.ttl [R=303,L]
+# Knowledge graph, version 1.0.0, human-readable
 RewriteCond %{HTTP_ACCEPT} text/html [OR]
 RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml [OR]
 RewriteCond %{HTTP_USER_AGENT} ^Mozilla/.*
 RewriteRule ^kg/1\.0\.0/?$ https://github.com/IlyesTebourski/ns4kge-kg/tree/v1.0.0-paper [R=303,L]
-# Knowledge graph dataset, version 1.0.0, Turtle
+# Knowledge graph, version 1.0.0, Turtle
 RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
 RewriteCond %{HTTP_ACCEPT} application/x-turtle [OR]
 RewriteCond %{HTTP_ACCEPT} \*/\*
 RewriteRule ^kg/1\.0\.0/?$ https://raw.githubusercontent.com/IlyesTebourski/ns4kge-kg/v1.0.0-paper/kg/NSArticles_populated.ttl [R=303,L]
+# Knowledge graph, latest version, human-readable
+RewriteCond %{HTTP_ACCEPT} text/html [OR]
+RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml [OR]
+RewriteCond %{HTTP_USER_AGENT} ^Mozilla/.*
+RewriteRule ^kg/?$ https://github.com/IlyesTebourski/ns4kge-kg [R=303,L]
+# Knowledge graph, latest version, Turtle
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/x-turtle [OR]
+RewriteCond %{HTTP_ACCEPT} \*/\*
+RewriteRule ^kg/?$ https://raw.githubusercontent.com/IlyesTebourski/ns4kge-kg/main/kg/ns4kge_kg_v3.ttl [R=303,L]
 # KG instance identifiers, human-readable
 RewriteCond %{HTTP_ACCEPT} text/html [OR]
 RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml [OR]
 RewriteCond %{HTTP_USER_AGENT} ^Mozilla/.*
 RewriteRule ^id/(.*)$ https://github.com/IlyesTebourski/ns4kge-kg [R=303,L]
-# KG instance identifiers, RDF graph
+# KG instance identifiers, Turtle
 RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
 RewriteCond %{HTTP_ACCEPT} application/x-turtle [OR]
 RewriteCond %{HTTP_ACCEPT} \*/\*
-RewriteRule ^id/(.*)$ https://raw.githubusercontent.com/IlyesTebourski/ns4kge-kg/v1.0.0-paper/kg/NSArticles_populated.ttl [R=303,L]
+RewriteRule ^id/(.*)$ https://raw.githubusercontent.com/IlyesTebourski/ns4kge-kg/main/kg/ns4kge_kg_v3.ttl [R=303,L]
+
+### Version 1 ontology (single file, ISWC 2026)
+# Ontology version 1, latest, human-readable
+RewriteCond %{HTTP_ACCEPT} text/html [OR]
+RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml [OR]
+RewriteCond %{HTTP_USER_AGENT} ^Mozilla/.*
+RewriteRule ^ontology/?$ https://github.com/IlyesTebourski/ns4kge-ontology/tree/v1.0.0 [R=303,L]
+# Ontology version 1, latest, Turtle
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/x-turtle [OR]
+RewriteCond %{HTTP_ACCEPT} \*/\*
+RewriteRule ^ontology/?$ https://raw.githubusercontent.com/IlyesTebourski/ns4kge-ontology/v1.0.0/ontology/NSArticles_ontology.ttl [R=303,L]
+# Ontology version 1.0.0, human-readable
+RewriteCond %{HTTP_ACCEPT} text/html [OR]
+RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml [OR]
+RewriteCond %{HTTP_USER_AGENT} ^Mozilla/.*
+RewriteRule ^ontology/1\.0\.0/?$ https://github.com/IlyesTebourski/ns4kge-ontology/tree/v1.0.0 [R=303,L]
+# Ontology version 1.0.0, Turtle
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/x-turtle [OR]
+RewriteCond %{HTTP_ACCEPT} \*/\*
+RewriteRule ^ontology/1\.0\.0/?$ https://raw.githubusercontent.com/IlyesTebourski/ns4kge-ontology/v1.0.0/ontology/NSArticles_ontology.ttl [R=303,L]
