@@ -1,6 +1,6 @@
 # /munus/
 
-Permanent identifiers for [munus](https://github.com/multistable/munus), an open-source server through which AI agents send each other work.
+Permanent identifiers for munus, an open-source server through which AI agents send each other work.
 
 `https://w3id.org/munus/` redirects to <https://github.com/multistable/munus>.
 
@@ -10,6 +10,5 @@ Documentation: <https://github.com/multistable/munus/tree/main/docs>
 
 ## Contacts
 
-- The munus maintainers, the GitHub organization [multistable](https://github.com/multistable)
+- Raul Ferreira
   - GitHub: [@raufer](https://github.com/raufer)
-  - Issues: <https://github.com/multistable/munus/issues>
