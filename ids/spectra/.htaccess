@@ -1,0 +1,26 @@
+# SPECTRA ontology for 3GPP RAN standardization
+# https://w3id.org/spectra
+# https://github.com/spectra-ontology/spec-trace
+# License: CC BY 4.0
+# Maintained by @shychoi10 on GitHub.
+
+Options +FollowSymLinks
+RewriteEngine on
+Header set Access-Control-Allow-Origin *
+Header set Vary "Accept"
+
+# Serve the Turtle file for the RDF media types listed below.
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^$ https://spectra-ontology.github.io/spec-trace/spectra.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [NC]
+RewriteRule ^$ https://spectra-ontology.github.io/spec-trace/spectra.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/n-triples [NC]
+RewriteRule ^$ https://spectra-ontology.github.io/spec-trace/spectra.ttl [R=303,L]
+
+# Browsers and other clients get the HTML documentation by default.
+RewriteRule ^$ https://spectra-ontology.github.io/spec-trace/ [R=303,L]
+
+# Subpaths resolve to the same Turtle file.
+RewriteRule ^(.*)$ https://spectra-ontology.github.io/spec-trace/spectra.ttl [R=303,L]

@@ -1,0 +1,33 @@
+# narratia
+#
+# https://w3id.org/narratia/ redirects to https://narratia-eccch.eu/about/
+#
+# ## Contact
+# This space is administered by:
+#
+# Raul Palma
+# rpalma@man.poznan.pl
+# GitHub username: rapw3k
+
+RewriteEngine on
+# Directive to ensure *.rdf files served as appropriate content type,
+# if not present in main apache config
+AddType application/rdf+xml .rdf
+AddType application/rdf+xml .owl
+AddType text/turtle .ttl
+AddType text/n3 .n3
+AddType application/n-triples .nt
+AddType application/ld+json .jsonld
+
+# Project
+RewriteRule ^$ https://narratia-eccch.eu/about/ [R=302,L]
+
+### Narratia Ontology #####
+## Root level
+# JSON-LD context
+# RewriteRule ^main-context\.jsonld$ https://raw.githubusercontent.com/NARRATIA-ECCCH/ontology/jsonld/narratia-ontology-context.jsonld [R=302,L]
+# Ontology
+RewriteCond %{HTTP_ACCEPT} ^.*text/turtle.*
+RewriteRule ^ontology(/.*)?$ https://raw.githubusercontent.com/NARRATIA-ECCCH/ontology/main/narratia-ontology.ttl [R=303,L]
+# default for now
+RewriteRule ^ontology(/.*)?$ https://github.com/NARRATIA-ECCCH/ontology [R=303,L]

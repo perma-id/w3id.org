@@ -1,0 +1,29 @@
+# # /signal-workbench/
+#
+# https://w3id.org/signal-workbench/ns is the vocabulary of Signal Workbench,
+# an open-source tool for reviewing the signals of a trading system:
+# https://github.com/markjspivey-xwisee/signal-workbench
+#
+# The vocabulary files are served from GitHub Pages.
+#
+# ## Contact
+# This space is administered by:
+#
+# Signal Workbench contributors
+# GitHub username: markjspivey-xwisee
+
+Options -MultiViews
+RewriteEngine on
+
+# The vocabulary, as Turtle for RDF clients
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^ns/?$ https://markjspivey-xwisee.github.io/signal-workbench/ns/signal-workbench.ttl [R=303,L]
+
+# The vocabulary, as a page for people (the default)
+RewriteRule ^ns/?$ https://markjspivey-xwisee.github.io/signal-workbench/ns/ [R=303,L]
+
+# The JSON-LD context
+RewriteRule ^context/?$ https://markjspivey-xwisee.github.io/signal-workbench/ns/context.jsonld [R=303,L]
+
+# The project
+RewriteRule ^$ https://github.com/markjspivey-xwisee/signal-workbench [R=302,L]

@@ -1,0 +1,33 @@
+# Microscopy Ontology (MO) redirects for https://w3id.org/pmd/mo/
+RewriteEngine On
+
+# Latest and version-specific MkDocs documentation.
+RewriteRule ^docs/?$ https://materialdigital.github.io/microscopy-ontology/docs/ [R=302,L]
+RewriteRule ^docs/(.+)$ https://materialdigital.github.io/microscopy-ontology/docs/$1 [R=302,L]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/docs/?$ https://materialdigital.github.io/microscopy-ontology/$1/docs/ [R=302,L]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/docs/(.+)$ https://materialdigital.github.io/microscopy-ontology/$1/docs/$2 [R=302,L]
+
+# Explicit latest release files.
+RewriteRule ^mo\.(owl|ttl)$ https://materialdigital.github.io/microscopy-ontology/mo.$1 [R=302,L]
+RewriteRule ^mo-(base|full|simple)\.(owl|ttl)$ https://materialdigital.github.io/microscopy-ontology/mo-$1.$2 [R=302,L]
+
+# Explicit version-specific release files.
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/mo\.(owl|ttl)$ https://materialdigital.github.io/microscopy-ontology/$1/mo.$2 [R=302,L]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/mo-(base|full|simple)\.(owl|ttl)$ https://materialdigital.github.io/microscopy-ontology/$1/mo-$2.$3 [R=302,L]
+
+# Version-specific namespace root, with basic content negotiation.
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://materialdigital.github.io/microscopy-ontology/$1/mo.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [NC]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://materialdigital.github.io/microscopy-ontology/$1/mo.owl [R=303,L]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://materialdigital.github.io/microscopy-ontology/$1/ [R=302,L]
+
+# Latest ontology namespace root, with basic content negotiation.
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^$ https://materialdigital.github.io/microscopy-ontology/mo.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [NC]
+RewriteRule ^$ https://materialdigital.github.io/microscopy-ontology/mo.owl [R=303,L]
+RewriteRule ^$ https://materialdigital.github.io/microscopy-ontology/ [R=302,L]
+
+# Persistent MO entity IRIs, resolved to the WIDOCO vocabulary documentation.
+RewriteRule ^(MO_[0-9]{7})$ https://materialdigital.github.io/microscopy-ontology/index.html#$1 [R=303,L,NE]

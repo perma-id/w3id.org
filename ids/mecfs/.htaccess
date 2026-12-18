@@ -1,0 +1,35 @@
+Options +FollowSymLinks
+RewriteEngine on
+
+# Permanent identifiers for the ME/CFS and Long COVID literature knowledge graph
+# (AID-PAIS project): ontology modules and terms under https://w3id.org/mecfs/ .
+# The vocabulary is published with GitHub Pages from
+# https://github.com/JonasHeinickeBio/mecfs-vocabulary
+#
+# Ontology module IRIs, e.g. /mecfs/ontology/bibliometrics, go to the Turtle file.
+# Vocabulary terms, /mecfs/kg/<Term> (a name with no further path), are one static document
+# per format; the client's Accept header picks it (303 See Other): text/turtle, application/n-triples,
+# application/ld+json, application/rdf+xml, otherwise HTML.
+# Everything else (instances under /mecfs/kg/<path>, the bare namespace) still goes to the term index.
+RewriteRule ^ontology/([a-z-]+)$ https://jonasheinickebio.github.io/mecfs-vocabulary/ontology/aid-pais-$1.ttl [R=302,L]
+
+# vocabulary terms: https://w3id.org/mecfs/kg/<Term>, one static file per format
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^kg/([A-Za-z][A-Za-z0-9_]*)$ https://jonasheinickebio.github.io/mecfs-vocabulary/terms/$1.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/n\-triples
+RewriteRule ^kg/([A-Za-z][A-Za-z0-9_]*)$ https://jonasheinickebio.github.io/mecfs-vocabulary/terms/$1.nt [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^kg/([A-Za-z][A-Za-z0-9_]*)$ https://jonasheinickebio.github.io/mecfs-vocabulary/terms/$1.jsonld [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^kg/([A-Za-z][A-Za-z0-9_]*)$ https://jonasheinickebio.github.io/mecfs-vocabulary/terms/$1.rdf [R=303,L]
+RewriteRule ^kg/([A-Za-z][A-Za-z0-9_]*)$ https://jonasheinickebio.github.io/mecfs-vocabulary/terms/$1.html [R=303,L]
+
+# everything else: the human-readable index
+RewriteRule ^(.*)$ https://jonasheinickebio.github.io/mecfs-vocabulary/ [R=302,L]
+
+# ## Contact
+# This space is administered by:
+#
+# Jonas Heinicke
+# jonas.heinicke@helmholtz-hzi.de
+# GitHub username: JonasHeinickeBio

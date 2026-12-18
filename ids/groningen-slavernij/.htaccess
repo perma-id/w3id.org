@@ -1,0 +1,29 @@
+# # /groningen-slavernij/
+#
+# Linked open data of "Groningen en slavernij" (Groningen and Slavery).
+# https://w3id.org/groningen-slavernij/ redirects to
+# https://slavernij-groningen.lieuwejongsma.nl/data
+#
+# ## Contact
+# This space is administered by:
+#
+# Lieuwe Jongsma
+# GitHub username: lieuwe89
+
+RewriteEngine on
+
+# The dataset itself: the data page.
+RewriteRule ^$ https://slavernij-groningen.lieuwejongsma.nl/data [R=302,L]
+
+# Vocabulary (terms are hash IRIs on def): Turtle when asked, otherwise its section on the data page.
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^def$ https://slavernij-groningen.lieuwejongsma.nl/lod/def.ttl [R=303,L]
+RewriteRule ^def$ https://slavernij-groningen.lieuwejongsma.nl/data#woordenlijst [R=303,NE,L]
+
+# Concept schemes (rol, bandsoort, ...): described on the data page.
+RewriteRule ^[a-z]+$ https://slavernij-groningen.lieuwejongsma.nl/data#woordenlijst [R=303,NE,L]
+
+# Resources (persoon/I0000, bron/S0206, ...): JSON-LD when asked, otherwise HTML.
+RewriteCond %{HTTP_ACCEPT} application/(ld\+)?json
+RewriteRule ^([a-z]+)/(.+)$ https://slavernij-groningen.lieuwejongsma.nl/id/$1/$2.jsonld [R=303,L]
+RewriteRule ^([a-z]+)/(.+)$ https://slavernij-groningen.lieuwejongsma.nl/id/$1/$2 [R=303,L]
