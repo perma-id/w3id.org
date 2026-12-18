@@ -1,0 +1,71 @@
+# # /alchem/
+#
+# Permanent identifiers of the ALCHEM Lab knowledge graph and its ontology
+# (Hanyang University ERICA, Korea): https://alchemlab.hanyang.ac.kr/ontology
+#
+# RDF clients (Accept: text/turtle, application/rdf+xml, application/ld+json
+# or application/n-triples) get a Turtle file that describes the requested
+# IRI; every other client gets the HTML page. The files are static.
+# The redirects are 303 (the IRIs name things, not documents), except the
+# namespace root, which is 302. No 301: the targets may move with the site.
+#
+# ## Contact
+# This space is administered by:
+#
+# Byung-Hyun Kim (ALCHEM Lab, Hanyang University ERICA)
+# bhkim00@hanyang.ac.kr
+# GitHub username: bhkim00bk-alchem
+
+RewriteEngine on
+
+# The namespace root: the ontology page.
+RewriteRule ^$ https://alchemlab.hanyang.ac.kr/ontology [R=302,L]
+
+# The ontology: the current release.
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/rdf\+xml|application/ld\+json|application/n-triples) [NC]
+RewriteRule ^ontology/?$ https://alchemlab.hanyang.ac.kr/ontology/v1/ontology.ttl [R=303,L]
+RewriteRule ^ontology/?$ https://alchemlab.hanyang.ac.kr/ontology [R=303,L]
+
+# A version of the ontology (owl:versionIRI, e.g. ontology/1.1.0): its own
+# copy, never changed after release.
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/rdf\+xml|application/ld\+json|application/n-triples) [NC]
+RewriteRule ^ontology/([0-9]+\.[0-9]+\.[0-9]+)/?$ https://alchemlab.hanyang.ac.kr/ontology/$1/ontology.ttl [R=303,L]
+RewriteRule ^ontology/([0-9]+\.[0-9]+\.[0-9]+)/?$ https://alchemlab.hanyang.ac.kr/ontology#versions [NE,R=303,L]
+
+# A paper and everything minted under it (paper/65, paper/65/V12,
+# paper/65/V12/evidence/1, paper/65/author/1 ...): that paper's file.
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/rdf\+xml|application/ld\+json|application/n-triples) [NC]
+RewriteRule ^paper/([0-9]+)(/.*)?$ https://alchemlab.hanyang.ac.kr/ontology/v1/papers/$1.ttl [R=303,L]
+RewriteRule ^paper/([0-9]+)(/.*)?$ https://alchemlab.hanyang.ac.kr/ontology?paper=$1 [R=303,L]
+
+# People, institutions, projects, grants, journals, the site's concepts and
+# their scheme, and countries (ISO codes, e.g. KR; PI is a class, below).
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/rdf\+xml|application/ld\+json|application/n-triples) [NC]
+RewriteRule ^((person|org|project|grant|journal|concept)/[^/]+|concepts|(?!PI$)[A-Z][A-Z])$ https://alchemlab.hanyang.ac.kr/ontology/v1/graphs/bibliographic.ttl [R=303,L]
+RewriteRule ^((person|org|project|grant|journal|concept)/[^/]+|concepts|(?!PI$)[A-Z][A-Z])$ https://alchemlab.hanyang.ac.kr/ontology [R=303,L]
+
+# Material kinds shared across papers.
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/rdf\+xml|application/ld\+json|application/n-triples) [NC]
+RewriteRule ^material/[^/]+$ https://alchemlab.hanyang.ac.kr/ontology/v1/graphs/identity.ttl [R=303,L]
+RewriteRule ^material/[^/]+$ https://alchemlab.hanyang.ac.kr/ontology [R=303,L]
+
+# The lab as a research group (who did which part of a paper).
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/rdf\+xml|application/ld\+json|application/n-triples) [NC]
+RewriteRule ^lab$ https://alchemlab.hanyang.ac.kr/ontology/v1/graphs/group-parts.ttl [R=303,L]
+RewriteRule ^lab$ https://alchemlab.hanyang.ac.kr/ontology [R=303,L]
+
+# Named graphs and the runs that generated them.
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/rdf\+xml|application/ld\+json|application/n-triples) [NC]
+RewriteRule ^(graph|run)/.+$ https://alchemlab.hanyang.ac.kr/ontology/v1/graphs/provenance.ttl [R=303,L]
+RewriteRule ^(graph|run)/.+$ https://alchemlab.hanyang.ac.kr/ontology [R=303,L]
+
+# The dataset, its versions and their distributions (DCAT).
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/rdf\+xml|application/ld\+json|application/n-triples) [NC]
+RewriteRule ^dataset(/.*)?$ https://alchemlab.hanyang.ac.kr/ontology/v1/catalog.ttl [R=303,L]
+RewriteRule ^dataset(/.*)?$ https://alchemlab.hanyang.ac.kr/ontology#versions [NE,R=303,L]
+
+# Classes, properties, enumeration values (ActivityKind#synthesis), property
+# terms, elements, roles and vocabularies: the ontology.
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/rdf\+xml|application/ld\+json|application/n-triples) [NC]
+RewriteRule ^([^/]+|(vocab|term|element|role|roles)/[^/]+)$ https://alchemlab.hanyang.ac.kr/ontology/v1/ontology.ttl [R=303,L]
+RewriteRule ^([^/]+|(vocab|term|element|role|roles)/[^/]+)$ https://alchemlab.hanyang.ac.kr/ontology [R=303,L]
