@@ -11,7 +11,10 @@ get the ontology page.
 
 - `https://w3id.org/alchem/ontology`: the ontology, current release
 - `https://w3id.org/alchem/ontology/<x.y.z>`: a released version, never changed
-- `https://w3id.org/alchem/paper/<n>` and everything under it: one paper's file
+- `https://w3id.org/alchem/paper/<code>` and everything under it: one paper's file
+  (`<code>` is a permanent six-character code with no meaning, e.g. `paper/j8myyc`,
+  assigned once when the paper enters the graph and never changed or reused; the
+  paper's number on the site changes when papers are renumbered, the code does not)
 
 Documentation and downloads: <https://alchemlab.hanyang.ac.kr/ontology>
 
