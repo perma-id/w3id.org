@@ -1,0 +1,18 @@
+Options +FollowSymLinks
+RewriteEngine on
+
+# FID-Zola: https://w3id.org/fid-zola/
+# Ontology namespace: https://w3id.org/fid-zola/ontology#  (terms are fragments of /ontology)
+
+# Browsers get the archived record (Zenodo); RDF clients get the Turtle file.
+RewriteCond %{HTTP_ACCEPT} text/html [OR]
+RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml
+RewriteRule ^ontology(/1\.1\.0)?/?$ https://doi.org/10.5281/zenodo.25328296 [R=302,L]
+
+RewriteRule ^ontology(/1\.1\.0)?/?$ https://raw.githubusercontent.com/Codeur16/fid-zola/main/ontologie/fid_ontology.ttl [R=302,L]
+
+# SHACL shapes
+RewriteRule ^shapes/?$ https://raw.githubusercontent.com/Codeur16/fid-zola/main/ontologie/fid_shapes.ttl [R=302,L]
+
+# Project root
+RewriteRule ^$ https://doi.org/10.5281/zenodo.25328296 [R=302,L]
