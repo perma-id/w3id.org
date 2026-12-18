@@ -1,0 +1,26 @@
+# # /everbetter/
+#
+# Permanent identifiers for the EverBetter pod data vocabulary (eb:),
+# first-party app vocabularies and JSON-LD contexts.
+#
+#   https://w3id.org/everbetter/ns#            EverBetter vocabulary (hash IRIs)
+#   https://w3id.org/everbetter/apps/<app>#    first-party app vocabularies
+#   https://w3id.org/everbetter/contexts/...   JSON-LD contexts
+#
+# Everything redirects to https://w3id.everbetter.com/, keeping the path.
+# That server performs content negotiation (text/turtle, application/ld+json,
+# text/html) based on the client's Accept header.
+#
+# ## Contact
+# This space is administered by:
+#
+# Murilo Schünke
+# GitHub username: mschunke
+
+RewriteEngine on
+
+# Vocabulary IRIs name concepts, so they use 303 See Other.
+RewriteRule ^(ns|apps/[a-z0-9-]+)$ https://w3id.everbetter.com/$1 [R=303,L]
+
+# Everything else (JSON-LD contexts, documentation) is a document: 302.
+RewriteRule ^(.*)$ https://w3id.everbetter.com/$1 [R=302,L]

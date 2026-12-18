@@ -10,4 +10,5 @@ ecosystem.
 
 ## Contacts
 
-- Tobias Kuhn <kuhntobias@gmail.com>
+- Tobias Kuhn <kuhntobias@gmail.com>,
+  GitHub: [@tkuhn](https://github.com/tkuhn)

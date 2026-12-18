@@ -1,23 +1,30 @@
 # Permanent identifiers for the pcam application profile
 # Homepage: https://github.com/a-viani/pcam-ontology
 # Maintainer: Andrea Viani, GitHub @a-viani
+#
+# Ontology IRI:  https://w3id.org/pcam
+# Namespace:     https://w3id.org/pcam/        (terms, e.g. https://w3id.org/pcam/AttestationDocument)
+# Version IRIs:  https://w3id.org/pcam/1.0, https://w3id.org/pcam/1.0.1, ... (major.minor or major.minor.patch)
+#
+# Content negotiation: Turtle, RDF/XML and JSON-LD return the ontology file;
+# anything else (browsers) returns the HTML documentation.
 
 Options +FollowSymLinks
 RewriteEngine on
 
-# --- Version IRIs ---
+# --- Version IRIs -------------------------------------------------------
 RewriteCond %{HTTP_ACCEPT} text/turtle
-RewriteRule ^([0-9]+\.[0-9]+)/?$ https://a-viani.github.io/pcam-ontology/$1/pcam.ttl [R=303,L]
+RewriteRule ^([0-9]+\.[0-9]+(\.[0-9]+)?)/?$ https://a-viani.github.io/pcam-ontology/$1/pcam.ttl [R=303,L]
 
 RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
-RewriteRule ^([0-9]+\.[0-9]+)/?$ https://a-viani.github.io/pcam-ontology/$1/pcam.owl [R=303,L]
+RewriteRule ^([0-9]+\.[0-9]+(\.[0-9]+)?)/?$ https://a-viani.github.io/pcam-ontology/$1/pcam.owl [R=303,L]
 
 RewriteCond %{HTTP_ACCEPT} application/ld\+json
-RewriteRule ^([0-9]+\.[0-9]+)/?$ https://a-viani.github.io/pcam-ontology/$1/pcam.jsonld [R=303,L]
+RewriteRule ^([0-9]+\.[0-9]+(\.[0-9]+)?)/?$ https://a-viani.github.io/pcam-ontology/$1/pcam.jsonld [R=303,L]
 
-RewriteRule ^([0-9]+\.[0-9]+)/?$ https://a-viani.github.io/pcam-ontology/$1/index-en.html [R=303,L]
+RewriteRule ^([0-9]+\.[0-9]+(\.[0-9]+)?)/?$ https://a-viani.github.io/pcam-ontology/$1/index-en.html [R=303,L]
 
-# --- Ontology IRI and terms of the latest version ---
+# --- Ontology IRI and terms of the latest version -----------------------
 RewriteCond %{HTTP_ACCEPT} text/turtle
 RewriteRule ^([A-Za-z][A-Za-z0-9_-]*)?$ https://a-viani.github.io/pcam-ontology/pcam.ttl [R=303,L]
 
@@ -27,5 +34,6 @@ RewriteRule ^([A-Za-z][A-Za-z0-9_-]*)?$ https://a-viani.github.io/pcam-ontology/
 RewriteCond %{HTTP_ACCEPT} application/ld\+json
 RewriteRule ^([A-Za-z][A-Za-z0-9_-]*)?$ https://a-viani.github.io/pcam-ontology/pcam.jsonld [R=303,L]
 
+# HTML: the ontology IRI goes to the documentation, a term to its anchor
 RewriteRule ^$ https://a-viani.github.io/pcam-ontology/index-en.html [R=303,L]
 RewriteRule ^([A-Za-z][A-Za-z0-9_-]*)$ https://a-viani.github.io/pcam-ontology/index-en.html#$1 [R=303,NE,L]

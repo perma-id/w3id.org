@@ -17,8 +17,11 @@ digital humanities project.
 |---------|-------------|---------|
 | `/mlca/{lading-id}` | Lading record | `/mlca/4-11-B-0001` |
 | `/mlca/{lading-id}-{seq}` | Cargo within a lading | `/mlca/4-11-B-0001-0001` |
+| `/mlca/{lading-id}-{seq}{letter}` | Cargo added after the numbering was issued | `/mlca/2-8-A-0224-0001A` |
 | `/mlca/glossary/{term}` | Commodity glossary term | `/mlca/glossary/cloth` |
 | `/mlca/context` | JSON-LD context document | `/mlca/context` |
+
+A lading identifier may end in a letter suffix (for example `-A`).
 
 ## Content negotiation
 
