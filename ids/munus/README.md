@@ -11,6 +11,8 @@ The identifiers name the project's extensions to the A2A protocol, such as `http
 
 ## Maintainers
 
-This space is maintained by the munus maintainers, the GitHub organization [multistable](https://github.com/multistable).
+This space is maintained by the munus maintainers, the GitHub organization [multistable](https://github.com/multistable):
+
+- GitHub: [@raufer](https://github.com/raufer)
 
 To reach them, open an issue at <https://github.com/multistable/munus/issues>.
