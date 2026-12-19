@@ -9,15 +9,22 @@ Source repository: <https://github.com/Adauto-jeroboao/fair-bc250-mg>
 
 ## Redirects
 
-All targets are files on the `main` branch of the source repository, served
-from `raw.githubusercontent.com`, except the human-readable pages.
+All targets are files of the source repository served from
+`raw.githubusercontent.com`, except the human-readable pages: the current
+version from the `main` branch, a version IRI from its release tag.
 
 | Identifier | `Accept` | Target |
 | --- | --- | --- |
 | `/` | any | repository page (302) |
-| `/ontology`, `/ontology/<x.y.z>` | `text/turtle`, or no match | `ontology/wbmg.ttl` (303) |
+| `/ontology` | `text/turtle`, or no match | `ontology/wbmg.ttl` (303) |
 | | `application/rdf+xml` | `ontology/wbmg.owl` (303) |
 | | `text/html` | `docs/term-mapping.md` (303) |
+| `/ontology/<x.y.z>` (version IRI) | `text/turtle`, or no match | `ontology/wbmg.ttl` at tag `v<x.y.z>` (303) |
+| | `application/rdf+xml` | `ontology/wbmg.owl` at tag `v<x.y.z>` (303) |
+| | `text/html` | `docs/term-mapping.md` at tag `v<x.y.z>` (303) |
+| `/edgv/0.2.0`, `/edgv/0.2.1` (version IRIs) | `text/turtle`, or no match | `ontology/edgv-hidrografia.ttl` at tag `v0.5.3`, `v0.5.4` (303) |
+| | `application/rdf+xml` | `ontology/edgv-hidrografia.owl` at the same tag (303) |
+| | `text/html` | `docs/term-mapping.md` at the same tag (303) |
 | `/edgv`, `/edgv/...`, `/scn/...` | `text/turtle`, or no match | `ontology/edgv-hidrografia.ttl` (303) |
 | | `application/rdf+xml` | `ontology/edgv-hidrografia.owl` (303) |
 | | `text/html` | `docs/term-mapping.md` (303) |
