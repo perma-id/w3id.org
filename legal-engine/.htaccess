@@ -1,0 +1,24 @@
+# w3id.org/legal-engine — permanent identifiers for the Legal Engine ontology.
+# Hash namespaces (e.g. /legal-engine/l1#ClaimRight) resolve to the document that defines them.
+Options +FollowSymLinks
+RewriteEngine on
+
+# Spine ontology: its header IRI and the six layer namespaces (L0, L1, L2, L2.5, L3, L4)
+RewriteRule ^(spine|l0|l1|l2|l25|l3|l4)/?$ https://lrcstringer.github.io/legal-engine-ontology/legal-engine.ttl [R=303,L]
+
+# Descriptive (ingestion) vocabulary
+RewriteRule ^desc/?$ https://lrcstringer.github.io/legal-engine-ontology/descriptive.ttl [R=303,L]
+
+# SHACL shape libraries
+RewriteRule ^shapes/spine/?$ https://lrcstringer.github.io/legal-engine-ontology/shapes.ttl [R=303,L]
+RewriteRule ^shapes/ext/?$ https://lrcstringer.github.io/legal-engine-ontology/shapes-extended.ttl [R=303,L]
+RewriteRule ^shapes/tbox/?$ https://lrcstringer.github.io/legal-engine-ontology/shapes-tbox.ttl [R=303,L]
+
+# Argument-scheme catalogue (schemes + critical questions)
+RewriteRule ^catalogue/(scheme|cq)/?$ https://lrcstringer.github.io/legal-engine-ontology/scheme-catalogue.ttl [R=303,L]
+
+# JSON-LD context
+RewriteRule ^context/?$ https://lrcstringer.github.io/legal-engine-ontology/legal-engine-context.jsonld [R=303,L]
+
+# Landing page (the bare namespace and anything else)
+RewriteRule ^$ https://lrcstringer.github.io/legal-engine-ontology/ [R=302,L]
