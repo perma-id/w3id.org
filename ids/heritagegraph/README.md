@@ -13,7 +13,6 @@ for Artificial Intelligence Research Nepal (CAIR-Nepal).
 
 ## Contacts
 
-- Center
-for Artificial Intelligence Research Nepal (CAIR-Nepal)
-  - Email: [info@cair-nepal.org](info@cair-nepal.org)
+- Center for Artificial Intelligence Research Nepal (CAIR-Nepal)
+  - Email: [info@cair-nepal.org](mailto:info@cair-nepal.org)
 
