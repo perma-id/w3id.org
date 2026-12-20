@@ -1,0 +1,31 @@
+# # /bmeai/
+#
+# Permanent identifiers for the BMEAI data standard (Business Model Engine
+# for AI), an open data standard (CC BY 4.0) for the governance records of
+# small and medium businesses.
+# https://w3id.org/bmeai/ and everything under it redirects to
+# https://data-for-change-makers.github.io/bmeai-standard/
+#
+# ## Contact
+# This space is administered by:
+#
+# Andrew Dakers
+# GitHub username: andrewdakers
+
+RewriteEngine on
+
+# Machine-readable files, by content negotiation
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^(ns|codes(/.*)?)?$ https://data-for-change-makers.github.io/bmeai-standard/bmeai.shacl.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^(ns|codes(/.*)?)?$ https://data-for-change-makers.github.io/bmeai-standard/bmeai.context.jsonld [R=303,L]
+
+# Fixed files
+RewriteRule ^schema$ https://data-for-change-makers.github.io/bmeai-standard/bmeai.yaml [R=302,L]
+RewriteRule ^context$ https://data-for-change-makers.github.io/bmeai-standard/bmeai.context.jsonld [R=302,L]
+RewriteRule ^shapes$ https://data-for-change-makers.github.io/bmeai-standard/bmeai.shacl.ttl [R=302,L]
+
+# Terms and code lists to the reference pages (HTML)
+RewriteRule ^ns$ https://data-for-change-makers.github.io/bmeai-standard/ns/ [R=303,L]
+RewriteRule ^codes/([^/]+)/?(.*)$ https://data-for-change-makers.github.io/bmeai-standard/codes/$1/#$2 [R=303,NE,L]
+RewriteRule ^(.*)$ https://data-for-change-makers.github.io/bmeai-standard/$1 [R=302,L]
