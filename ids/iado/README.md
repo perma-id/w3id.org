@@ -1,4 +1,3 @@
-
 # IADO – Indian Administrative Documents Ontology
 
 Persistent identifier registration for IADO.
