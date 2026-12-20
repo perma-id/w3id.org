@@ -1,20 +1,18 @@
 # /alchem/
 
-Permanent identifiers for the ontology and knowledge graph of the ALCHEM Lab
-(Hanyang University ERICA, Korea): papers and the facts extracted from them
-(materials, computations, values, findings), people, institutions, projects,
-grants and material kinds.
+Permanent identifiers for the ontology of the ALCHEM Lab knowledge graph
+(Hanyang University ERICA, Korea): its classes, properties and vocabularies,
+and its released versions. The lab's data (papers and the facts extracted from
+them, people, institutions) are named under the lab's own domain,
+`https://alchemlab.hanyang.ac.kr/id/`, and are not redirected here.
 
 `https://w3id.org/alchem/` redirects to <https://alchemlab.hanyang.ac.kr/ontology>.
-RDF clients get the static Turtle file that describes the requested IRI; browsers
-get the ontology page.
+RDF clients get the ontology as a static Turtle file; browsers get the ontology page.
 
 - `https://w3id.org/alchem/ontology`: the ontology, current release
 - `https://w3id.org/alchem/ontology/<x.y.z>`: a released version, never changed
-- `https://w3id.org/alchem/paper/<code>` and everything under it: one paper's file
-  (`<code>` is a permanent six-character code with no meaning, e.g. `paper/j8myyc`,
-  assigned once when the paper enters the graph and never changed or reused; the
-  paper's number on the site changes when papers are renumbered, the code does not)
+- `https://w3id.org/alchem/<Term>` (classes, properties, enumeration values) and
+  `vocab/`, `term/`, `element/`, `role/`, `roles/` names: the ontology
 
 Documentation and downloads: <https://alchemlab.hanyang.ac.kr/ontology>
 
@@ -38,5 +36,5 @@ above, with the current maintainer's approval in the pull request where possible
 
 The identifiers stay the same; only the targets change. Update the host in
 every `RewriteRule` of `.htaccess` in one pull request, after the files are
-live at the new address under the same paths (`/ontology/v1/…`,
-`/ontology/<x.y.z>/…`).
+live at the new address under the same paths (`/ontology/v1/ontology.ttl`,
+`/ontology/<x.y.z>/ontology.ttl`).
