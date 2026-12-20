@@ -1,0 +1,24 @@
+# # /earthcape/
+#
+# Persistent identifiers of EarthCape (https://earthcape.cloud), a platform for
+# natural history collections, laboratory and field biodiversity data.
+#
+# https://w3id.org/earthcape/ec-<kind>-<n> redirects to the public record,
+#   for example https://w3id.org/earthcape/ec-smp-13602037 (a specimen);
+#   the record answers a web page, or machine-readable data by content negotiation.
+# https://w3id.org/earthcape/property/<code> redirects to the EarthCape property
+#   catalogue (site and soil measurement properties as SKOS concepts; Turtle by
+#   content negotiation).
+# https://w3id.org/earthcape/ redirects to the EarthCape home page.
+#
+# ## Contact
+# This space is administered by:
+#
+# Evgeniy Meyke
+# GitHub username: emeyke
+
+RewriteEngine on
+RewriteRule ^(ec-[a-z]+-[0-9]+)$ https://earthcape.cloud/$1 [R=303,L]
+RewriteRule ^property/?$ https://earthcape.cloud/api/public/properties [R=303,L]
+RewriteRule ^property/(.+)$ https://earthcape.cloud/api/public/properties/$1 [R=303,L]
+RewriteRule ^$ https://earthcape.cloud/ [R=302,L]
