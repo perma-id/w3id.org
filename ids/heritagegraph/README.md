@@ -11,6 +11,11 @@ for Artificial Intelligence Research Nepal (CAIR-Nepal).
 - Source: <https://github.com/CAIRNepal/heritagegraphontology>
 - Archive: <https://doi.org/10.5281/zenodo.23435676>
 
+## Maintainers
+
+- Tek Raj Chhetri (CAIR-Nepal), GitHub: [@tekrajchhetri](https://github.com/tekrajchhetri)
+- Niraj Karki (CAIR-Nepal), GitHub: [@nirajkark](https://github.com/nirajkark)
+
 ## Contacts
 
 - Center for Artificial Intelligence Research Nepal (CAIR-Nepal)
