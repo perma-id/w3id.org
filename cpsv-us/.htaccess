@@ -1,0 +1,41 @@
+# w3id.org redirects for CPSV-US (https://w3id.org/cpsv-us)
+#
+# This file goes in the w3id.org repository as cpsv-us/.htaccess
+# (https://github.com/perma-id/w3id.org). It sends every CPSV-US IRI to the
+# published site, built by scripts/build_site.py, choosing Turtle, JSON-LD or
+# HTML from the Accept header.
+#
+# Target: GitHub Pages for dotmind-org/cpsv-us. To host elsewhere, replace
+# https://dotmind-org.github.io/cpsv-us everywhere below.
+#
+# Maintainer: GitHub @tolgaerkal
+
+Options +FollowSymLinks
+RewriteEngine on
+
+# --- Extension vocabulary: https://w3id.org/cpsv-us#term ------------------
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^$ https://dotmind-org.github.io/cpsv-us/cpsv-us.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^$ https://dotmind-org.github.io/cpsv-us/cpsv-us.jsonld [R=303,L]
+RewriteRule ^$ https://dotmind-org.github.io/cpsv-us/ [R=303,L]
+
+# --- Controlled vocabularies: https://w3id.org/cpsv-us/vocab/{scheme}[/{concept}]
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^vocab/?$ https://dotmind-org.github.io/cpsv-us/vocab/all.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^vocab/?$ https://dotmind-org.github.io/cpsv-us/vocab/all.jsonld [R=303,L]
+RewriteRule ^vocab/?$ https://dotmind-org.github.io/cpsv-us/vocab/ [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^vocab/([a-z0-9-]+)(/[A-Za-z0-9._-]+)?$ https://dotmind-org.github.io/cpsv-us/vocab/$1.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^vocab/([a-z0-9-]+)(/[A-Za-z0-9._-]+)?$ https://dotmind-org.github.io/cpsv-us/vocab/$1.jsonld [R=303,L]
+RewriteRule ^vocab/([a-z0-9-]+)/([A-Za-z0-9._-]+)$ https://dotmind-org.github.io/cpsv-us/vocab/$1.html#$2 [R=303,NE,L]
+RewriteRule ^vocab/([a-z0-9-]+)$ https://dotmind-org.github.io/cpsv-us/vocab/$1.html [R=303,L]
+
+# --- SHACL shapes: https://w3id.org/cpsv-us/shapes#Shape -------------------
+RewriteRule ^shapes$ https://dotmind-org.github.io/cpsv-us/shapes.ttl [R=303,L]
+
+# --- Files: context, JSON Schema, shapes, vocabulary serialisations -------
+RewriteRule ^(context\.jsonld|schema\.json|shapes\.ttl|shapes-draft\.ttl|cpsv-us\.ttl|cpsv-us\.jsonld)$ https://dotmind-org.github.io/cpsv-us/$1 [R=302,L]
