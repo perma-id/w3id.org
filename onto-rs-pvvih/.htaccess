@@ -1,0 +1,31 @@
+# Redirections w3id pour l'ontologie Onto-RS-PVVIH (à déposer dans le dépôt perma-id/w3id.org, dossier /onto-rs-pvvih/)
+# Remplacer MMboup25 par le compte GitHub qui héberge le dépôt onto-rs-pvvih (GitHub Pages activé sur /docs ;
+# la documentation Widoco est dans docs/html, les versions publiées dans docs/releases/X.Y/).
+# Les termes ont des IRI en # (https://w3id.org/onto-rs-pvvih#Offering) : une requête sur l'un d'eux arrive ici sans le #.
+Options +FollowSymLinks
+RewriteEngine on
+
+# RDF/XML
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^$ https://mmboup25.github.io/onto-rs-pvvih/html/ontology.owl [R=303,L]
+# Turtle
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/x-turtle
+RewriteRule ^$ https://mmboup25.github.io/onto-rs-pvvih/html/ontology.ttl [R=303,L]
+# N-Triples
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^$ https://mmboup25.github.io/onto-rs-pvvih/html/ontology.nt [R=303,L]
+# JSON-LD
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^$ https://mmboup25.github.io/onto-rs-pvvih/html/ontology.jsonld [R=303,L]
+# Fichiers séparés du modèle : vocabulaires de référence et formes SHACL
+RewriteRule ^vocabularies$ https://mmboup25.github.io/onto-rs-pvvih/html/vocabularies.ttl [R=303,L]
+RewriteRule ^shapes$ https://mmboup25.github.io/onto-rs-pvvih/html/shapes.ttl [R=303,L]
+# Versions publiées : https://w3id.org/onto-rs-pvvih/1.0 -> fichier de cette version
+RewriteRule ^([0-9]+\.[0-9]+)$ https://mmboup25.github.io/onto-rs-pvvih/releases/$1/ontology.ttl [R=303,L]
+# Navigateur : documentation HTML (français par défaut, anglais et portugais selon la langue du navigateur)
+RewriteCond %{HTTP:Accept-Language} ^en [NC]
+RewriteRule ^$ https://mmboup25.github.io/onto-rs-pvvih/html/index-en.html [R=303,L]
+RewriteCond %{HTTP:Accept-Language} ^pt [NC]
+RewriteRule ^$ https://mmboup25.github.io/onto-rs-pvvih/html/index-pt.html [R=303,L]
+RewriteRule ^$ https://mmboup25.github.io/onto-rs-pvvih/html/index-fr.html [R=303,L]
