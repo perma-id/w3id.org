@@ -1,6 +1,4 @@
-
 # FAGO: FAceted fiGure Ontology
-
 FAGO is a modular OWL 2 DL ontology for representing
 figures in scholarly papers, their visual types,
 scientific functions and depicted research entities.
