@@ -13,6 +13,14 @@ RewriteRule ^pypi/?$ https://pypi.org/project/ontouml-directkg/ [R=302,L]
 RewriteRule ^releases/latest/?$ https://github.com/pedropaulofb/ontouml-directkg/releases/latest [R=302,L]
 RewriteRule ^releases/(v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*))/?$ https://github.com/pedropaulofb/ontouml-directkg/releases/tag/$1 [R=302,L]
 
+# Technical reports: collection, software-baseline registry, and final manuscript package.
+RewriteRule ^reports/?$ https://github.com/pedropaulofb/ontouml-directkg/tree/main/documentation/technical-report/releases [R=302,L]
+RewriteRule ^reports/(v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*))/?$ https://github.com/pedropaulofb/ontouml-directkg/tree/main/documentation/technical-report/releases/$1 [R=302,L]
+RewriteRule ^reports/(v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*))/(report-v[1-9][0-9]*)/?$ https://github.com/pedropaulofb/ontouml-directkg/tree/main/documentation/technical-report/releases/$1/versions/$2/final [R=302,L]
+
+# Direct PDF access.
+RewriteRule ^reports/(v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*))/(report-v[1-9][0-9]*)/pdf/?$ https://raw.githubusercontent.com/pedropaulofb/ontouml-directkg/main/documentation/technical-report/releases/$1/versions/$2/final/ontouml-directkg-$1-technical-$2.pdf [R=302,L]
+
 # Explicit downloads and documentation for the current vocabulary.
 RewriteRule ^vocab/dkgm/ttl/?$ https://pedropaulofb.github.io/ontouml-directkg/vocabulary/latest/dkgm-vocabulary.ttl [R=302,L]
 RewriteRule ^vocab/dkgm/(docs|spec)/?$ https://pedropaulofb.github.io/ontouml-directkg/vocabulary/latest/index.html [R=302,L]
