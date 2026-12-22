@@ -26,6 +26,8 @@ Kolkata, India.
 
 - Avishek Lahiri
   - GitHub: [@AvishekLahiri](https://github.com/AvishekLahiri)
+- Debarshi Kumar Sanyal
+  - GitHub: [@dksanyal](https://github.com/dksanyal)
 
 ## Licence
 
