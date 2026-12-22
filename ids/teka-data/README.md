@@ -8,6 +8,8 @@ Use `Accept: text/turtle`, `application/ld+json` or `application/rdf+xml` to req
 
 Example identifier `https://w3id.org/teka-data/tsdavo/recordsets/FOND-21912`.
 
+Collection identifiers use `/collections/COLL-{number}`, without an archive segment. For example, `https://w3id.org/teka-data/collections/COLL-1` redirects with HTTP 303 to the collection's HTML page in Paraska. Collection identifiers do not offer RDF content negotiation; access to the destination follows the site's collection access policy.
+
 ## Maintainers
 
 - Roman Ravve (GitHub [@ravve](https://github.com/ravve))
