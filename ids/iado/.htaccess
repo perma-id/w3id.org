@@ -4,6 +4,21 @@
 
 RewriteEngine On
 
+# ==========================================================
+# Content negotiation: a browser (text/html, not asking for RDF)
+# gets the HTML pages; RDF clients and everything else get Turtle.
+# ==========================================================
+
+# Main ontology IRI and the current version IRI -> landing page
+RewriteCond %{HTTP_ACCEPT} !(text/turtle|application/rdf\+xml|application/n-triples|application/ld\+json|application/owl\+xml|text/n3|application/trig|application/n-quads)
+RewriteCond %{HTTP_ACCEPT} (text/html|application/xhtml\+xml)
+RewriteRule ^(1\.0\.0)?$ https://prantikac.github.io/IADO-Indian-Administrative-Doc-Ontology/ [R=303,L]
+
+# Modules and alignments (current and 1.0.0) -> ontology explorer
+RewriteCond %{HTTP_ACCEPT} !(text/turtle|application/rdf\+xml|application/n-triples|application/ld\+json|application/owl\+xml|text/n3|application/trig|application/n-quads)
+RewriteCond %{HTTP_ACCEPT} (text/html|application/xhtml\+xml)
+RewriteRule ^(1\.0\.0/)?(core|service|pay|finance|trade|insurance|education|governance|events|legal|align)$ https://prantikac.github.io/IADO-Indian-Administrative-Doc-Ontology/iado/docs/iado-explorer.html [R=303,L]
+
 # Main ontology
 RewriteRule ^$ https://prantikac.github.io/IADO-Indian-Administrative-Doc-Ontology/iado/ontology/iado.ttl [R=302,L]
 
