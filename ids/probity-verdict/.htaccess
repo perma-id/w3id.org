@@ -6,9 +6,10 @@
 # Source: https://github.com/probityai/probityai.github.io (probity-verdict/)
 #
 # https://w3id.org/probity-verdict/ redirects to
-# https://probityai.github.io/probity-verdict/
+# https://probityai.org/probity-verdict/
 # model, model/<version>, term/<Term> and mappings/<set> redirect to the page
-# of the same path. term/<Term>/<key>, a class name (capitalised), a slot name
+# of the same path, and model/<version>/<file>, for each standard file of a
+# model version, to that file. term/<Term>/<key>, a class name (capitalised), a slot name
 # (lower case) and a mapping extension slot redirect to the entry of that name
 # on the page that lists it. A bare name the vocabulary does not define still
 # redirects, to the classes or slots page, which has no entry for it. Any other
@@ -21,14 +22,15 @@
 # GitHub username: astrogilda
 
 RewriteEngine on
-RewriteRule ^$ https://probityai.github.io/probity-verdict/ [R=302,L]
-RewriteRule ^model/?$ https://probityai.github.io/probity-verdict/model/ [R=302,L]
-RewriteRule ^model/([0-9]+\.[0-9]+(?:\.[0-9]+)?)/?$ https://probityai.github.io/probity-verdict/model/$1/ [R=302,L]
-RewriteRule ^term/([A-Za-z0-9_]+)/?$ https://probityai.github.io/probity-verdict/term/$1/ [R=302,L]
-RewriteRule ^term/([A-Za-z0-9_]+)/([A-Za-z0-9_.-]+)/?$ https://probityai.github.io/probity-verdict/term/$1/#$2 [R=302,NE,L]
-RewriteRule ^mappings/(agento|cells|crosswalk|terms|values)/?$ https://probityai.github.io/probity-verdict/mappings/$1/ [R=302,L]
-RewriteRule ^mappings/hand/(AICPA\-TSC\-PI1|AIR|AIVSS\-0\.8|EI\-3270|NIST\-CSF\-2\.0|VERIS\-1\.4\.2)/?$ https://probityai.github.io/probity-verdict/mappings/hand/$1/ [R=302,L]
-RewriteRule ^mappings/(ai_locator|coder_match|concordance_relation|concordance_row|conflict|established_locator|first_coder_match|no_match_reason|object_resolution|proposal|schemes_searched)/?$ https://probityai.github.io/probity-verdict/mappings/#$1 [R=302,NE,L]
-RewriteRule ^(id|record)$ https://probityai.github.io/probity-verdict/properties/#$1 [R=302,NE,L]
-RewriteRule ^(?!(?:model|term|mappings|record|id)/?$)([A-Z][A-Za-z0-9_]*)/?$ https://probityai.github.io/probity-verdict/classes/#$1 [R=302,NE,L]
-RewriteRule ^(?!(?:model|term|mappings|record|id)/?$)([a-z][A-Za-z0-9_]*)/?$ https://probityai.github.io/probity-verdict/properties/#$1 [R=302,NE,L]
+RewriteRule ^$ https://probityai.org/probity-verdict/ [R=302,L]
+RewriteRule ^model/?$ https://probityai.org/probity-verdict/model/ [R=302,L]
+RewriteRule ^model/([0-9]+\.[0-9]+(?:\.[0-9]+)?)/?$ https://probityai.org/probity-verdict/model/$1/ [R=302,L]
+RewriteRule ^model/([0-9]+\.[0-9]+(?:\.[0-9]+)?)/(atlas\.owl\.ttl|atlas\.skos\.ttl|atlas\.shacl\.ttl|atlas\.linkml\.yaml|atlas\.context\.jsonld)$ https://probityai.org/probity-verdict/model/$1/$2 [R=302,L]
+RewriteRule ^term/([A-Za-z0-9_]+)/?$ https://probityai.org/probity-verdict/term/$1/ [R=302,L]
+RewriteRule ^term/([A-Za-z0-9_]+)/([A-Za-z0-9_.-]+)/?$ https://probityai.org/probity-verdict/term/$1/#$2 [R=302,NE,L]
+RewriteRule ^mappings/(agento|cells|crosswalk|terms|values)/?$ https://probityai.org/probity-verdict/mappings/$1/ [R=302,L]
+RewriteRule ^mappings/hand/(AICPA\-TSC\-PI1|AIR|AIVSS\-0\.8|EI\-3270|NIST\-CSF\-2\.0|VERIS\-1\.4\.2)/?$ https://probityai.org/probity-verdict/mappings/hand/$1/ [R=302,L]
+RewriteRule ^mappings/(ai_locator|coder_match|concordance_relation|concordance_row|conflict|established_locator|first_coder_match|no_match_reason|object_resolution|proposal|schemes_searched)/?$ https://probityai.org/probity-verdict/mappings/#$1 [R=302,NE,L]
+RewriteRule ^(id|record)$ https://probityai.org/probity-verdict/properties/#$1 [R=302,NE,L]
+RewriteRule ^(?!(?:model|term|mappings|record|id)/?$)([A-Z][A-Za-z0-9_]*)/?$ https://probityai.org/probity-verdict/classes/#$1 [R=302,NE,L]
+RewriteRule ^(?!(?:model|term|mappings|record|id)/?$)([a-z][A-Za-z0-9_]*)/?$ https://probityai.org/probity-verdict/properties/#$1 [R=302,NE,L]
