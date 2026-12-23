@@ -1,0 +1,29 @@
+# # /pho/
+#
+# https://w3id.org/pho/ and everything under it redirects to
+# https://feup-infolab.github.io/pho/
+#
+# ## Contact
+# This space is administered by:
+#
+# Mariana Dias
+# up201606486@up.pt
+# GitHub username: MarianaFerrDias
+
+Options +FollowSymLinks
+RewriteEngine on
+
+# User interface to explore knowledge graph and SPARQL queries
+RewriteRule ^query/?$ https://feup-infolab.github.io/pho/ui/ [R=303,L]
+
+# SHACL shapes
+RewriteRule ^shapes$ https://feup-infolab.github.io/pho/shacl/shapes.ttl [R=303,L]
+
+# Ontology versions
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)$ https://feup-infolab.github.io/pho/ontology/versions/$1.ttl [R=303,L]
+
+# Base IRI
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^$ https://feup-infolab.github.io/pho/ontology/ontology.ttl [R=303,L]
+
+RewriteRule ^$ https://feup-infolab.github.io/pho/docs/ [R=303,L]

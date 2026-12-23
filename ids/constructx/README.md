@@ -1,7 +1,7 @@
 # Construct-X Ontologies
 
-This namespace provides persistent identifiers for the Construct-X Ontologies,
-which define shared terms for exchanging construction data.
+This namespace identifies shared Core ontologies, Domain ontologies for specific
+construction processes, their SHACL validation graphs and reference data.
 
 ## Metadata
 
@@ -13,6 +13,6 @@ which define shared terms for exchanging construction data.
 - **License for the project's own ontologies and documentation**
   - [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
 - **Documentation**
-  - [Construct-X Ontologies on GitHub Pages](https://project-construct-x.github.io/constructx-ontologies/)
+  - [Construct-X ontology overview on GitHub Pages](https://project-construct-x.github.io/constructx-ontologies/)
 - **Source**
   - [Construct-X ontology repository](https://github.com/project-construct-x/constructx-ontologies)

@@ -1,0 +1,32 @@
+# w3id.org/mocho -> MOCHO (Middle Ontology for Cultural Heritage Objects), FIZ Karlsruhe
+# Docs: https://ise-fizkarlsruhe.github.io/mocho/
+# Release files: https://github.com/ISE-FIZKarlsruhe/mocho/releases
+# Contact:
+#   Name: Ann Tan
+#   Email: ann.tan@fiz-karlsruhe.de
+#   GitHub username: anntanp
+RewriteEngine on
+
+# Ontology namespace https://w3id.org/mocho (terms https://w3id.org/mocho#Term): content negotiation
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^$ https://github.com/ISE-FIZKarlsruhe/mocho/releases/latest/download/mocho.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^$ https://github.com/ISE-FIZKarlsruhe/mocho/releases/latest/download/mocho.owl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^$ https://ise-fizkarlsruhe.github.io/mocho/ontology.jsonld [R=303,L]
+RewriteRule ^$ https://ise-fizkarlsruhe.github.io/mocho/ [R=303,L]
+
+# Main release file (ontology IRI https://w3id.org/mocho/mocho.owl)
+RewriteRule ^mocho\.(owl|ttl|json)$ https://github.com/ISE-FIZKarlsruhe/mocho/releases/latest/download/mocho.$1 [R=302,L]
+
+# Release variants
+RewriteRule ^(mocho-full|mocho-base)\.(owl|ttl|json)$ https://github.com/ISE-FIZKarlsruhe/mocho/releases/latest/download/$1.$2 [R=302,L]
+
+# Versioned release files (versionIRI https://w3id.org/mocho/releases/<version>/<file>)
+RewriteRule ^releases/([0-9]+\.[0-9]+(\.[0-9]+)?)/(mocho(-full|-base)?\.(owl|ttl|json))$ https://github.com/ISE-FIZKarlsruhe/mocho/releases/download/v$1/$3 [R=302,L]
+
+# Import modules
+RewriteRule ^imports/([a-z0-9_]+_import\.owl)$ https://raw.githubusercontent.com/ISE-FIZKarlsruhe/mocho/main/src/ontology/imports/$1 [R=302,L]
+
+# Mappings (e.g. v1-to-v2.sssom.tsv)
+RewriteRule ^mappings/([A-Za-z0-9_-]+(\.[A-Za-z0-9]+)+)$ https://ise-fizkarlsruhe.github.io/mocho/mappings/$1 [R=302,L]

@@ -1,0 +1,32 @@
+RewriteEngine on
+
+# A release's files: 0.9.0 is the release tagged v0.9.0, and the pre-release 0.9.0rc1 the one tagged v0.9.0-rc.1.
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/(.+)$ https://github.com/virtual-twin/tvbo/releases/download/v$1/$2 [R=302,L]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)(a|b|rc)([0-9]+)/(.+)$ https://github.com/virtual-twin/tvbo/releases/download/v$1-$2.$3/$4 [R=302,L]
+
+# The current release's files by name; https://w3id.org/tvbo/tvbo.owl is the ontology IRI.
+RewriteRule ^(tvbo\.owl|tvb-o-axioms\.ttl|tvb-o\.shacl\.ttl)$ https://virtual-twin.github.io/tvbo/ontology/spec/$1 [R=302,L]
+RewriteRule ^tvb-o-struct\.owl$ https://github.com/virtual-twin/tvbo/releases/latest/download/tvb-o-struct.owl [R=302,L]
+
+# The two modules that name themselves: the axioms as /axioms, the schema as /struct and a release of it as /struct/0.9.0.
+RewriteRule ^axioms$ https://virtual-twin.github.io/tvbo/ontology/spec/tvb-o-axioms.ttl [R=302,L]
+RewriteRule ^struct$ https://github.com/virtual-twin/tvbo/releases/latest/download/tvb-o-struct.owl [R=302,L]
+RewriteRule ^struct/([0-9]+\.[0-9]+\.[0-9]+)$ https://github.com/virtual-twin/tvbo/releases/download/v$1/tvb-o-struct.owl [R=302,L]
+
+# The namespace itself: an RDF client gets the whole ontology in the format it asks for, anything else the documentation.
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^$ https://virtual-twin.github.io/tvbo/ontology/spec/ontology.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^$ https://virtual-twin.github.io/tvbo/ontology/spec/ontology.jsonld [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^$ https://virtual-twin.github.io/tvbo/ontology/spec/tvbo.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^$ https://virtual-twin.github.io/tvbo/ontology/spec/ontology.nt [R=303,L]
+
+RewriteRule ^$ https://virtual-twin.github.io/tvbo/ontology/ [R=303,L]
+
+# Every term: the TVB-O platform answers with the term's page or its triples, chosen by Accept header or file extension.
+RewriteRule ^(.+)$ https://tvbo.charite.de/ontology/$1 [R=303,L]

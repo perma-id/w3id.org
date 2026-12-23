@@ -266,6 +266,11 @@ RewriteRule ^context\.jsonld$ https://w3c-cg.github.io/sstim/ontology/context.js
 # this file is what later PRs are generated from — so the revert was inevitable
 # and invisible. The negotiation test now pins every one of them
 # (scripts/w3id-negotiation.test.mjs).
+#
+# The three implementation records are the one exception to the graph deep
+# link. Since ADR 0075 each has a profile page at the path that mirrors its IRI
+# (/implementation/{id}/), built from the same record and linking to its graph
+# node, so a browser is sent there. The page is still about that one entity.
 RewriteCond %{HTTP_ACCEPT} (?:^|,)\s*(?:text/html|application/xhtml\+xml)\s*(?=;|,|$)(?![^,]*;\s*q\s*=\s*0(?:\.0*)?\s*(?:;|,|$)) [NC]
 RewriteRule ^ecosystem/biosyncare/?$ https://w3c-cg.github.io/sstim/graph/#sstim-ecosystem:biosyncare [R=303,L,NE]
 
@@ -273,13 +278,13 @@ RewriteCond %{HTTP_ACCEPT} (?:^|,)\s*(?:text/html|application/xhtml\+xml)\s*(?=;
 RewriteRule ^framework/bsc/?$ https://w3c-cg.github.io/sstim/graph/#bsc-fw: [R=303,L,NE]
 
 RewriteCond %{HTTP_ACCEPT} (?:^|,)\s*(?:text/html|application/xhtml\+xml)\s*(?=;|,|$)(?![^,]*;\s*q\s*=\s*0(?:\.0*)?\s*(?:;|,|$)) [NC]
-RewriteRule ^implementation/bsclab/?$ https://w3c-cg.github.io/sstim/graph/#bsclab: [R=303,L,NE]
+RewriteRule ^implementation/bsclab/?$ https://w3c-cg.github.io/sstim/implementation/bsclab/ [R=303,L,NE]
 
 RewriteCond %{HTTP_ACCEPT} (?:^|,)\s*(?:text/html|application/xhtml\+xml)\s*(?=;|,|$)(?![^,]*;\s*q\s*=\s*0(?:\.0*)?\s*(?:;|,|$)) [NC]
-RewriteRule ^implementation/biosyncare/?$ https://w3c-cg.github.io/sstim/graph/#biosyncare: [R=303,L,NE]
+RewriteRule ^implementation/biosyncare/?$ https://w3c-cg.github.io/sstim/implementation/biosyncare/ [R=303,L,NE]
 
 RewriteCond %{HTTP_ACCEPT} (?:^|,)\s*(?:text/html|application/xhtml\+xml)\s*(?=;|,|$)(?![^,]*;\s*q\s*=\s*0(?:\.0*)?\s*(?:;|,|$)) [NC]
-RewriteRule ^implementation/bsclab/component/patch-studio/?$ https://w3c-cg.github.io/sstim/graph/#bsclab:component/patch-studio [R=303,L,NE]
+RewriteRule ^implementation/bsclab/component/patch-studio/?$ https://w3c-cg.github.io/sstim/implementation/bsclab/component/patch-studio/ [R=303,L,NE]
 
 RewriteCond %{HTTP_ACCEPT} (?:^|,)\s*(?:text/turtle|application/x-turtle)\s*(?=;|,|$)(?![^,]*;\s*q\s*=\s*0(?:\.0*)?\s*(?:;|,|$)) [NC]
 RewriteRule ^(ecosystem/biosyncare)/?$ https://w3c-cg.github.io/sstim/ontology/instances/programmes/biosyncare-ecosystem.ttl [R=303,L]
@@ -304,9 +309,9 @@ RewriteRule ^(implementation/bsclab|implementation/biosyncare|implementation/bsc
 RewriteCond %{HTTP_ACCEPT} ^$ [OR]
 RewriteCond %{HTTP_ACCEPT} (?:^|,)\s*(?:text/turtle|application/x-turtle|\*/\*)\s*(?=;|,|$)(?![^,]*;\s*q\s*=\s*0(?:\.0*)?\s*(?:;|,|$)) [NC]
 RewriteRule ^(implementation/bsclab|implementation/biosyncare|implementation/bsclab/component/patch-studio)/?$ https://w3c-cg.github.io/sstim/ontology/instances/implementations/implementations.ttl [R=303,L]
-RewriteRule ^implementation/bsclab/?$ https://w3c-cg.github.io/sstim/graph/#bsclab: [R=303,L,NE]
-RewriteRule ^implementation/biosyncare/?$ https://w3c-cg.github.io/sstim/graph/#biosyncare: [R=303,L,NE]
-RewriteRule ^implementation/bsclab/component/patch-studio/?$ https://w3c-cg.github.io/sstim/graph/#bsclab:component/patch-studio [R=303,L,NE]
+RewriteRule ^implementation/bsclab/?$ https://w3c-cg.github.io/sstim/implementation/bsclab/ [R=303,L,NE]
+RewriteRule ^implementation/biosyncare/?$ https://w3c-cg.github.io/sstim/implementation/biosyncare/ [R=303,L,NE]
+RewriteRule ^implementation/bsclab/component/patch-studio/?$ https://w3c-cg.github.io/sstim/implementation/bsclab/component/patch-studio/ [R=303,L,NE]
 # END audited BSC catalog routes
 
 # -------------------------------------------------------------------------

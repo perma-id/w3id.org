@@ -1,0 +1,19 @@
+Options +FollowSymLinks
+RewriteEngine on
+
+# Persistent identifiers for the MAVA ontology (mava-exchange).
+# Files are hosted on GitHub Pages; this only redirects.
+# URL fragments (e.g. #VideoCorpus) are never sent to the server; the client
+# re-appends them after the 303 redirect.
+
+# ---------------------------------------------------------------------------
+# /mava/  — the ontology (term namespace)
+# ---------------------------------------------------------------------------
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/x-turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [OR]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json [OR]
+RewriteCond %{HTTP_ACCEPT} application/owl\+xml
+RewriteRule ^(.*)$ https://sdsc-ordes.github.io/mava-exchange/mava.ttl [R=303,L]
+
+RewriteRule ^(.*)$ https://sdsc-ordes.github.io/mava-exchange/mava-ontology.html [R=303,L]

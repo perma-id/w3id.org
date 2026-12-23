@@ -8,7 +8,7 @@ https://w3id.org/truth-metric/
 
 ## Project
 
-https://github.com/Jkhcw16-arch/truth-metric-ontology
+https://github.com/jkhcw16-arch/truth-metric
 
 ## Maintainer
 
