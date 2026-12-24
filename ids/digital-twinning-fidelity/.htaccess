@@ -6,48 +6,66 @@
 
 RewriteEngine on
 
-# ==========================================
-# Latest version and module namespaces
-# ==========================================
+# Latest integration ontology
 
-# Turtle
 RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
-RewriteRule ^(dt|fidelity|sustainability)?/?$ https://digital-twinning-fidelity.github.io/SIRAJ/ontology.ttl [R=303,L]
+RewriteRule ^/?$ https://digital-twinning-fidelity.github.io/SIRAJ/ontology.ttl [R=303,L]
 
-# RDF/XML
 RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [NC]
-RewriteRule ^(dt|fidelity|sustainability)?/?$ https://digital-twinning-fidelity.github.io/SIRAJ/ontology.owl [R=303,L]
+RewriteRule ^/?$ https://digital-twinning-fidelity.github.io/SIRAJ/ontology.owl [R=303,L]
 
-# JSON-LD
 RewriteCond %{HTTP_ACCEPT} application/ld\+json [NC]
-RewriteRule ^(dt|fidelity|sustainability)?/?$ https://digital-twinning-fidelity.github.io/SIRAJ/ontology.jsonld [R=303,L]
+RewriteRule ^/?$ https://digital-twinning-fidelity.github.io/SIRAJ/ontology.jsonld [R=303,L]
 
-# N-Triples
 RewriteCond %{HTTP_ACCEPT} application/n-triples [NC]
-RewriteRule ^(dt|fidelity|sustainability)?/?$ https://digital-twinning-fidelity.github.io/SIRAJ/ontology.nt [R=303,L]
+RewriteRule ^/?$ https://digital-twinning-fidelity.github.io/SIRAJ/ontology.nt [R=303,L]
 
-# HTML documentation
-RewriteRule ^(dt|fidelity|sustainability)?/?$ https://digital-twinning-fidelity.github.io/SIRAJ/index.html [R=303,L]
+RewriteRule ^/?$ https://digital-twinning-fidelity.github.io/SIRAJ/index.html [R=303,L]
 
-# ==========================================
-# Version 1.0.0
-# ==========================================
+# Latest module ontologies
 
-# Turtle
 RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
-RewriteRule ^1\.0\.0/?$ https://digital-twinning-fidelity.github.io/SIRAJ/1.0.0/ontology.ttl [R=303,L]
+RewriteRule ^(dt|fidelity|sustainability)/?$ https://digital-twinning-fidelity.github.io/SIRAJ/$1/ontology.ttl [R=303,L]
 
-# RDF/XML
 RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [NC]
-RewriteRule ^1\.0\.0/?$ https://digital-twinning-fidelity.github.io/SIRAJ/1.0.0/ontology.owl [R=303,L]
+RewriteRule ^(dt|fidelity|sustainability)/?$ https://digital-twinning-fidelity.github.io/SIRAJ/$1/ontology.owl [R=303,L]
 
-# JSON-LD
 RewriteCond %{HTTP_ACCEPT} application/ld\+json [NC]
-RewriteRule ^1\.0\.0/?$ https://digital-twinning-fidelity.github.io/SIRAJ/1.0.0/ontology.jsonld [R=303,L]
+RewriteRule ^(dt|fidelity|sustainability)/?$ https://digital-twinning-fidelity.github.io/SIRAJ/$1/ontology.jsonld [R=303,L]
 
-# N-Triples
 RewriteCond %{HTTP_ACCEPT} application/n-triples [NC]
-RewriteRule ^1\.0\.0/?$ https://digital-twinning-fidelity.github.io/SIRAJ/1.0.0/ontology.nt [R=303,L]
+RewriteRule ^(dt|fidelity|sustainability)/?$ https://digital-twinning-fidelity.github.io/SIRAJ/$1/ontology.nt [R=303,L]
 
-# HTML documentation
-RewriteRule ^1\.0\.0/?$ https://digital-twinning-fidelity.github.io/SIRAJ/1.0.0/index.html [R=303,L]
+RewriteRule ^(dt|fidelity|sustainability)/?$ https://digital-twinning-fidelity.github.io/SIRAJ/$1/index.html [R=303,L]
+
+# Versioned integration ontologies
+
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^(1\.0\.0|1\.1\.0)/?$ https://digital-twinning-fidelity.github.io/SIRAJ/$1/ontology.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [NC]
+RewriteRule ^(1\.0\.0|1\.1\.0)/?$ https://digital-twinning-fidelity.github.io/SIRAJ/$1/ontology.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json [NC]
+RewriteRule ^(1\.0\.0|1\.1\.0)/?$ https://digital-twinning-fidelity.github.io/SIRAJ/$1/ontology.jsonld [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/n-triples [NC]
+RewriteRule ^(1\.0\.0|1\.1\.0)/?$ https://digital-twinning-fidelity.github.io/SIRAJ/$1/ontology.nt [R=303,L]
+
+RewriteRule ^(1\.0\.0|1\.1\.0)/?$ https://digital-twinning-fidelity.github.io/SIRAJ/$1/index.html [R=303,L]
+
+# Versioned module ontologies
+
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^(dt|fidelity|sustainability)/1\.1\.0/?$ https://digital-twinning-fidelity.github.io/SIRAJ/1.1.0/$1/ontology.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [NC]
+RewriteRule ^(dt|fidelity|sustainability)/1\.1\.0/?$ https://digital-twinning-fidelity.github.io/SIRAJ/1.1.0/$1/ontology.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json [NC]
+RewriteRule ^(dt|fidelity|sustainability)/1\.1\.0/?$ https://digital-twinning-fidelity.github.io/SIRAJ/1.1.0/$1/ontology.jsonld [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/n-triples [NC]
+RewriteRule ^(dt|fidelity|sustainability)/1\.1\.0/?$ https://digital-twinning-fidelity.github.io/SIRAJ/1.1.0/$1/ontology.nt [R=303,L]
+
+RewriteRule ^(dt|fidelity|sustainability)/1\.1\.0/?$ https://digital-twinning-fidelity.github.io/SIRAJ/1.1.0/$1/index.html [R=303,L]
