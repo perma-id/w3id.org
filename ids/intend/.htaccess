@@ -1,0 +1,40 @@
+# # /intend/
+#
+# Permanent identifiers for the INTEND ontology, developed in the HORIZON
+# project INTEND (101135576).
+#
+# Source and documentation: https://github.com/INTEND-Project/inGraph
+#
+# Each ontology IRI redirects to its Turtle file, to the JSON-LD copy if the
+# client asks for JSON-LD, or to the documentation if the client is a browser.
+
+RewriteEngine on
+
+# The project page
+RewriteRule ^$ https://github.com/INTEND-Project/inGraph [R=302,L]
+
+# Browsers: documentation
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteCond %{HTTP_ACCEPT} !(text/turtle|application/ld\+json)
+RewriteRule ^(ontology(/(intent|user|resource|application|workflow))?|external/tio-ref|extensions/(fill|telenor|gate)|rules/fill|examples/(fill-catalog|fill-data|telenor-data)|everything)/?$ https://github.com/INTEND-Project/inGraph/blob/main/INTEND-ontology/README.md [R=303,L]
+
+# Turtle is the default; JSON-LD for clients that ask for it and not for Turtle
+RewriteRule ^ - [E=EXT:ttl]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteCond %{HTTP_ACCEPT} !text/turtle
+RewriteRule ^ - [E=EXT:jsonld,E=DIR:jsonld/]
+
+# Core ontology
+RewriteRule ^ontology/?$ https://raw.githubusercontent.com/INTEND-Project/inGraph/main/INTEND-ontology/%{ENV:DIR}ontology/intend.%{ENV:EXT} [R=303,L]
+RewriteRule ^ontology/(intent|user|resource|application|workflow)/?$ https://raw.githubusercontent.com/INTEND-Project/inGraph/main/INTEND-ontology/%{ENV:DIR}ontology/modules/intend-$1.%{ENV:EXT} [R=303,L]
+RewriteRule ^external/tio-ref/?$ https://raw.githubusercontent.com/INTEND-Project/inGraph/main/INTEND-ontology/%{ENV:DIR}ontology/external/tio-reference.%{ENV:EXT} [R=303,L]
+
+# Extensions and rules
+RewriteRule ^extensions/(fill|telenor|gate)/?$ https://raw.githubusercontent.com/INTEND-Project/inGraph/main/INTEND-ontology/%{ENV:DIR}extensions/intend-$1-extension.%{ENV:EXT} [R=303,L]
+RewriteRule ^rules/fill/?$ https://raw.githubusercontent.com/INTEND-Project/inGraph/main/INTEND-ontology/%{ENV:DIR}rules/intend-fill-rules.%{ENV:EXT} [R=303,L]
+
+# Example data
+RewriteRule ^examples/fill-catalog/?$ https://raw.githubusercontent.com/INTEND-Project/inGraph/main/INTEND-ontology/%{ENV:DIR}examples/fill-catalog-data.%{ENV:EXT} [R=303,L]
+RewriteRule ^examples/fill-data/?$ https://raw.githubusercontent.com/INTEND-Project/inGraph/main/INTEND-ontology/%{ENV:DIR}examples/fill-instance-data.%{ENV:EXT} [R=303,L]
+RewriteRule ^examples/telenor-data/?$ https://raw.githubusercontent.com/INTEND-Project/inGraph/main/INTEND-ontology/%{ENV:DIR}examples/telenor-network-data.%{ENV:EXT} [R=303,L]
+RewriteRule ^everything/?$ https://raw.githubusercontent.com/INTEND-Project/inGraph/main/INTEND-ontology/%{ENV:DIR}everything.%{ENV:EXT} [R=303,L]
