@@ -12,6 +12,10 @@
 # its page, to every concept as JSON-LD, or to the whole bundle as N-Triples.
 # A path that names a file by its extension goes to that file.
 #
+# https://w3id.org/ktl/schema/catalogue and https://w3id.org/ktl/schema/run-record
+# are the LinkML schemas the sidecar carries. Each resolves to its YAML file
+# in the repository, as does the IRI of a class or a slot under it.
+#
 # Source: https://github.com/noelmcloughlin/knowledge-trust-ladder
 #
 # ## Contact
@@ -86,6 +90,12 @@ RewriteCond %{HTTP_ACCEPT} text/markdown
 RewriteRule ^registrar/knowledge/([a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*)*)$ https://noelmcloughlin.github.io/obsidian-ktl-registrar/knowledge/$1.md [R=303,L]
 RewriteRule ^registrar/knowledge/([a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*)*)$ https://noelmcloughlin.github.io/obsidian-ktl-registrar/knowledge/$1/ [R=303,L]
 RewriteRule ^registrar(/.*)?$ https://noelmcloughlin.github.io/obsidian-ktl-registrar$1 [R=302,L]
+
+# The two LinkML schemas the sidecar carries: the domain catalogue
+# vocabulary, https://w3id.org/ktl/schema/catalogue, and the librarian's run
+# record, https://w3id.org/ktl/schema/run-record. A schema's IRI, and the IRI
+# of a class or a slot under it, goes to the schema's file.
+RewriteRule ^schema/(catalogue|run-record)(/.*)?$ https://raw.githubusercontent.com/noelmcloughlin/knowledge-trust-ladder/main/skills/ktl-sidecar/templates/$1.yaml [R=303,L]
 
 # Anything else: the same path on the site.
 RewriteRule ^(.*)$ https://noelmcloughlin.github.io/knowledge-trust-ladder/$1 [R=302,L]
