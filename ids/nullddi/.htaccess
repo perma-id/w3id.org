@@ -1,0 +1,31 @@
+# # /nullddi/
+#
+# Persistent identifiers for NullDDI, an open reference of
+# regulator-documented drug non-interactions extracted from US FDA drug labels.
+#
+# https://w3id.org/nullddi/ redirects to https://github.com/adeebnoor/NullDDI
+# Deposit: https://doi.org/10.5281/zenodo.25629323
+#
+# ## Contact
+# This space is administered by:
+#
+# Adeeb Noor
+# arnoor@kau.edu.sa
+# ORCID 0000-0002-8251-1853
+# GitHub username: adeebnoor
+
+RewriteEngine on
+
+# Nanopublications: three worked examples in TriG
+RewriteRule ^np/NDDI-00841(-[a-z-]+)?/?$ https://raw.githubusercontent.com/adeebnoor/NullDDI/main/representation/examples/NDDI-00841_tiotropium_cimetidine.trig [R=302,L]
+RewriteRule ^np/NDDI-01016(-[a-z-]+)?/?$ https://raw.githubusercontent.com/adeebnoor/NullDDI/main/representation/examples/NDDI-01016_rifampin_alectinib.trig [R=302,L]
+RewriteRule ^np/NDDI-01022(-[a-z-]+)?/?$ https://raw.githubusercontent.com/adeebnoor/NullDDI/main/representation/examples/NDDI-01022_rifampin_sotorasib.trig [R=302,L]
+
+# Any other nanopublication identifier
+RewriteRule ^np(/.*)?$ https://github.com/adeebnoor/NullDDI/tree/main/representation/examples [R=302,L]
+
+# Statement identifiers resolve to the released statements table
+RewriteRule ^NDDI-[0-9]+/?$ https://raw.githubusercontent.com/adeebnoor/NullDDI/main/data/NullDDI_v1.0/nullddi_statements.csv [R=302,L]
+
+# Everything else, including the bare identifier
+RewriteRule ^ https://github.com/adeebnoor/NullDDI [R=302,L]
