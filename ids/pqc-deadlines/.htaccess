@@ -1,0 +1,34 @@
+# # /pqc-deadlines/
+#
+# Crypto deadline data: deadlines that official documents from Japan, the US,
+# the EU, the UK and South Korea set for public-key cryptography, joined to the
+# cipher names in the IANA registries.
+#
+# https://w3id.org/pqc-deadlines/ redirects to https://g1mn.github.io/pqc-deadlines/
+#
+# ## Contact
+# This space is administered by:
+#
+# jakemn
+# GitHub username: g1mn
+
+RewriteEngine on
+
+# The files themselves, whatever the client asks for.
+RewriteRule ^(pqc-deadlines\.(ttl|jsonld|csv|csv-metadata\.json))$ https://g1mn.github.io/pqc-deadlines/$1 [R=302,L]
+
+# RDF clients get the whole dataset. It is one small file and it describes
+# every IRI below this directory, the ns# vocabulary included.
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^ https://g1mn.github.io/pqc-deadlines/pqc-deadlines.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^ https://g1mn.github.io/pqc-deadlines/pqc-deadlines.jsonld [R=303,L]
+
+# Each cipher name has a page of its own.
+RewriteRule ^name/(.+)$ https://g1mn.github.io/pqc-deadlines/name/$1.html [R=303,L]
+
+# Documents, changes between editions and the source checks are on one page.
+RewriteRule ^(doc|change|m|agency)/ https://g1mn.github.io/pqc-deadlines/record.html [R=303,L]
+
+RewriteRule ^ https://g1mn.github.io/pqc-deadlines/ [R=303,L]
