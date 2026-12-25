@@ -1,0 +1,28 @@
+# https://w3id.org/turkiclex/
+# TurkicLex: a lexical knowledge graph for the Turkic languages (vocabulary and data).
+#
+# Target:  https://turkic-nlp.github.io/turkic-lex/
+# Source:  https://github.com/turkic-nlp/turkic-lex
+#
+# Contact:
+#   Sherzod Hakimov <sherzodhakimov@gmail.com>
+#   GitHub: @sherzod-hakimov
+
+RewriteEngine on
+
+# Vocabulary: https://w3id.org/turkiclex/ns#
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^ns/?$ https://turkic-nlp.github.io/turkic-lex/ns/turkiclex.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^ns/?$ https://turkic-nlp.github.io/turkic-lex/ns/turkiclex.jsonld [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^ns/?$ https://turkic-nlp.github.io/turkic-lex/ns/turkiclex.rdf [R=303,L]
+RewriteRule ^ns/?$ https://turkic-nlp.github.io/turkic-lex/ns/ [R=303,L]
+
+# Dataset, its named graphs and link sets
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^(dataset|(graph|linkset)/[a-z-]+)?$ https://turkic-nlp.github.io/turkic-lex/void.ttl [R=303,L]
+RewriteRule ^(dataset|(graph|linkset)/[a-z-]+)?$ https://turkic-nlp.github.io/turkic-lex/ [R=303,L]
+
+# Entries, senses, lexicons, concepts, links, cognate sets and named entities
+RewriteRule ^((concept|link|cognate|entity)/[^/]+|[a-z]+(-[a-z]+)?/(lexicon|sense/[^/]+|entry/.+))$ https://turkic-nlp.github.io/turkic-lex/resource/?id=$1 [B,NE,R=303,L]
