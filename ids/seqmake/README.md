@@ -26,4 +26,4 @@ This space is administered by:
 
 David Bikard
 GitHub username: [dbikard](https://github.com/dbikard)
-Source / maintenance: <https://github.com/dbikard/seqmake-parts> (`w3id/` directory)
+Source / maintenance: <https://github.com/plasmidpedia/plasmidpedia.github.io> (`w3id/` directory)
