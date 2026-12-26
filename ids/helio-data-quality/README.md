@@ -30,4 +30,4 @@ one ISTP statement. The version is part of an item's identifier:
   - GitHub: [@helio-data-quality](https://github.com/helio-data-quality)
 
 - Editor of HDQ
-  - GitHub: [[the editor's GitHub user name]]
+  - GitHub: [@harapekoaomushi](https://github.com/harapekoaomushi)
