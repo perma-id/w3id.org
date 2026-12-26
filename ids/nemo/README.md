@@ -21,8 +21,11 @@ The w3id.org URLs are used to create permanent URLs to the projects, open-source
 | <https://w3id.org/nemo/gufoevents/shapes/core> | `event-sourcing/shapes-core.ttl` at the immutable [`d0296aa`](https://github.com/nemo-ufes/gufoevents/commit/d0296aaef08b3ebb38438774b8a6df7e0bfe980c) version | Core gUFOevents SHACL shapes. |
 | <https://w3id.org/nemo/gufoevents/shapes/event-sourcing> | `event-sourcing/shapes-event-sourcing.ttl` at the immutable [`d0296aa`](https://github.com/nemo-ufes/gufoevents/commit/d0296aaef08b3ebb38438774b8a6df7e0bfe980c) version | Event-sourcing gUFOevents SHACL shapes. |
 | <https://w3id.org/nemo/gufoevents/examples/> | <https://github.com/nemo-ufes/gufoevents/tree/main/examples> | Index of the worked examples. Individual example identifiers redirect to their Turtle files. |
+| <https://w3id.org/nemo/optes> | <https://nemo-ufes.github.io/optes/optes.ttl> | The OPTES ontology. |
+| <https://w3id.org/nemo/doc/optes> | <https://nemo-ufes.github.io/optes/> | Documentation of OPTES. |
 | everything else under `/nemo/` | <https://nemo.inf.ufes.br/> | The group website. |
 
 ## Contacts
 * **João Paulo A. Almeida** <jpalmeida@ieee.org> (GitHub: [jpalmeida](https://github.com/jpalmeida))
+* **Vítor E. Silva Souza** <vitor.souza@ufes.br> (GitHub: [vitorsouza](https://github.com/vitorsouza))
 
