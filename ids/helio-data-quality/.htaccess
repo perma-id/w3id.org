@@ -1,0 +1,46 @@
+# # /helio-data-quality/
+#
+# Permanent identifiers of Heliophysics Data Quality (HDQ), for its collection
+# "HDQ Known Issues": documented problems in heliophysics data, in numbered
+# versions. Version 1 is official.
+# Everything here redirects to https://helio-data-quality.pages.dev/
+# URL scheme and maintainers: see README.md in this directory.
+#
+# Identifiers of items and cases are written in capitals (HDQ-V1-D0033,
+# HDQ-CASE-0001) and their URLs in lower case. These patterns ignore case, and
+# each target spells the letters out, so every spelling arrives at the same
+# page. The one exception is the rule for a single ISTP statement: its URL works
+# in lower case only, because the name of the section is copied into the target.
+
+RewriteEngine on
+
+# Project home
+RewriteRule ^$ https://helio-data-quality.pages.dev/ [R=302,L]
+
+# Items, one rule per kind: S declaration rule, D data issue, U usage pitfall.
+# The version is part of the identifier: hdq-v1-d0033 and hdq-v2-d0033 differ.
+RewriteRule ^hdq-v([1-9][0-9]*)-s([0-9]{4})/?$ https://helio-data-quality.pages.dev/known-issues/v$1/HDQ-V$1-S$2 [NC,R=302,L]
+RewriteRule ^hdq-v([1-9][0-9]*)-d([0-9]{4})/?$ https://helio-data-quality.pages.dev/known-issues/v$1/HDQ-V$1-D$2 [NC,R=302,L]
+RewriteRule ^hdq-v([1-9][0-9]*)-u([0-9]{4})/?$ https://helio-data-quality.pages.dev/known-issues/v$1/HDQ-V$1-U$2 [NC,R=302,L]
+
+# Cases (single findings) have no version. Four digits, or more without a leading zero.
+RewriteRule ^hdq-case-([0-9]{4}|[1-9][0-9]{4,})/?$ https://helio-data-quality.pages.dev/known-issues/cases/HDQ-CASE-$1 [NC,R=302,L]
+
+# Lists: the current version, all cases, one version
+RewriteRule ^known-issues/?$ https://helio-data-quality.pages.dev/known-issues/ [NC,R=302,L]
+RewriteRule ^known-issues/cases/?$ https://helio-data-quality.pages.dev/known-issues/cases/ [NC,R=302,L]
+RewriteRule ^known-issues/v([1-9][0-9]*)/?$ https://helio-data-quality.pages.dev/known-issues/v$1/ [NC,R=302,L]
+
+# Statements of the ISTP Metadata Guidelines v1.0.0, numbered by HDQ (this is not
+# an official numbering of the guidelines): the list, and one statement (chapter
+# 01 to 07 or appendix a to h, section, number). One statement: lower case only.
+RewriteRule ^istp-1\.0/?$ https://helio-data-quality.pages.dev/known-issues/istp-1.0/ [NC,R=302,L]
+RewriteRule ^istp-1\.0/(0[1-7]|[a-h])/([a-z0-9-]+)/([1-9][0-9]*)/?$ https://helio-data-quality.pages.dev/known-issues/istp-1.0/$1/$2/$3 [R=302,L]
+
+# One version as JSON, and the JSON Schemas of its records
+RewriteRule ^known-issues/v([1-9][0-9]*)/items\.json$ https://helio-data-quality.pages.dev/known-issues/v$1/items.json [NC,R=302,L]
+RewriteRule ^known-issues/v([1-9][0-9]*)/schema/item\.schema\.json$ https://helio-data-quality.pages.dev/known-issues/v$1/schema/item.schema.json [NC,R=302,L]
+RewriteRule ^known-issues/v([1-9][0-9]*)/schema/occurrence\.schema\.json$ https://helio-data-quality.pages.dev/known-issues/v$1/schema/occurrence.schema.json [NC,R=302,L]
+
+# Table from the item numbers of an older version to those of a newer one
+RewriteRule ^known-issues/v([1-9][0-9]*)/from-v([1-9][0-9]*)/?$ https://helio-data-quality.pages.dev/known-issues/v$1/from-v$2 [NC,R=302,L]
