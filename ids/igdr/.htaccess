@@ -1,0 +1,19 @@
+# w3id.org/igdr: vocabulary and files of the IGDR knowledge graphs (bio-data-graphs)
+# Files are served by GitLab Pages: https://bingo-igdr.gitlab.io/igdr-kg
+Options +FollowSymLinks
+RewriteEngine on
+
+# A given version of the vocabulary (https://w3id.org/igdr/kg/0.1.0): always the file of that version.
+RewriteRule ^kg/([0-9]+\.[0-9]+\.[0-9]+)$ https://bingo-igdr.gitlab.io/igdr-kg/igdr-kg-$1.ttl [R=302,L]
+
+# The vocabulary, latest version (https://w3id.org/igdr/kg and its terms https://w3id.org/igdr/kg#...):
+# RDF clients asking for Turtle get the file, browsers get the documentation page.
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/x-turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^kg/?$ https://bingo-igdr.gitlab.io/igdr-kg/igdr-kg.ttl [R=303,L]
+RewriteRule ^kg\.ttl$ https://bingo-igdr.gitlab.io/igdr-kg/igdr-kg.ttl [R=302,L]
+RewriteRule ^kg/?$ https://bingo-igdr.gitlab.io/igdr-kg/ [R=303,L]
+
+# Everything else (future files under https://w3id.org/igdr/...): the project page, until a dedicated rule exists.
+RewriteRule ^(.*)$ https://gitlab.com/bingo-igdr/igdr-kg [R=302,L]
