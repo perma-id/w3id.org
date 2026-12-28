@@ -10,6 +10,7 @@ Légale (OIML)** — the International Organization of Legal Metrology — and t
 |---|---|---|
 | `https://w3id.org/oiml` | https://www.oiml.org | 302 |
 | `https://w3id.org/oiml/smart` | https://www.oimlsmart.org | 302 |
+| `https://w3id.org/oiml/vocab` | https://vocab.oimlsmart.org/vocab/ (OIML Vocabulary register service) | 302 |
 | `https://w3id.org/oiml/ontologies/core/` | OIML Core Ontology | 303 |
 | `https://w3id.org/oiml/ontologies/r60/` | OIML R 60 Domain Ontology | 303 |
 | `https://w3id.org/oiml/taxonomies/publication-type/` | OIML Publication Type Taxonomy | 303 |
