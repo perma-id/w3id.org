@@ -1,0 +1,18 @@
+# Maintainer: Stephen Gadd (GitHub: docuracy)
+# Project: Parochiae, the Taxatio Ecclesiastica of 1291
+Options +FollowSymLinks
+RewriteEngine On
+
+# https://w3id.org/taxatio/line/<page>.<line>: one line of the survey, as t069.13
+# Programs that ask for JSON get the file of that printed page, in which the line stands under its id.
+RewriteRule ^line/(t[0-9]+)\.(\w+)\.json$ https://docuracy.github.io/parochiae/_static/surveys/json/taxatio1291/$1.json [R=303,L]
+RewriteRule ^line/(t[0-9]+\.\w+)\.html$ https://docuracy.github.io/parochiae/taxatio-1291.html#$1 [R=303,NE,L]
+RewriteCond %{HTTP_ACCEPT} application/(ld\+)?json
+RewriteRule ^line/(t[0-9]+)\.(\w+)$ https://docuracy.github.io/parochiae/_static/surveys/json/taxatio1291/$1.json [R=303,L]
+RewriteRule ^line/(t[0-9]+\.\w+)$ https://docuracy.github.io/parochiae/taxatio-1291.html#$1 [R=303,NE,L]
+
+# the whole table
+RewriteRule ^data/?$ https://docuracy.github.io/parochiae/_static/surveys/taxatio1291.csv [R=303,L]
+
+# church, house, unit and all else: the page of the survey
+RewriteRule ^ https://docuracy.github.io/parochiae/taxatio-1291.html [R=302,L]

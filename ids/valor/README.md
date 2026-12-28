@@ -1,17 +1,12 @@
 # /valor
 
-Persistent identifiers for **Valor Ecclesiasticus (1535)**: a dataset of the whole Valor, with its benefices
-linked to the historical parishes mapped by [beat](https://github.com/docuracy/beat).
+Permanent addresses for the entries of the **Valor Ecclesiasticus** of 1535, the survey of church incomes in England and Wales, part of the Parochiae project.
 
-- Source: https://github.com/docuracy/valor (site: https://docuracy.github.io/valor/)
-- `/valor/inst/<key>`: an institution as printed in the Valor index (rectory, vicarage, chapel, chantry, prebend, college, hospital)
-- `/valor/house/<key>`, `/valor/poss/<key>`: a religious house, and one possession listed under it
-- `/valor/unit/<diocese|archdeaconry|deanery|jurisdiction>/<key>`: the ecclesiastical hierarchy
-- `/valor/ret/<key>`: a printed figure (return); `/valor/site/<key>`: a located site
-- `/valor/parish/<beat parish id>`: the Valor entries linked to a [beat](https://github.com/docuracy/beat) parish
-- `/valor/ns`: the vocabulary (Turtle, JSON-LD or HTML)
-- `/valor/data/...`: CSV tables, relations and manifest (plain files)
-- Content negotiation: JSON for `Accept: application/json` or `application/ld+json`, HTML otherwise (303 See Other);
-  an explicit `.html` or `.json` suffix selects the format directly.
+- `/valor/inst/<id>`: one entry (rectory, vicarage, chapel, chantry, prebend, college, hospital, religious house)
+- `/valor/data`: the whole table (CSV)
+- `/valor/house/`, `poss/`, `ret/`, `site/`, `unit/`, `parish/` and `ns` lead to the page of the survey
+- Content negotiation: programs that ask for `application/json` or `application/ld+json` get a JSON file of the printed page, in which each entry stands under its id. Everyone else gets the page of the survey, opened at the entry. A `.json` or `.html` ending chooses directly.
 
-Maintainer: Stephen Gadd (GitHub: docuracy), stephen@docuracy.co.uk
+Site: https://docuracy.github.io/parochiae/
+
+Maintainer: Stephen Gadd (GitHub: docuracy)
