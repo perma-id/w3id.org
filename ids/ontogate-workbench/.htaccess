@@ -1,0 +1,71 @@
+# # /ontogate-workbench/
+#
+# Permanent identifiers for OntoGate (v1.0.0):
+# - https://w3id.org/ontogate-workbench -> project repository
+# - https://w3id.org/ontogate-workbench/ns/bitemporal -> W3C OWL 2 DL / RDFS bi-temporal vocabulary
+# - https://w3id.org/ontogate-workbench/ns/provenance -> W3C PROV-O revision extension vocabulary
+# - https://w3id.org/ontogate-workbench/spec/* & /contracts/* -> JSON Schema Draft 2020-12 & OpenAPI 3.1 contracts
+# - https://w3id.org/ontogate-workbench/packages/* -> reference portable W3C ontology packages
+#
+# ## Contact
+# This space is administered by:
+#
+# Zheng Yin (China Academy of Information and Communications Technology)
+# yinzheng@caict.ac.cn
+# GitHub username: Lucifer-Excelsior
+
+RewriteEngine on
+
+# CORS and content-negotiation cache headers
+Header set Access-Control-Allow-Origin "*"
+Header append Vary "Accept"
+
+# 1. Bi-Temporal & Provenance RDF Vocabularies
+#    - https://w3id.org/ontogate-workbench/ns/bitemporal (& owl:versionIRI 1.0.0)
+#    - https://w3id.org/ontogate-workbench/ns/provenance (& owl:versionIRI 1.0.0)
+# Explicit file-extension redirects take precedence over Accept negotiation
+RewriteRule ^ns/(bitemporal|provenance)(?:/1\.0\.0)?\.rdf$ https://raw.githubusercontent.com/Lucifer-Excelsior/ontogate-workbench/v1.0.0/vocab/ontogate-$1.rdf [R=303,L]
+RewriteRule ^ns/(bitemporal|provenance)(?:/1\.0\.0)?\.jsonld$ https://raw.githubusercontent.com/Lucifer-Excelsior/ontogate-workbench/v1.0.0/vocab/ontogate-$1.jsonld [R=303,L]
+RewriteRule ^ns/(bitemporal|provenance)(?:/1\.0\.0)?\.ttl$ https://raw.githubusercontent.com/Lucifer-Excelsior/ontogate-workbench/v1.0.0/vocab/ontogate-$1.ttl [R=303,L]
+
+# Browser HTML preference: serve human-readable vocabulary documentation when text/html or
+# application/xhtml+xml is accepted at q=1 and no RDF media type is preferred at q=1
+RewriteCond %{HTTP_ACCEPT} (?:^|,)\s*(?:text/html|application/xhtml\+xml)(?:\s*;(?!\s*q\s*=\s*0+(?:\.[0-9]+)?\s*(?:[,;]|$))[^,;]+)*\s*(?:,|$) [NC]
+RewriteCond %{HTTP_ACCEPT} !(?:^|,)\s*(?:text/turtle|application/x-turtle|application/rdf\+xml|application/ld\+json)(?:\s*;(?!\s*q\s*=\s*0+(?:\.[0-9]+)?\s*(?:[,;]|$))[^,;]+)*\s*(?:,|$) [NC]
+RewriteRule ^ns/(bitemporal|provenance)(?:/1\.0\.0)?/?$ https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.0/docs/ARCHITECTURE.md#5-fair-bi-temporal--provenance-rdf-vocabularies-httpsw3idorgontogate-workbenchns [R=303,L]
+
+# Preferred RDF media types (q=1; not downgraded and not q=0)
+RewriteCond %{HTTP_ACCEPT} (?:^|,)\s*application/rdf\+xml(?:\s*;(?!\s*q\s*=\s*0+(?:\.[0-9]+)?\s*(?:[,;]|$))[^,;]+)*\s*(?:,|$) [NC]
+RewriteRule ^ns/(bitemporal|provenance)(?:/1\.0\.0)?/?$ https://raw.githubusercontent.com/Lucifer-Excelsior/ontogate-workbench/v1.0.0/vocab/ontogate-$1.rdf [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} (?:^|,)\s*application/ld\+json(?:\s*;(?!\s*q\s*=\s*0+(?:\.[0-9]+)?\s*(?:[,;]|$))[^,;]+)*\s*(?:,|$) [NC]
+RewriteRule ^ns/(bitemporal|provenance)(?:/1\.0\.0)?/?$ https://raw.githubusercontent.com/Lucifer-Excelsior/ontogate-workbench/v1.0.0/vocab/ontogate-$1.jsonld [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} (?:^|,)\s*(?:text/turtle|application/x-turtle)(?:\s*;(?!\s*q\s*=\s*0+(?:\.[0-9]+)?\s*(?:[,;]|$))[^,;]+)*\s*(?:,|$) [NC]
+RewriteRule ^ns/(bitemporal|provenance)(?:/1\.0\.0)?/?$ https://raw.githubusercontent.com/Lucifer-Excelsior/ontogate-workbench/v1.0.0/vocab/ontogate-$1.ttl [R=303,L]
+
+# Secondary RDF media types (0 < q < 1; explicitly excludes q=0 / q=0.0* per RFC 9110 §12.5.1)
+RewriteCond %{HTTP_ACCEPT} (?:^|,)\s*application/rdf\+xml(?:\s*;(?!\s*q\s*=\s*0+(?:\.0+)?\s*(?:[,;]|$))[^,;]+)*\s*(?:,|$) [NC]
+RewriteRule ^ns/(bitemporal|provenance)(?:/1\.0\.0)?/?$ https://raw.githubusercontent.com/Lucifer-Excelsior/ontogate-workbench/v1.0.0/vocab/ontogate-$1.rdf [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} (?:^|,)\s*application/ld\+json(?:\s*;(?!\s*q\s*=\s*0+(?:\.0+)?\s*(?:[,;]|$))[^,;]+)*\s*(?:,|$) [NC]
+RewriteRule ^ns/(bitemporal|provenance)(?:/1\.0\.0)?/?$ https://raw.githubusercontent.com/Lucifer-Excelsior/ontogate-workbench/v1.0.0/vocab/ontogate-$1.jsonld [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} (?:^|,)\s*(?:text/turtle|application/x-turtle)(?:\s*;(?!\s*q\s*=\s*0+(?:\.0+)?\s*(?:[,;]|$))[^,;]+)*\s*(?:,|$) [NC]
+RewriteRule ^ns/(bitemporal|provenance)(?:/1\.0\.0)?/?$ https://raw.githubusercontent.com/Lucifer-Excelsior/ontogate-workbench/v1.0.0/vocab/ontogate-$1.ttl [R=303,L]
+
+# Default human-readable fallback (e.g., Accept: */*, omitted Accept, or all RDF types excluded via q=0)
+RewriteRule ^ns/(bitemporal|provenance)(?:/1\.0\.0)?/?$ https://github.com/Lucifer-Excelsior/ontogate-workbench/blob/v1.0.0/docs/ARCHITECTURE.md#5-fair-bi-temporal--provenance-rdf-vocabularies-httpsw3idorgontogate-workbenchns [R=303,L]
+
+# 2. JSON Schema Specifications & OpenAPI Contracts (https://w3id.org/ontogate-workbench/spec/* & /contracts/*)
+RewriteRule ^spec/ontology-package/(0\.1/schema\.json|v1\.0/?)$ https://raw.githubusercontent.com/Lucifer-Excelsior/ontogate-workbench/v1.0.0/contracts/ontology-package.schema.json [R=303,L]
+RewriteRule ^spec/semantic-changeset/(0\.1/schema\.json|v0\.1/?)$ https://raw.githubusercontent.com/Lucifer-Excelsior/ontogate-workbench/v1.0.0/contracts/semantic-changeset.schema.json [R=303,L]
+RewriteRule ^contracts/ontology-package\.schema\.json$ https://raw.githubusercontent.com/Lucifer-Excelsior/ontogate-workbench/v1.0.0/contracts/ontology-package.schema.json [R=303,L]
+RewriteRule ^contracts/semantic-changeset\.schema\.json$ https://raw.githubusercontent.com/Lucifer-Excelsior/ontogate-workbench/v1.0.0/contracts/semantic-changeset.schema.json [R=303,L]
+RewriteRule ^contracts/platform-api\.openapi\.yaml$ https://raw.githubusercontent.com/Lucifer-Excelsior/ontogate-workbench/v1.0.0/contracts/platform-api.openapi.yaml [R=303,L]
+
+# 3. Reference Ontology Packages (https://w3id.org/ontogate-workbench/packages/*)
+RewriteRule ^packages/(industry-chain|standard-compliance)/?$ https://github.com/Lucifer-Excelsior/ontogate-workbench/tree/v1.0.0/examples/$1/ontology-package [R=303,L]
+
+# 4. Project Root Semantic PURL (https://w3id.org/ontogate-workbench)
+RewriteRule ^$ https://github.com/Lucifer-Excelsior/ontogate-workbench [R=303,L]
