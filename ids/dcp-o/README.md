@@ -13,6 +13,6 @@ Source: <https://github.com/lodac/curation-ontology>
 
 ## Contacts
 
-- Yasuyuki Minamiyama, National Institute of Informatics, Japan
-  - <minamiyama@nii.ac.jp>
+- Yasuyuki Minamiyama, Institute of Social Science, The University of Tokyo, Japan
+  - <minamiyama@iss.u-tokyo.ac.jp>
   - GitHub: [@y-minamiyama](https://github.com/y-minamiyama)
