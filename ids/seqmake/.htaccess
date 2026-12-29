@@ -13,8 +13,24 @@
 Options +FollowSymLinks
 RewriteEngine on
 
-# Local vocabulary terms (cat:) and the namespace document -> the RDF graph.
-RewriteRule ^parts/ns https://plasmidpedia.github.io/catalog.ttl [R=302,L,NE]
+# Our own terms (cat:): Turtle for a program that asks for it, else the page that defines them.
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/x-turtle
+RewriteRule ^parts/ns$ https://plasmidpedia.github.io/vocabulary.ttl [R=303,L]
+RewriteRule ^parts/ns$ https://plasmidpedia.github.io/vocabulary/ [R=303,L]
+
+# What the graph says about a part (a sub-feature, a statement) is in the part's own files.
+RewriteRule ^parts/part/(.+?)_(feature_[0-9]+(_range)?|regulated_region|claim_.+)$ parts/part/$1
+
+# A part as data, for a program that asks for it.
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/x-turtle
+RewriteRule ^parts/part/([^/]+)$ https://plasmidpedia.github.io/parts/files/$1.ttl [R=303,L,NE]
+RewriteCond %{HTTP_ACCEPT} application/json
+RewriteRule ^parts/part/([^/]+)$ https://plasmidpedia.github.io/parts/files/$1.json [R=303,L,NE]
+
+# Replicons and pairs of replicons have no page of their own: the file that lists them.
+RewriteRule ^parts/replicon(-pair)?/ https://plasmidpedia.github.io/replicons.json [R=302,L]
 
 # Part and collection IRIs -> their page on the site.
 RewriteRule ^parts/part/(.+)$ https://plasmidpedia.github.io/parts/$1/ [R=302,L,NE]
