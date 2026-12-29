@@ -1,0 +1,52 @@
+# # /wao/
+#
+# Watch Anatomy Ontology (WAO), an open ontology of the watch.
+#
+# A program gets Turtle, JSON-LD or RDF/XML, according to its Accept header.
+# Everyone else gets a page of the website. The extension asks for a format.
+#
+# ## Contact
+# This space is administered by:
+#
+# Thinkware
+# GitHub username: vl-thinkware
+
+RewriteEngine on
+
+# The answer depends on the Accept header. When several formats are accepted, the
+# first below is given: the q values are not read.
+Header always merge Vary Accept
+
+# A format asked for by its extension
+RewriteRule ^((?:[0-9]+\.[0-9]+\.[0-9]+/)?context)\.jsonld$ https://vl-thinkware.github.io/wao/$1.jsonld [R=303,L]
+RewriteRule ^((?:[0-9]+\.[0-9]+\.[0-9]+/)?(?:index|ont|core|taxonomy|individual|shapes)|vocab/[a-z0-9-]+)\.(ttl|jsonld|rdf)$ https://vl-thinkware.github.io/wao/$1.$2 [R=303,L]
+
+# Turtle
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/x-turtle|text/n3) [NC]
+RewriteRule ^((?:[0-9]+\.[0-9]+\.[0-9]+/)?(?:ont|core|taxonomy|individual|shapes)|vocab/[a-z0-9-]+)/?$ https://vl-thinkware.github.io/wao/$1.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/x-turtle|text/n3) [NC]
+RewriteRule ^(?:vocab/?)?$ https://vl-thinkware.github.io/wao/index.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/x-turtle|text/n3) [NC]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://vl-thinkware.github.io/wao/$1/index.ttl [R=303,L]
+
+# JSON-LD
+RewriteCond %{HTTP_ACCEPT} application/(ld\+)?json [NC]
+RewriteRule ^((?:[0-9]+\.[0-9]+\.[0-9]+/)?(?:ont|core|taxonomy|individual|shapes)|vocab/[a-z0-9-]+)/?$ https://vl-thinkware.github.io/wao/$1.jsonld [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/(ld\+)?json [NC]
+RewriteRule ^(?:vocab/?)?$ https://vl-thinkware.github.io/wao/index.jsonld [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/(ld\+)?json [NC]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://vl-thinkware.github.io/wao/$1/index.jsonld [R=303,L]
+
+# RDF/XML
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [NC]
+RewriteRule ^((?:[0-9]+\.[0-9]+\.[0-9]+/)?(?:ont|core|taxonomy|individual|shapes)|vocab/[a-z0-9-]+)/?$ https://vl-thinkware.github.io/wao/$1.rdf [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [NC]
+RewriteRule ^(?:vocab/?)?$ https://vl-thinkware.github.io/wao/index.rdf [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [NC]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://vl-thinkware.github.io/wao/$1/index.rdf [R=303,L]
+
+# Anything else: the website, and for a given version its release
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)(?:/(?:ont|core|taxonomy|individual|shapes)?)?$ https://github.com/vl-thinkware/wao/releases/tag/v$1 [R=303,L]
+RewriteRule ^(ont|core|taxonomy|individual|shapes|vocab/[a-z0-9-]+)/?$ https://watchanatomyontology.org/$1/ [R=303,L]
+RewriteRule ^vocab/?$ https://watchanatomyontology.org/browse/ [R=303,L]
+RewriteRule ^$ https://watchanatomyontology.org/ [R=303,L]
