@@ -11,6 +11,7 @@
 # https://w3id.org/archimate/shapes             SHACL shapes (integrity and metamodel rules)
 # https://w3id.org/archimate/shapes/matrix      SHACL shapes against the matrix
 # https://w3id.org/archimate/shapes/matrix-plat SHACL shapes against the flattened matrix
+# https://w3id.org/archimate/<x.y.z>[/<module>]  version IRI: that module in release v<x.y.z>
 #
 # RDF clients (Accept: text/turtle and friends) get the Turtle file with a
 # 303; browsers get the repository page.
@@ -35,6 +36,27 @@ RewriteRule ^shapes/?$ https://raw.githubusercontent.com/jwvveen/archimate-rdf/m
 
 RewriteCond %{HTTP_ACCEPT} (text/turtle|application/x-turtle|application/rdf\+xml|application/ld\+json|application/n-triples)
 RewriteRule ^shapes/(matrix|matrix-plat)/?$ https://raw.githubusercontent.com/jwvveen/archimate-rdf/main/shacl/archimate-$1-shapes.ttl [R=303,L]
+
+# --- Version IRIs: https://w3id.org/archimate/<x.y.z>[/<module>] -----------------
+# Each module carries owl:versionIRI with the release number in front of the
+# module path. RDF clients get that module as tagged in release v<x.y.z>;
+# browsers get the repository at that tag.
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/x-turtle|application/rdf\+xml|application/ld\+json|application/n-triples)
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://raw.githubusercontent.com/jwvveen/archimate-rdf/v$1/archimate.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/x-turtle|application/rdf\+xml|application/ld\+json|application/n-triples)
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/(profile-3\.2|views|matrix|skos|alignments)/?$ https://raw.githubusercontent.com/jwvveen/archimate-rdf/v$1/archimate-$2.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/x-turtle|application/rdf\+xml|application/ld\+json|application/n-triples)
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/matrix/plat/?$ https://raw.githubusercontent.com/jwvveen/archimate-rdf/v$1/archimate-matrix-plat.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/x-turtle|application/rdf\+xml|application/ld\+json|application/n-triples)
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/shapes/?$ https://raw.githubusercontent.com/jwvveen/archimate-rdf/v$1/shacl/archimate-shapes.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/x-turtle|application/rdf\+xml|application/ld\+json|application/n-triples)
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/shapes/(matrix|matrix-plat)/?$ https://raw.githubusercontent.com/jwvveen/archimate-rdf/v$1/shacl/archimate-$2-shapes.ttl [R=303,L]
+
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)(/.*)?$ https://github.com/jwvveen/archimate-rdf/tree/v$1 [R=302,L]
 
 # --- Explicit file names always give the file ----------------------------------
 RewriteRule ^archimate\.ttl$ https://raw.githubusercontent.com/jwvveen/archimate-rdf/main/archimate.ttl [R=302,L]

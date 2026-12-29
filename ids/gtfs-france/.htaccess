@@ -1,0 +1,36 @@
+# # /gtfs-france/
+#
+# Persistent identifiers for GTFS France, a benchmark of knowledge graph
+# construction with RML built from the GTFS feeds of the French National Access
+# Point for transport data (https://transport.data.gouv.fr).
+#
+# https://w3id.org/gtfs-france/ redirects to the results site,
+# https://sparql-generate.github.io/gtfs-france/. The pages of the site go to
+# the site, the IRIs of a snapshot to its DCAT description, and any other path
+# to the same path in the repository https://github.com/sparql-generate/gtfs-france.
+#
+# ## Contact
+# This space is administered by:
+#
+# Maxime Lefrançois
+# GitHub username: maximelefrancois86
+# ORCID: https://orcid.org/0000-0001-9814-8991
+
+RewriteEngine on
+
+# The results site
+RewriteRule ^$ https://sparql-generate.github.io/gtfs-france/ [R=302,L]
+RewriteRule ^((index|data|engines|results)\.html)$ https://sparql-generate.github.io/gtfs-france/$1 [R=302,L]
+RewriteRule ^((assets|campaigns|data|figures|maps)/.*)$ https://sparql-generate.github.io/gtfs-france/$1 [R=302,L]
+
+# The snapshot of 2026-11-28: its DCAT and VoID description, pinned to the
+# release v0.1.0, in Turtle for RDF clients; its page on the site otherwise
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^2026-11-28(/.*)?$ https://raw.githubusercontent.com/sparql-generate/gtfs-france/v0.1.0/snapshot/gtfs-france.dcat.ttl [R=303,L]
+RewriteRule ^2026-11-28(/.*)?$ https://sparql-generate.github.io/gtfs-france/data.html [R=303,L]
+
+# Any other path: the file or folder of the repository; the raw file for
+# clients that do not ask for HTML
+RewriteCond %{HTTP_ACCEPT} !text/html
+RewriteRule ^(.+\.[A-Za-z0-9]+)$ https://raw.githubusercontent.com/sparql-generate/gtfs-france/main/$1 [R=302,L]
+RewriteRule ^(.+)$ https://github.com/sparql-generate/gtfs-france/tree/main/$1 [R=302,L]

@@ -1,0 +1,14 @@
+# Persistent identifiers of dailymed-dmoa-kg (https://github.com/MaastrichtU-IDS/dailymed-dmoa-kg)
+# Maintainer: Michel Dumontier (@micheldumontier)
+
+Options +FollowSymLinks
+RewriteEngine on
+
+# dmoa:label/<set id>, a DailyMed label, to its page on DailyMed
+RewriteRule ^label/([0-9a-fA-F-]{36})$ https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=$1 [R=302,L]
+
+# dmoa:group/<key> and dmoa:combination/<UNII>+<UNII>, to the identifier section of the documentation
+RewriteRule ^(group|combination)/.+$ https://github.com/MaastrichtU-IDS/dailymed-dmoa-kg#identifiers [R=302,NE,L]
+
+# the namespace itself
+RewriteRule ^$ https://github.com/MaastrichtU-IDS/dailymed-dmoa-kg [R=302,L]

@@ -1,0 +1,22 @@
+# /recordweb/
+#
+# https://w3id.org/recordweb/ redirects to the specifications and
+# vocabularies published by the RecordWeb Community Group
+# (https://github.com/recordweb).
+#
+# ## Contact
+# This space is administered by:
+#
+# Nik Jenzer
+# nik@triebwerkstatt.ch
+# GitHub username: Jenziner
+
+RewriteEngine on
+
+# JSON-LD context for RWP DID documents (versioned, immutable)
+RewriteRule ^contexts/v1/?$ https://recordweb.github.io/rwp/contexts/v1.jsonld [R=302,L]
+
+# RecordWeb Ontology (RWO): Turtle for RDF clients, documentation for browsers
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^ontology/?$ https://recordweb.github.io/rwo/ontology.ttl [R=303,L]
+RewriteRule ^ontology/?$ https://recordweb.github.io/rwo/ [R=303,L]

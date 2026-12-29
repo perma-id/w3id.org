@@ -1,0 +1,34 @@
+# # /abzu/
+#
+# Identifiers for abzû, a guide to digital heritage tools and resources.
+# Linked-data clients get Turtle or JSON-LD; everyone else gets the page.
+# Site: https://abzu-36ba19.gitlab.io/
+# Source: https://gitlab.com/erica-scarpa/abzu
+#
+# ## Contact
+# This space is administered by:
+#
+# Erica Scarpa
+# GitHub username: erica-scarpa
+
+RewriteEngine on
+
+# Turtle
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^(data/?)?$ https://abzu-36ba19.gitlab.io/data/abzu.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^(.+?)/?$ https://abzu-36ba19.gitlab.io/data/$1.ttl [R=303,L]
+
+# JSON-LD
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^(data/?)?$ https://abzu-36ba19.gitlab.io/data/abzu.jsonld [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^(.+?)/?$ https://abzu-36ba19.gitlab.io/data/$1.jsonld [R=303,L]
+
+# Browsers: two identifiers have no page of their own
+RewriteRule ^categories/?$ https://abzu-36ba19.gitlab.io/the-deep/ [R=303,L]
+RewriteRule ^funders/?$ https://abzu-36ba19.gitlab.io/colophon/ [R=303,L]
+
+# Everything else: the page
+RewriteRule ^(.+?)/?$ https://abzu-36ba19.gitlab.io/$1/ [R=303,L]
+RewriteRule ^$ https://abzu-36ba19.gitlab.io/ [R=303,L]

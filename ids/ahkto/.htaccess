@@ -1,11 +1,29 @@
 RewriteEngine On
 
-RewriteRule ^$ https://wanqin-liu.github.io/ahkto/doc/index-en.html [R=302,L]
+# Turtle
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^$ https://wanqin-liu.github.io/ahkto/doc/ontology.ttl [R=303,L]
 
-RewriteRule ^ontology\.owl$ https://wanqin-liu.github.io/ahkto/doc/ontology.owl [R=302,L]
+# RDF/XML
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^$ https://wanqin-liu.github.io/ahkto/doc/ontology.owl [R=303,L]
 
-RewriteRule ^ontology\.ttl$ https://wanqin-liu.github.io/ahkto/doc/ontology.ttl [R=302,L]
+# JSON-LD
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^$ https://wanqin-liu.github.io/ahkto/doc/ontology.jsonld [R=303,L]
 
-RewriteRule ^0\.1\.0$ https://wanqin-liu.github.io/ahkto/doc/ontology.owl [R=302,L]
+# N-Triples
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^$ https://wanqin-liu.github.io/ahkto/doc/ontology.nt [R=303,L]
 
-RewriteRule ^([^/]+)$ https://wanqin-liu.github.io/ahkto/doc/index-en.html [R=302,L]
+# HTML documentation
+RewriteRule ^$ https://wanqin-liu.github.io/ahkto/doc/index-en.html [R=303,L]
+
+# Direct access to RDF files
+RewriteRule ^ontology\.(owl|ttl|jsonld|nt)$ https://wanqin-liu.github.io/ahkto/doc/ontology.$1 [R=302,L]
+
+# Current version
+RewriteRule ^1\.0\.0/?$ https://wanqin-liu.github.io/ahkto/doc/ontology.owl [R=303,L]
+
+# Entity-level URI redirects
+RewriteRule ^([A-Za-z_][A-Za-z0-9_-]*)$ https://wanqin-liu.github.io/ahkto/doc/index-en.html#$1 [R=303,L,NE]

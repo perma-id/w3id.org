@@ -1,0 +1,65 @@
+# # /dcp-o/
+#
+# Permanent identifiers for the Data Curation Process Ontology (dcp-o).
+#
+# https://w3id.org/dcp-o is the ontology IRI; class IRIs are
+# https://w3id.org/dcp-o#ClassName. https://w3id.org/dcp-o/2.0.0 and other
+# version IRIs name specific releases. Requests redirect (303) to the
+# documentation and serializations published on GitHub Pages: browsers get
+# the HTML specification, RDF clients get the format in their Accept header.
+#
+# ## Contact
+# This space is administered by:
+#
+# Yasuyuki Minamiyama
+# minamiyama@nii.ac.jp
+# GitHub username: y-minamiyama
+
+RewriteEngine on
+
+# --- Latest release: https://w3id.org/dcp-o ---------------------------
+
+RewriteCond %{HTTP_ACCEPT} text/html [OR]
+RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml
+RewriteRule ^$ https://lodac.github.io/curation-ontology/ [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/x-turtle
+RewriteRule ^$ https://lodac.github.io/curation-ontology/dcp-o.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^$ https://lodac.github.io/curation-ontology/dcp-o.rdf [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/owl\+xml
+RewriteRule ^$ https://lodac.github.io/curation-ontology/dcp-o.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^$ https://lodac.github.io/curation-ontology/dcp-o.jsonld [R=303,L]
+
+RewriteRule ^$ https://lodac.github.io/curation-ontology/ [R=303,L]
+
+# --- A specific release: https://w3id.org/dcp-o/2.0.0 -----------------
+
+RewriteCond %{HTTP_ACCEPT} text/html [OR]
+RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://lodac.github.io/curation-ontology/$1/ [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/x-turtle
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://lodac.github.io/curation-ontology/$1/dcp-o.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://lodac.github.io/curation-ontology/$1/dcp-o.rdf [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/owl\+xml
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://lodac.github.io/curation-ontology/$1/dcp-o.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://lodac.github.io/curation-ontology/$1/dcp-o.jsonld [R=303,L]
+
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://lodac.github.io/curation-ontology/$1/ [R=303,L]
+
+# --- Explicit file names, latest or versioned -------------------------
+
+RewriteRule ^dcp-o\.(ttl|rdf|owl|jsonld)$ https://lodac.github.io/curation-ontology/dcp-o.$1 [R=303,L]
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/dcp-o\.(ttl|rdf|owl|jsonld)$ https://lodac.github.io/curation-ontology/$1/dcp-o.$2 [R=303,L]

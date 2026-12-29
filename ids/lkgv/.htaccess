@@ -1,0 +1,33 @@
+# # /lkgv/
+#
+# https://w3id.org/lkgv/ - Locogram (LKGV, Localized Knowledge Graph
+# Visualization) specification: vocabulary, SHACL shapes and
+# localization contexts. Redirects to https://iss.nas.gov.ua/lkgv/
+#
+# Maintainers: see README.md. GitHub username: DocQuanty
+
+RewriteEngine on
+
+# Vocabulary https://w3id.org/lkgv/ns#
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^ns/?$ https://iss.nas.gov.ua/lkgv/lkgv.ttl [R=303,L]
+RewriteRule ^ns/?$ https://iss.nas.gov.ua/lkgv/ [R=303,L]
+RewriteRule ^ns\.ttl$ https://iss.nas.gov.ua/lkgv/lkgv.ttl [R=303,L]
+
+# SHACL shapes https://w3id.org/lkgv/shapes# and the science profile
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^shapes/?$ https://iss.nas.gov.ua/lkgv/lkgv-core.shacl.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^shapes/science$ https://iss.nas.gov.ua/lkgv/lkgv-science.shacl.ttl [R=303,L]
+RewriteRule ^shapes(/.*)?$ https://iss.nas.gov.ua/lkgv/ [R=303,L]
+
+# Localization context "Scientific document"
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^contexts/naukovyi-dokument$ https://iss.nas.gov.ua/lkgv/kontekst-naukovyi-dokument.ttl [R=303,L]
+RewriteRule ^contexts(/.*)?$ https://iss.nas.gov.ua/lkgv/ [R=303,L]
+
+# Example locograms used in the specification
+RewriteRule ^examples(/.*)?$ https://iss.nas.gov.ua/lkgv/ [R=303,L]
+
+# Everything else, including the root
+RewriteRule ^(.*)$ https://iss.nas.gov.ua/lkgv/$1 [R=302,L]

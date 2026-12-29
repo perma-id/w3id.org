@@ -1,0 +1,14 @@
+# clew: the provenance vocabulary of arakni, by SIFT (https://www.sift.net)
+# Source: https://github.com/siftech/clew
+# Contacts: Scott Friedman (@sefriedman), Jake Vasilakes (@jvasilakes)
+RewriteEngine on
+
+# The vocabulary: Turtle or JSON-LD when asked for, else its documentation.
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^$ https://siftech.github.io/clew/clew.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^$ https://siftech.github.io/clew/clew.jsonld [R=303,L]
+RewriteRule ^$ https://siftech.github.io/clew/ [R=303,L]
+
+# Its files by name: context.jsonld, clew.ttl, clew.jsonld.
+RewriteRule ^(.+)$ https://siftech.github.io/clew/$1 [R=302,L]

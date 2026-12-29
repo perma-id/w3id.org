@@ -1,0 +1,29 @@
+# # /strata/
+#
+# Permanent identifiers for the Strata semantic-engineering, loss-ledger,
+# and provenance vocabulary.
+#
+# https://w3id.org/strata/ and https://w3id.org/strata/ns negotiate
+# HTML documentation and Turtle RDF hosted at https://noveltysolutions.net/.
+#
+# ## Contact
+# This space is administered by:
+#
+# Henry Larrymore
+# Organization: Novelty Solutions LLC (NoveltySolutions)
+# Website: https://noveltysolutions.net/specifications
+# GitHub username: henrylar
+
+RewriteEngine on
+
+# Explicit Turtle and plain-text serialization suffixes
+RewriteRule ^(ns|strata)\.ttl$ https://noveltysolutions.net/specs/strata.ttl [R=303,L]
+RewriteRule ^(ns|strata)\.ttl\.txt$ https://noveltysolutions.net/specs/strata.ttl.txt [R=303,L]
+
+# Content negotiation on https://w3id.org/strata/ and https://w3id.org/strata/ns(#...)
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/x-turtle
+RewriteRule ^(ns/?)?$ https://noveltysolutions.net/specs/strata.ttl [R=303,L]
+
+# Default human-readable specification page for browsers and */*
+RewriteRule ^(ns/?)?$ https://noveltysolutions.net/specifications [R=303,L]

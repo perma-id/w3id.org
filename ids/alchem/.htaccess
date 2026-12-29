@@ -1,0 +1,44 @@
+# # /alchem/
+#
+# Permanent identifiers of the ALCHEM Lab ontology (Hanyang University
+# ERICA, Korea): https://alchemlab.hanyang.ac.kr/ontology
+#
+# Only the ontology lives here: its classes, properties and vocabularies, and
+# its versions. The lab's data (papers and the facts extracted from them) use
+# the lab's own domain, https://alchemlab.hanyang.ac.kr/id/, which redirects
+# them itself.
+#
+# RDF clients (Accept: text/turtle, application/rdf+xml, application/ld+json
+# or application/n-triples) get the ontology as a static Turtle file; every
+# other client gets the HTML page.
+# The redirects are 303 (the IRIs name things, not documents), except the
+# namespace root, which is 302. No 301: the targets may move with the site.
+#
+# ## Contact
+# This space is administered by:
+#
+# Byung-Hyun Kim (ALCHEM Lab, Hanyang University ERICA)
+# bhkim00@hanyang.ac.kr
+# GitHub username: bhkim00bk-alchem
+
+RewriteEngine on
+
+# The namespace root: the ontology page.
+RewriteRule ^$ https://alchemlab.hanyang.ac.kr/ontology [R=302,L]
+
+# The ontology: the current release.
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/rdf\+xml|application/ld\+json|application/n-triples) [NC]
+RewriteRule ^ontology/?$ https://alchemlab.hanyang.ac.kr/ontology/v1/ontology.ttl [R=303,L]
+RewriteRule ^ontology/?$ https://alchemlab.hanyang.ac.kr/ontology [R=303,L]
+
+# A version of the ontology (owl:versionIRI, e.g. ontology/1.5.0): its own
+# copy, never changed after release.
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/rdf\+xml|application/ld\+json|application/n-triples) [NC]
+RewriteRule ^ontology/([0-9]+\.[0-9]+\.[0-9]+)/?$ https://alchemlab.hanyang.ac.kr/ontology/$1/ontology.ttl [R=303,L]
+RewriteRule ^ontology/([0-9]+\.[0-9]+\.[0-9]+)/?$ https://alchemlab.hanyang.ac.kr/ontology#versions [NE,R=303,L]
+
+# Classes, properties, enumeration values (ActivityKind#synthesis), property
+# terms, elements, roles and vocabularies: the ontology.
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/rdf\+xml|application/ld\+json|application/n-triples) [NC]
+RewriteRule ^([^/]+|(vocab|term|element|role|roles)/[^/]+)$ https://alchemlab.hanyang.ac.kr/ontology/v1/ontology.ttl [R=303,L]
+RewriteRule ^([^/]+|(vocab|term|element|role|roles)/[^/]+)$ https://alchemlab.hanyang.ac.kr/ontology [R=303,L]

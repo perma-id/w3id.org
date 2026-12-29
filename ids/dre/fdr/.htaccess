@@ -1,0 +1,80 @@
+# Fusion Decision Record (FDR) ontology
+#
+# ## Contact
+# This space is administered by:
+#
+# Eléna Liu
+# GitHub username: Hearthlia
+#
+# Christophe Debruyne
+# GitHub username: chrdebru
+
+Options -MultiViews
+
+AddType application/rdf+xml .rdf
+AddType application/rdf+xml .owl
+AddType text/turtle .ttl
+AddType application/n-triples .n3
+AddType application/ld+json .jsonld
+
+RewriteEngine On
+RewriteRule ^ - [E=FDR_BASE:https://uliege-dre-lab.github.io/fdr/fdr]
+RewriteRule ^ - [E=FDRV_BASE:https://uliege-dre-lab.github.io/fdr/vocab]
+RewriteRule ^ - [E=SITE_BASE:https://uliege-dre-lab.github.io/fdr]
+
+# -----------------------------------------------------------------------------
+# Shapes: https://w3id.org/dre/fdr/shapes (Turtle only)
+# -----------------------------------------------------------------------------
+RewriteRule ^shapes/?$ %{ENV:SITE_BASE}/fdr-shapes.ttl [R=303,L]
+
+# -----------------------------------------------------------------------------
+# Vocabularies: https://w3id.org/dre/fdr/vocab
+# -----------------------------------------------------------------------------
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^vocab/?$ %{ENV:FDRV_BASE}/ontology.jsonld [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} !application/rdf\+xml.*(text/html|application/xhtml\+xml)
+RewriteCond %{HTTP_ACCEPT} text/html [OR]
+RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml [OR]
+RewriteCond %{HTTP_USER_AGENT} ^Mozilla/.*
+RewriteRule ^vocab/?$ %{ENV:FDRV_BASE}/index-en.html [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} \*/\* [OR]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^vocab/?$ %{ENV:FDRV_BASE}/ontology.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^vocab/?$ %{ENV:FDRV_BASE}/ontology.nt [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} text/\* [OR]
+RewriteCond %{HTTP_ACCEPT} \*/turtle
+RewriteRule ^vocab/?$ %{ENV:FDRV_BASE}/ontology.ttl [R=303,L]
+
+RewriteRule ^vocab/?$ %{ENV:FDRV_BASE}/ontology.owl [R=303,L]
+
+# -----------------------------------------------------------------------------
+# Ontology: https://w3id.org/dre/fdr
+# -----------------------------------------------------------------------------
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^$ %{ENV:FDR_BASE}/ontology.jsonld [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} !application/rdf\+xml.*(text/html|application/xhtml\+xml)
+RewriteCond %{HTTP_ACCEPT} text/html [OR]
+RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml [OR]
+RewriteCond %{HTTP_USER_AGENT} ^Mozilla/.*
+RewriteRule ^$ %{ENV:FDR_BASE}/index-en.html [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} \*/\* [OR]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^$ %{ENV:FDR_BASE}/ontology.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^$ %{ENV:FDR_BASE}/ontology.nt [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} text/\* [OR]
+RewriteCond %{HTTP_ACCEPT} \*/turtle
+RewriteRule ^$ %{ENV:FDR_BASE}/ontology.ttl [R=303,L]
+
+RewriteRule ^$ %{ENV:FDR_BASE}/ontology.owl [R=303,L]

@@ -9,10 +9,45 @@ SetEnvIf Accept ^.*application/rdf\+xml.* SYNTAX=owl
 #SetEnvIf Accept ^.*text/turtle.* SYNTAX=ttl
 SetEnvIf Accept ^.*text/html.* SYNTAX=html
 
-SetEnvIf Request_URI ^.*$ ROOT_URL=https://raw.githubusercontent.com/hacid-project/knowledge-graph/main/ontologies/
+SetEnvIf Request_URI ^.*$ ROOT_URL=https://raw.githubusercontent.com/hacid-project/hacid-ontologies/main/
+SetEnvIf Request_URI ^.*$ MDX_URL=https://raw.githubusercontent.com/hacid-project/medical-knowledge-graph/main/ontologies/medical-dx/
+SetEnvIf Request_URI ^.*$ OLD_URL=https://raw.githubusercontent.com/hacid-project/knowledge-graph/
 SetEnvIf Request_URI ^.*$ LODE_URL=https://semantics.istc.cnr.it/hacid/lode/extract
 SetEnvIf Request_URI ^.*$ ROOT_URI=https://w3id.org/hacid/onto/
 SetEnvIf Request_URI ^.*$ CORE_ROOT_URI=https://w3id.org/hacid/onto/core/
+
+
+# The data module and CCSO continue outside the HACID network, as VDS
+# (https://w3id.org/vds) and CliSO (https://w3id.org/cliso). Their IRIs here
+# keep resolving: the version IRIs to the versions last published here; the
+# ontologies and their terms to bridges that declare each old term deprecated
+# and equivalent to the new one (RDF/XML or Turtle), or else to the new
+# ontology.
+
+## versions last published here, in hacid-project/knowledge-graph
+RewriteCond %{ENV:SYNTAX} ^owl$
+RewriteRule ^data/1\.0/?$ %{ENV:OLD_URL}48d5aaf958a2148f5fe90e45626c2894b3de2a13/ontologies/data/data.owl [R=303,L]
+RewriteCond %{ENV:SYNTAX} ^owl$
+RewriteRule ^ccso/2\.1/?$ %{ENV:OLD_URL}48d5aaf958a2148f5fe90e45626c2894b3de2a13/ontologies/ccso/ccso.owl [R=303,L]
+RewriteCond %{ENV:SYNTAX} ^owl$
+RewriteRule ^ccso/2\.0/?$ %{ENV:OLD_URL}280fa1d4f5f9c0222c90cda22195d8930d4aed19/ontologies/ccso/ccso.owl [R=303,L]
+RewriteRule ^data/1\.0/?$ https://github.com/hacid-project/knowledge-graph/tree/48d5aaf958a2148f5fe90e45626c2894b3de2a13/ontologies/data [R=303,L]
+RewriteRule ^ccso/2\.1/?$ https://github.com/hacid-project/knowledge-graph/tree/48d5aaf958a2148f5fe90e45626c2894b3de2a13/ontologies/ccso [R=303,L]
+RewriteRule ^ccso/2\.0/?$ https://github.com/hacid-project/knowledge-graph/tree/280fa1d4f5f9c0222c90cda22195d8930d4aed19/ontologies/ccso [R=303,L]
+
+## the ontologies and their terms: the bridges
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^data(/.*)?$ https://raw.githubusercontent.com/hacid-project/vds/main/legacy/hacid-data.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^data(/.*)?$ https://raw.githubusercontent.com/hacid-project/vds/main/legacy/hacid-data.owl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^ccso(/.*)?$ https://raw.githubusercontent.com/hacid-project/cliso/main/legacy/hacid-ccso.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^ccso(/.*)?$ https://raw.githubusercontent.com/hacid-project/cliso/main/legacy/hacid-ccso.owl [R=303,L]
+
+## anything else (e.g. a browser): the new ontology
+RewriteRule ^data(/.*)?$ /vds [R=303,L]
+RewriteRule ^ccso(/.*)?$ /cliso [R=303,L]
 
 
 # HACID GitHub for owl ontologies
@@ -23,7 +58,7 @@ RewriteRule ^top-level$ %{ENV:ROOT_URL}top-level/top-level.%{ENV:SYNTAX} [R=303,
 
 ## mdx
 RewriteCond %{ENV:SYNTAX} ^(rdf|ttl|owl)$
-RewriteRule ^mdx$ %{ENV:ROOT_URL}medical-dx/mdx.%{ENV:SYNTAX} [R=303,L]
+RewriteRule ^mdx$ %{ENV:MDX_URL}mdx.%{ENV:SYNTAX} [R=303,L]
 
 ## core
 RewriteCond %{ENV:SYNTAX} ^(rdf|ttl|owl)$
@@ -50,5 +85,5 @@ RewriteRule ^([a-zA-Z-_0-9]+)$ %{ENV:LODE_URL}?url=%{ENV:ROOT_URI}$1 [R=303,L]
 
 
 # Rewrite term URIs to ontology URIs
-RewriteRule ^(core/.+)(/.*)$ https://w3id.org/hacid/onto/$1 [R=303,L]
-RewriteRule ^(.+)(/.*)$ https://w3id.org/hacid/onto/$1 [R=303,L]
+RewriteRule ^core/([a-zA-Z-_0-9]+)/.*$ /hacid/onto/core/$1 [R=303,L]
+RewriteRule ^([a-zA-Z-_0-9]+)/.*$ /hacid/onto/$1 [R=303,L]

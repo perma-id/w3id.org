@@ -14,12 +14,16 @@ Refer to the documentation site for the schema reference and API docs:
 
 ## URL Patterns
 
-- `https://w3id.org/reachhaven/harbour/{domain}/v{version}/` — Ontology namespace (for prefix)
-- `https://w3id.org/reachhaven/harbour/{domain}/v{version}` — Ontology IRI (for owl:Ontology)
-- `https://w3id.org/reachhaven/harbour/{domain}/v{version}/shapes` — SHACL shapes
-- `https://w3id.org/reachhaven/harbour/{domain}/v{version}/context` — JSON-LD context
+- `https://w3id.org/reachhaven/harbour/{domain}/{version}/` — Ontology namespace (for prefix)
+- `https://w3id.org/reachhaven/harbour/{domain}/{version}` — Ontology IRI (for owl:Ontology)
+- `https://w3id.org/reachhaven/harbour/{domain}/{version}/shapes` — SHACL shapes (`core` and `gx` only)
+- `https://w3id.org/reachhaven/harbour/{domain}/{version}/context` — JSON-LD context
 
 Domains: `core`, `gx`, `delegate`
+
+`{version}` is either `v{major}` (for example `v1`), which follows the latest release
+of that major version, or a full release version (for example `v1.1.0` or
+`v2.0.0-rc.1`), whose files never change.
 
 ## Resolution
 

@@ -17,6 +17,11 @@ the National Research Council of Italy (CNR-ISTC).
   documentation, both on the website. The files by topic,
   `https://w3id.org/climate-change-kg/shapes/<topic>.ttl`, redirect to the same
   files.
+- `https://w3id.org/climate-change-kg/onto/<name>` (the small ontology modules
+  of the knowledge graph, such as `onto/vocabularies-dul`, the terms of SKOS and
+  Dublin Core aligned to DOLCE+DnS Ultralite) redirects, by content negotiation, to the module in
+  Turtle on the website, `onto/<name>.ttl` (when RDF is requested), or to the
+  page of the data model.
 - `https://w3id.org/climate-change-kg/` is the knowledge graph itself, as a
   dataset: when RDF is requested (Turtle, RDF/XML, JSON-LD, N-Triples), it
   redirects to its description, the named graph

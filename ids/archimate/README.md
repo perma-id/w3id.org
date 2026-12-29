@@ -16,6 +16,10 @@ publication of The Open Group.
 RDF clients (`Accept: text/turtle`) are redirected to the Turtle files;
 browsers to the repository.
 
+Version IRIs put the release number in front of the module path, for example
+`https://w3id.org/archimate/0.5.1/matrix`; they resolve to that module as
+tagged in release `v0.5.1`.
+
 ## Maintainer
 
 * Jan Willem van Veen, GitHub: [@jwvveen](https://github.com/jwvveen)

@@ -42,5 +42,16 @@ RewriteCond %{HTTP_ACCEPT} application/ld\+json [OR]
 RewriteCond %{HTTP_ACCEPT} application/n-triples
 RewriteRule ^$ https://keng.istc.cnr.it/climate-change-kg/sparql?query=CONSTRUCT+\%7B+\%3Fs+\%3Fp+\%3Fo+\%7D+WHERE+\%7B+GRAPH+\%3Chttps\%3A\%2F\%2Fw3id.org\%2Fclimate-change-kg\%2Fdata\%2Fkg\%3E+\%7B+\%3Fs+\%3Fp+\%3Fo+\%7D+\%7D [R=303,NE,L]
 
+# Ontology modules of the knowledge graph (e.g. onto/vocabularies-dul, the terms
+# of SKOS and Dublin Core aligned to DOLCE+DnS Ultralite), published on the
+# website as onto/<name>.ttl: if RDF is requested, that file; otherwise (a
+# browser) the page of the data model.
+# The files themselves, onto/<name>.ttl, go to the website with the rule below.
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [OR]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^onto/([a-z0-9][a-z0-9-]*)$ https://hacid-project.github.io/climate-change-kg/onto/$1.ttl [R=303,L]
+RewriteRule ^onto/([a-z0-9][a-z0-9-]*)$ https://hacid-project.github.io/climate-change-kg/data-model [R=303,L]
+
 # Anything else: the documentation website.
 RewriteRule ^(.*)$ https://hacid-project.github.io/climate-change-kg/$1 [R=302,L]

@@ -1,2 +1,9 @@
 RewriteEngine On
-RewriteRule ^(.*)$ https://kai-vu.github.io/zorro/ZorroOntologySpec/doc/index-en.html [R=301,L]
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^(.*)$ https://kai-vu.github.io/zorro/ZorroOntologySpec/doc/ontology.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^(.*)$ https://kai-vu.github.io/zorro/ZorroOntologySpec/doc/ontology.owl [R=303,L]
+
+RewriteRule ^(.*)$ https://kai-vu.github.io/zorro/ZorroOntologySpec/doc/index-en.html [R=303,L]

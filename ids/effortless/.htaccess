@@ -1,0 +1,27 @@
+# # /effortless/
+#
+# Persistent identifiers for the ontologies published from EffortlessAPI's
+# effortless-rulebooks repository (https://github.com/effortlessapi/effortless-rulebooks).
+#
+# /effortless/southpark is the South Park ontology: a teaching illustration, rebuilt
+# on a rulebook, of Jessica Talisman's South Park Ontology Explainer. Its terms are
+# https://w3id.org/effortless/southpark#<Term>. GitHub Pages serves its Turtle and
+# its HTML page from that repository's docs/ns/southpark/.
+#
+# ## Contact
+# This space is administered by:
+#
+# - EffortlessAPI
+#   - GitHub username: eejai42
+
+RewriteEngine on
+
+# The ontology for an RDF client: its Turtle.
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^southpark/?$ https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/southpark.ttl [R=303,L]
+
+# The Turtle file by name.
+RewriteRule ^southpark\.ttl$ https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/southpark.ttl [R=303,L]
+
+# Anyone else, a browser: the page about it.
+RewriteRule ^southpark/?$ https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/ [R=303,L]

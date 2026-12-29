@@ -1,0 +1,49 @@
+# w3id.org/ivhb - ontology of Swiss harmonised building terms (IVHB) and Zurich building-law rules (PBG)
+# Maintainer: see README.md
+# GitHub username: BIMAEC
+# GitHub username: DPPIP3
+#
+#   https://w3id.org/ivhb[/<name>][#<term>]    -> latest/<name>.<ext>   (namespace or module; root: ivhb)
+#   https://w3id.org/ivhb/<namespace>/<term>   -> latest/<namespace>.<ext>#<term>   (slash namespaces)
+#   https://w3id.org/ivhb/modul/<name>         -> latest/modul/<name>.<ext>
+#   https://w3id.org/ivhb/<x.y>/...            -> the same in folder <x.y>
+#   ...<name>.<ttl|jsonld|html>                -> that file
+# Format by Accept header: text/turtle -> .ttl, application/ld+json -> .jsonld, anything else -> .html.
+# The rules name no module and no namespace: new files need no change here.
+
+Options -MultiViews
+
+# browsers follow the redirect from scripts only if it carries CORS headers
+<IfModule mod_headers.c>
+  Header always set Access-Control-Allow-Origin "*"
+  Header always append Vary "Accept"
+</IfModule>
+
+RewriteEngine on
+
+# --- target (one line to change when the hosting moves) ---------------------
+RewriteRule ^ - [E=BASE:https://bimaec.github.io/ivhb]
+
+# --- version: x.y or latest -------------------------------------------------
+RewriteRule ^ - [E=VER:latest]
+RewriteRule ^([0-9]+\.[0-9]+)(/.*)?$ - [E=VER:$1]
+
+# --- format (later rules win; q-values are not evaluated) -------------------
+RewriteRule ^ - [E=EXT:html]
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/x-turtle
+RewriteRule ^ - [E=EXT:ttl]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^ - [E=EXT:jsonld]
+
+# --- 1 explicit file name ----------------------------------------------------
+RewriteRule ^(?:[0-9]+\.[0-9]+/)?((?:(?:modul|zonen)/)?[A-Za-z0-9_-]+\.(?:ttl|jsonld|html))$ %{ENV:BASE}/%{ENV:VER}/$1 [R=303,L]
+
+# --- 2 root: https://w3id.org/ivhb and https://w3id.org/ivhb/<x.y> -----------
+RewriteRule ^(?:[0-9]+\.[0-9]+)?/?$ %{ENV:BASE}/%{ENV:VER}/ivhb.%{ENV:EXT} [R=303,L]
+
+# --- 3 namespace or module: /<name>, /modul/<name>, /zonen/<name> ------------
+RewriteRule ^(?:[0-9]+\.[0-9]+/)?((?:(?:modul|zonen)/)?[A-Za-z0-9_-]+)/?$ %{ENV:BASE}/%{ENV:VER}/$1.%{ENV:EXT} [R=303,L]
+
+# --- 4 slash namespaces: /<namespace>/<term>, the term becomes the anchor ----
+RewriteRule ^(?:[0-9]+\.[0-9]+/)?([A-Za-z0-9_-]+)/(.+)$ %{ENV:BASE}/%{ENV:VER}/$1.%{ENV:EXT}#$2 [R=303,NE,L]

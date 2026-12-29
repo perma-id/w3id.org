@@ -1,0 +1,58 @@
+# # /synthpkg/
+#
+# https://w3id.org/synthpkg/ is the namespace of the SynthPKG vocabulary
+# (synthetic personal knowledge graphs). Content negotiation: RDF requests get
+# the Turtle files, everything else the HTML documentation, all served from
+# GitHub Pages of https://github.com/sbaresearch/synthPKG
+#
+# ## Contact
+# This space is administered by:
+#
+# Cristóbal Veas
+# GitHub username: cristobalvch
+#
+# Andreas Ekelhart
+# aekelhart@sba-research.org
+
+RewriteEngine on
+
+# --- dataset descriptions (VoID/DCAT IRIs https://w3id.org/synthpkg/dataset/...) --------
+RewriteRule ^dataset(/.*)?$ https://github.com/sbaresearch/synthPKG [R=303,L]
+
+# --- instance and named-graph IRIs of the released data (https://w3id.org/synthpkg/data/<group>/..., /graph/...):
+# synthetic records, not published one by one; they resolve to the dataset description ---------------------------
+RewriteRule ^(data|graph)(/.*)?$ https://github.com/sbaresearch/synthPKG [R=303,L]
+
+# --- version IRIs of release 1.0 (the current files) -------------------------
+RewriteRule ^config/1\.0$ https://sbaresearch.github.io/synthPKG/w3id/privpkg-config.ttl [R=303,L]
+RewriteRule ^calibration/1\.0$ https://sbaresearch.github.io/synthPKG/w3id/calibration.ttl [R=303,L]
+RewriteRule ^1\.0$ https://sbaresearch.github.io/synthPKG/w3id/synthpkg.ttl [R=303,L]
+
+# --- the instantiation vocabulary (a sub-namespace, incl. any term IRI under it) ---
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [OR]
+RewriteCond %{HTTP_ACCEPT} application/n-triples [OR]
+RewriteCond %{HTTP_ACCEPT} text/n3
+RewriteRule ^config(/.*)?$ https://sbaresearch.github.io/synthPKG/w3id/privpkg-config.ttl [R=303,L]
+RewriteRule ^config(/.*)?$ https://sbaresearch.github.io/synthPKG/w3id/config.html [R=303,L]
+
+# --- the calibration register (a sub-namespace; no HTML page, always the Turtle) ---
+RewriteRule ^calibration(/.*)?$ https://sbaresearch.github.io/synthPKG/w3id/calibration.ttl [R=303,L]
+
+# --- named documents --------------------------------------------------------
+RewriteRule ^calibration\.ttl$ https://sbaresearch.github.io/synthPKG/w3id/calibration.ttl [R=303,L]
+RewriteRule ^shapes\.ttl$      https://sbaresearch.github.io/synthPKG/w3id/shapes.ttl [R=303,L]
+RewriteRule ^shapes-config\.ttl$ https://sbaresearch.github.io/synthPKG/w3id/shapes-config.ttl [R=303,L]
+RewriteRule ^shapes-llmp-card\.ttl$ https://sbaresearch.github.io/synthPKG/w3id/shapes-llmp-card.ttl [R=303,L]
+
+# --- the WIDOCO documentation of the vocabulary -------------------------------
+RewriteRule ^widoco/?$ https://sbaresearch.github.io/synthPKG/w3id/widoco/index-en.html [R=303,L]
+
+# --- the core vocabulary, including any term IRI under it -------------------
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [OR]
+RewriteCond %{HTTP_ACCEPT} application/n-triples [OR]
+RewriteCond %{HTTP_ACCEPT} text/n3
+RewriteRule ^(.*)$ https://sbaresearch.github.io/synthPKG/w3id/synthpkg.ttl [R=303,L]
+
+RewriteRule ^(.*)$ https://sbaresearch.github.io/synthPKG/w3id/index.html [R=303,L]

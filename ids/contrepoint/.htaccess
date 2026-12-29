@@ -1,0 +1,12 @@
+RewriteEngine On
+
+RewriteRule ^$ https://erdemonal.github.io/contrepoint/ontology.html [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/x-turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/turtle
+RewriteCond %{THE_REQUEST} ^[A-Z]+\ /contrepoint/([^?\ ]*)
+RewriteRule ^ https://erdemonal.github.io/contrepoint/%1.ttl [R=303,L,NE]
+
+RewriteCond %{THE_REQUEST} ^[A-Z]+\ /contrepoint/([^?\ ]*)
+RewriteRule ^ https://erdemonal.github.io/contrepoint/%1.html [R=303,L,NE]

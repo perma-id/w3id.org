@@ -1,0 +1,46 @@
+# # /sdco/
+#
+# Sewer Damage Classification Ontology (SDCO), DIN EN 13508-2 damage codes as OWL classes.
+#
+# https://w3id.org/sdco (ontology IRI, hash namespace https://w3id.org/sdco#)
+#   -> https://l-jamora.github.io/sdco/ (WIDOCO documentation and serializations, GitHub Pages)
+# https://w3id.org/sdco/<version> (owl:versionIRI, e.g. https://w3id.org/sdco/1.0.0)
+#   -> the files of release tag v<version> via jsDelivr; browsers go to the GitHub release page
+#
+# ## Contact
+# This space is administered by:
+#
+# Luis Jamora
+# GitHub username: l-jamora
+
+RewriteEngine on
+
+# Latest version (ontology IRI)
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^$ https://l-jamora.github.io/sdco/ontology.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^$ https://l-jamora.github.io/sdco/ontology.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^$ https://l-jamora.github.io/sdco/ontology.jsonld [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^$ https://l-jamora.github.io/sdco/ontology.nt [R=303,L]
+
+RewriteRule ^$ https://l-jamora.github.io/sdco/ [R=303,L]
+
+# Version IRIs
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^([0-9]+(\.[0-9]+)*)$ https://cdn.jsdelivr.net/gh/l-jamora/sdco@v$1/docs/ontology.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^([0-9]+(\.[0-9]+)*)$ https://cdn.jsdelivr.net/gh/l-jamora/sdco@v$1/docs/ontology.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^([0-9]+(\.[0-9]+)*)$ https://cdn.jsdelivr.net/gh/l-jamora/sdco@v$1/docs/ontology.jsonld [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^([0-9]+(\.[0-9]+)*)$ https://cdn.jsdelivr.net/gh/l-jamora/sdco@v$1/docs/ontology.nt [R=303,L]
+
+RewriteRule ^([0-9]+(\.[0-9]+)*)$ https://github.com/l-jamora/sdco/releases/tag/v$1 [R=303,L]

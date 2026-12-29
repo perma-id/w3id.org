@@ -5,7 +5,7 @@ dashboard of inpatient CT and MRI utilisation across 624 diagnoses in Germany,
 2005–2024.
 
 `https://w3id.org/germany-imaging-atlas/` redirects to
-<https://hamed-kalak.github.io/germany-imaging-atlas/>.
+<https://germany-imaging-atlas.uk-augsburg.science/>.
 
 Documentation: <https://github.com/Hamed-kalak/germany-imaging-atlas>
 

@@ -8,7 +8,7 @@ Persistent identifiers for the ontologies and vocabularies published by [Care2Da
 |---|---|
 | `ctx/` | Terms of Care2Data's contextualisation registry: ISO/IEC 11179 metadata elements that extend the SOLICIT ontologies of the European Commission's Joint Research Centre. These identifiers are Care2Data's, not the JRC's. |
 
-Content negotiation (Turtle, RDF/XML, HTML) will be added when the first releases are published.
+Under `ctx/`, an address without a file extension redirects (303) by the `Accept` header: `text/turtle` to the Turtle file, `application/rdf+xml` to the RDF/XML file, and anything else to the HTML page. Every other address redirects (302) to the same path.
 
 ## Maintainers
 

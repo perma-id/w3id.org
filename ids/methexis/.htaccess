@@ -1,0 +1,32 @@
+# # /methexis/
+#
+# Permanent identifiers for Methexis, a team dashboard developed at Mines Saint-Étienne.
+#
+# https://w3id.org/methexis/ns is the core vocabulary of Methexis; its terms are
+# https://w3id.org/methexis/ns#<term>. A client asking for Turtle gets the ontology,
+# anything else gets its documentation (French or English).
+# https://w3id.org/methexis/ redirects to the Methexis documentation.
+#
+# ## Contact
+# This space is administered by:
+#
+# Maxime Lefrançois
+# GitHub username: maximelefrancois86
+
+RewriteEngine on
+
+# Core vocabulary, Turtle
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/x-turtle
+RewriteRule ^ns$ https://methexis.pages.emse.fr/methexis/ns.ttl [R=303,L]
+RewriteRule ^ns\.ttl$ https://methexis.pages.emse.fr/methexis/ns.ttl [R=303,L]
+
+# Core vocabulary, documentation in French for French-speaking clients
+RewriteCond %{HTTP:Accept-Language} ^fr
+RewriteRule ^ns$ https://methexis.pages.emse.fr/methexis/ns.html [R=303,L]
+
+# Core vocabulary, documentation in English otherwise (the default)
+RewriteRule ^ns$ https://methexis.pages.emse.fr/methexis/en/ns.html [R=303,L]
+
+# Project documentation
+RewriteRule ^$ https://methexis.pages.emse.fr/methexis/ [R=302,L]

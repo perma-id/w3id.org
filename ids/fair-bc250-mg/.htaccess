@@ -1,0 +1,130 @@
+# # /fair-bc250-mg/
+#
+# Persistent identifiers for FAIR BC250 MG: the water bodies and drainage
+# lines of Minas Gerais from the IBGE BC250 2025 hydrography layers, published
+# as Linked Data, with an application ontology, an ET-EDGV 3.0 hydrography
+# ontology and a DCAT catalogue.
+#
+# Source repository: https://github.com/Adauto-jeroboao/fair-bc250-mg
+#
+# Status codes: 303 for every IRI that names a thing (ontology, term, water
+# body, catalogue record) and is answered with a document about it; 302 for
+# the namespace root and for the distribution IRIs that stand for a
+# downloadable file. No 301.
+#
+# ## Contact
+# This space is administered by:
+#
+# GitHub username: Adauto-jeroboao
+
+RewriteEngine on
+
+# ---------------------------------------------------------------------------
+# Namespace root: the repository page
+# ---------------------------------------------------------------------------
+
+RewriteRule ^$ https://github.com/Adauto-jeroboao/fair-bc250-mg [R=302,L]
+
+# ---------------------------------------------------------------------------
+# Download identifiers: each file distribution resolves to the file itself,
+# whatever the Accept header says.
+# ---------------------------------------------------------------------------
+
+RewriteRule ^distribution/waterbodies-mg-ttl$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/processed/waterbodies_mg.ttl [R=302,L]
+RewriteRule ^distribution/waterbodies-mg-sample-ttl$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/processed/waterbodies_mg_sample.ttl [R=302,L]
+RewriteRule ^distribution/original-massa-dagua-gml$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/original/CCAR_BC250_2025_hid_massa_dagua_a.gml [R=302,L]
+RewriteRule ^distribution/original-trecho-drenagem-geojson$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/original/CCAR_BC250_2025_hid_trecho_drenagem_l_mg.geojson [R=302,L]
+RewriteRule ^distribution/wbmg-ttl$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/ontology/wbmg.ttl [R=302,L]
+RewriteRule ^distribution/wbmg-owl$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/ontology/wbmg.owl [R=302,L]
+RewriteRule ^distribution/edgv-hidrografia-ttl$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/ontology/edgv-hidrografia.ttl [R=302,L]
+RewriteRule ^distribution/edgv-hidrografia-owl$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/ontology/edgv-hidrografia.owl [R=302,L]
+
+# Zenodo archives of the release: the DOI landing page.
+RewriteRule ^distribution/(waterbodies-mg|ontologies)-zenodo$ https://doi.org/10.5281/zenodo.25374962 [R=302,L]
+
+# ---------------------------------------------------------------------------
+# Application ontology: /ontology, /ontology#Term (the fragment is not sent)
+# and the version IRIs /ontology/0.5.4 etc. A version IRI is served from the
+# release tag of the same number (ontology 0.5.N is in tag v0.5.N); the plain
+# IRI is served from main, the current version.
+# ---------------------------------------------------------------------------
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^ontology/([0-9]+\.[0-9]+\.[0-9]+)/?$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v$1/ontology/wbmg.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteRule ^ontology/([0-9]+\.[0-9]+\.[0-9]+)/?$ https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v$1/docs/term-mapping.md [R=303,L]
+
+RewriteRule ^ontology/([0-9]+\.[0-9]+\.[0-9]+)/?$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v$1/ontology/wbmg.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^ontology(/[0-9]+\.[0-9]+\.[0-9]+)?/?$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/ontology/wbmg.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^ontology(/[0-9]+\.[0-9]+\.[0-9]+)?/?$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/ontology/wbmg.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteRule ^ontology(/[0-9]+\.[0-9]+\.[0-9]+)?/?$ https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/main/docs/term-mapping.md [R=303,L]
+
+RewriteRule ^ontology(/[0-9]+\.[0-9]+\.[0-9]+)?/?$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/ontology/wbmg.ttl [R=303,L]
+
+# ---------------------------------------------------------------------------
+# ET-EDGV hydrography ontology: /edgv, its version IRIs /edgv/0.2.1, its slash
+# terms /edgv/3.0/Massa_Dagua, /edgv/3.0/Tipo_Massa_Dagua/Rio, the ET-EDGV
+# 2.1.3 terms it aligns to, and the standard scales under /scn/. Its version
+# IRIs are served from the first release tag that holds them: edgv 0.2.0 from
+# v0.5.3, edgv 0.2.1 from v0.5.4.
+# ---------------------------------------------------------------------------
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^edgv/0\.2\.0/?$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.5.3/ontology/edgv-hidrografia.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteRule ^edgv/0\.2\.0/?$ https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.3/docs/term-mapping.md [R=303,L]
+
+RewriteRule ^edgv/0\.2\.0/?$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.5.3/ontology/edgv-hidrografia.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^edgv/0\.2\.1/?$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.5.4/ontology/edgv-hidrografia.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteRule ^edgv/0\.2\.1/?$ https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/v0.5.4/docs/term-mapping.md [R=303,L]
+
+RewriteRule ^edgv/0\.2\.1/?$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/v0.5.4/ontology/edgv-hidrografia.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^(edgv|scn)(/.*)?$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/ontology/edgv-hidrografia.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^(edgv|scn)(/.*)?$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/ontology/edgv-hidrografia.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteRule ^(edgv|scn)(/.*)?$ https://github.com/Adauto-jeroboao/fair-bc250-mg/blob/main/docs/term-mapping.md [R=303,L]
+
+RewriteRule ^(edgv|scn)(/.*)?$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/ontology/edgv-hidrografia.ttl [R=303,L]
+
+# ---------------------------------------------------------------------------
+# Data instances: water bodies, drainage lines, water features and their
+# geometries. All are described in one Turtle file.
+# ---------------------------------------------------------------------------
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^(waterbody|drainage|feature|geometry|drainage-geometry|feature-geometry)/[^/]+$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/processed/waterbodies_mg.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteRule ^(waterbody|drainage|feature|geometry|drainage-geometry|feature-geometry)/[^/]+$ https://github.com/Adauto-jeroboao/fair-bc250-mg [R=303,L]
+
+RewriteRule ^(waterbody|drainage|feature|geometry|drainage-geometry|feature-geometry)/[^/]+$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/data/processed/waterbodies_mg.ttl [R=303,L]
+
+# ---------------------------------------------------------------------------
+# Catalogue records: the catalogue, datasets, the remaining distributions
+# (the IBGE WFS ones), agents, the contact point and the data service.
+# ---------------------------------------------------------------------------
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^(catalog|contact|(dataset|distribution|agent|service)/[^/]+)$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/metadata/catalog.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteRule ^(catalog|contact|(dataset|distribution|agent|service)/[^/]+)$ https://github.com/Adauto-jeroboao/fair-bc250-mg [R=303,L]
+
+RewriteRule ^(catalog|contact|(dataset|distribution|agent|service)/[^/]+)$ https://raw.githubusercontent.com/Adauto-jeroboao/fair-bc250-mg/main/metadata/catalog.ttl [R=303,L]

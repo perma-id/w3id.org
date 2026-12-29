@@ -9,6 +9,6 @@ References:
 
 - The FAIR Guiding Principles for scientific data management and stewardship: https://doi.org/10.1038/sdata.2016.18
 
-Contacts: 
+Contacts:
 
-- Tobias Kuhn <kuhntobias@gmail.com>
+- Tobias Kuhn <kuhntobias@gmail.com>, GitHub username: tkuhn

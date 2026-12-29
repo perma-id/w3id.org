@@ -1,0 +1,39 @@
+# /tsomo/ — Teaching Space Occupant Management Ontology (TSOMO)
+#
+# Prepared for ids/tsomo/.htaccess in https://github.com/perma-id/w3id.org.
+# Not for the root of the TSOMO website: GitHub Pages does not read .htaccess.
+#
+# Ontology IRI:    https://w3id.org/tsomo
+# Term namespace:  https://w3id.org/tsomo#
+# Target:          https://sabdelaal.github.io/TSOMO/   (GitHub Pages)
+# Contact:         Safwan Abdel Aal, GitHub @sabdelaal (see README.md)
+#
+# All redirects are 303 (See Other), as recommended for content-negotiated
+# ontology IRIs. The most specific rules come first; the last rule has no
+# condition and sends every other client to the HTML documentation.
+# Versioned IRIs (https://w3id.org/tsomo/0.1.0) will be added when release
+# 0.1.0 is published.
+
+RewriteEngine on
+
+# Specific files: https://w3id.org/tsomo/tsomo.ttl, .rdf, .jsonld, .nt, .owl
+RewriteRule ^tsomo\.(ttl|rdf|jsonld|nt|owl)$ https://sabdelaal.github.io/TSOMO/ontology/tsomo.$1 [R=303,L]
+
+# SHACL shapes: https://w3id.org/tsomo/shapes
+RewriteRule ^shapes$ https://sabdelaal.github.io/TSOMO/shapes/tsomo-shapes.ttl [R=303,L]
+
+# Ontology IRI with content negotiation: https://w3id.org/tsomo
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^$ https://sabdelaal.github.io/TSOMO/ontology/tsomo.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^$ https://sabdelaal.github.io/TSOMO/ontology/tsomo.jsonld [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^$ https://sabdelaal.github.io/TSOMO/ontology/tsomo.rdf [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^$ https://sabdelaal.github.io/TSOMO/ontology/tsomo.nt [R=303,L]
+
+# Default: HTML documentation for browsers, */* and requests with no Accept header.
+RewriteRule ^$ https://sabdelaal.github.io/TSOMO/docs/index.html [R=303,L]

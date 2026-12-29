@@ -10,18 +10,191 @@
 # GitHub username: DigitalizeMe
 # Email: albrecht.vaatz@mailbox.tu-dresden.de
 #
-# Use 302 (temporary) while the stub is the target, so browsers do not
-# cache the redirect after RDF/HTML content negotiation is added.
+# Content negotiation (303) to RDF serializations and HTML documentation on GitHub Pages.
 
-Header set Access-Control-Allow-Origin *
+Header set Access-Control-Allow-Origin "*"
 Options +FollowSymLinks
 RewriteEngine on
 
-# Module IRIs (with or without trailing slash or extra path)
-RewriteRule ^(ocp|occp|ould|amo)(/.*)?$ https://digitalizeme.github.io/cMod/ [R=302,L]
+# --- Suite IRI https://w3id.org/cmod/ and catalog ---
+RewriteCond %{HTTP:Accept} text/turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/x-turtle [NC]
+RewriteRule ^catalog/?$ https://digitalizeme.github.io/cMod/catalog.ttl [R=303,L]
 
-# Suite IRI
-RewriteRule ^$ https://digitalizeme.github.io/cMod/ [R=302,L]
+RewriteCond %{HTTP:Accept} text/turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/x-turtle [NC]
+RewriteRule ^$ https://digitalizeme.github.io/cMod/catalog.ttl [R=303,L]
 
-# Any other path under /cmod
-RewriteRule ^.+$ https://digitalizeme.github.io/cMod/ [R=302,L]
+RewriteRule ^catalog/?$ https://digitalizeme.github.io/cMod/docs/index.html [R=303,L]
+RewriteRule ^$ https://digitalizeme.github.io/cMod/docs/index.html [R=303,L]
+
+# --- Module ontology IRIs (slash, no hash) ---
+# OCP
+RewriteCond %{HTTP:Accept} text/turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/x-turtle [NC]
+RewriteRule ^ocp/?$ https://digitalizeme.github.io/OCP/docs/ontology.ttl [R=303,L]
+RewriteCond %{HTTP:Accept} application/rdf\+xml [NC]
+RewriteRule ^ocp/?$ https://digitalizeme.github.io/OCP/docs/ontology.owl [R=303,L]
+RewriteCond %{HTTP:Accept} application/ld\+json [NC]
+RewriteRule ^ocp/?$ https://digitalizeme.github.io/OCP/docs/ontology.jsonld [R=303,L]
+RewriteCond %{HTTP:Accept} application/n-triples [NC]
+RewriteRule ^ocp/?$ https://digitalizeme.github.io/OCP/docs/ontology.nt [R=303,L]
+RewriteRule ^ocp/?$ https://digitalizeme.github.io/OCP/docs/index.html [R=303,L]
+RewriteCond %{HTTP:Accept} text/turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/x-turtle [NC]
+RewriteRule ^ocp/1\.0/?$ https://digitalizeme.github.io/OCP/docs/ontology.ttl [R=303,L]
+RewriteCond %{HTTP:Accept} application/rdf\+xml [NC]
+RewriteRule ^ocp/1\.0/?$ https://digitalizeme.github.io/OCP/docs/ontology.owl [R=303,L]
+RewriteCond %{HTTP:Accept} application/ld\+json [NC]
+RewriteRule ^ocp/1\.0/?$ https://digitalizeme.github.io/OCP/docs/ontology.jsonld [R=303,L]
+RewriteCond %{HTTP:Accept} application/n-triples [NC]
+RewriteRule ^ocp/1\.0/?$ https://digitalizeme.github.io/OCP/docs/ontology.nt [R=303,L]
+RewriteRule ^ocp/1\.0/?$ https://digitalizeme.github.io/OCP/docs/index.html [R=303,L]
+
+# OCCP
+RewriteCond %{HTTP:Accept} text/turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/x-turtle [NC]
+RewriteRule ^occp/?$ https://digitalizeme.github.io/OCCP/docs/ontology.ttl [R=303,L]
+RewriteCond %{HTTP:Accept} application/rdf\+xml [NC]
+RewriteRule ^occp/?$ https://digitalizeme.github.io/OCCP/docs/ontology.owl [R=303,L]
+RewriteCond %{HTTP:Accept} application/ld\+json [NC]
+RewriteRule ^occp/?$ https://digitalizeme.github.io/OCCP/docs/ontology.jsonld [R=303,L]
+RewriteCond %{HTTP:Accept} application/n-triples [NC]
+RewriteRule ^occp/?$ https://digitalizeme.github.io/OCCP/docs/ontology.nt [R=303,L]
+RewriteRule ^occp/?$ https://digitalizeme.github.io/OCCP/docs/index.html [R=303,L]
+RewriteCond %{HTTP:Accept} text/turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/x-turtle [NC]
+RewriteRule ^occp/1\.0/?$ https://digitalizeme.github.io/OCCP/docs/ontology.ttl [R=303,L]
+RewriteCond %{HTTP:Accept} application/rdf\+xml [NC]
+RewriteRule ^occp/1\.0/?$ https://digitalizeme.github.io/OCCP/docs/ontology.owl [R=303,L]
+RewriteCond %{HTTP:Accept} application/ld\+json [NC]
+RewriteRule ^occp/1\.0/?$ https://digitalizeme.github.io/OCCP/docs/ontology.jsonld [R=303,L]
+RewriteCond %{HTTP:Accept} application/n-triples [NC]
+RewriteRule ^occp/1\.0/?$ https://digitalizeme.github.io/OCCP/docs/ontology.nt [R=303,L]
+RewriteRule ^occp/1\.0/?$ https://digitalizeme.github.io/OCCP/docs/index.html [R=303,L]
+
+# OULD
+RewriteCond %{HTTP:Accept} text/turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/x-turtle [NC]
+RewriteRule ^ould/?$ https://digitalizeme.github.io/OULD/docs/ontology.ttl [R=303,L]
+RewriteCond %{HTTP:Accept} application/rdf\+xml [NC]
+RewriteRule ^ould/?$ https://digitalizeme.github.io/OULD/docs/ontology.owl [R=303,L]
+RewriteCond %{HTTP:Accept} application/ld\+json [NC]
+RewriteRule ^ould/?$ https://digitalizeme.github.io/OULD/docs/ontology.jsonld [R=303,L]
+RewriteCond %{HTTP:Accept} application/n-triples [NC]
+RewriteRule ^ould/?$ https://digitalizeme.github.io/OULD/docs/ontology.nt [R=303,L]
+RewriteRule ^ould/?$ https://digitalizeme.github.io/OULD/docs/index.html [R=303,L]
+RewriteCond %{HTTP:Accept} text/turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/x-turtle [NC]
+RewriteRule ^ould/1\.0/?$ https://digitalizeme.github.io/OULD/docs/ontology.ttl [R=303,L]
+RewriteCond %{HTTP:Accept} application/rdf\+xml [NC]
+RewriteRule ^ould/1\.0/?$ https://digitalizeme.github.io/OULD/docs/ontology.owl [R=303,L]
+RewriteCond %{HTTP:Accept} application/ld\+json [NC]
+RewriteRule ^ould/1\.0/?$ https://digitalizeme.github.io/OULD/docs/ontology.jsonld [R=303,L]
+RewriteCond %{HTTP:Accept} application/n-triples [NC]
+RewriteRule ^ould/1\.0/?$ https://digitalizeme.github.io/OULD/docs/ontology.nt [R=303,L]
+RewriteRule ^ould/1\.0/?$ https://digitalizeme.github.io/OULD/docs/index.html [R=303,L]
+
+# AMO
+RewriteCond %{HTTP:Accept} text/turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/x-turtle [NC]
+RewriteRule ^amo/?$ https://digitalizeme.github.io/AMO/docs/ontology.ttl [R=303,L]
+RewriteCond %{HTTP:Accept} application/rdf\+xml [NC]
+RewriteRule ^amo/?$ https://digitalizeme.github.io/AMO/docs/ontology.owl [R=303,L]
+RewriteCond %{HTTP:Accept} application/ld\+json [NC]
+RewriteRule ^amo/?$ https://digitalizeme.github.io/AMO/docs/ontology.jsonld [R=303,L]
+RewriteCond %{HTTP:Accept} application/n-triples [NC]
+RewriteRule ^amo/?$ https://digitalizeme.github.io/AMO/docs/ontology.nt [R=303,L]
+RewriteRule ^amo/?$ https://digitalizeme.github.io/AMO/docs/index.html [R=303,L]
+RewriteCond %{HTTP:Accept} text/turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/x-turtle [NC]
+RewriteRule ^amo/1\.0/?$ https://digitalizeme.github.io/AMO/docs/ontology.ttl [R=303,L]
+RewriteCond %{HTTP:Accept} application/rdf\+xml [NC]
+RewriteRule ^amo/1\.0/?$ https://digitalizeme.github.io/AMO/docs/ontology.owl [R=303,L]
+RewriteCond %{HTTP:Accept} application/ld\+json [NC]
+RewriteRule ^amo/1\.0/?$ https://digitalizeme.github.io/AMO/docs/ontology.jsonld [R=303,L]
+RewriteCond %{HTTP:Accept} application/n-triples [NC]
+RewriteRule ^amo/1\.0/?$ https://digitalizeme.github.io/AMO/docs/ontology.nt [R=303,L]
+RewriteRule ^amo/1\.0/?$ https://digitalizeme.github.io/AMO/docs/index.html [R=303,L]
+
+# --- SHACL shapes graphs (ontology document IRIs, slash) ---
+# OCP shapes
+RewriteCond %{HTTP:Accept} text/turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/x-turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/rdf\+xml [NC,OR]
+RewriteCond %{HTTP:Accept} application/ld\+json [NC,OR]
+RewriteCond %{HTTP:Accept} application/n-triples [NC]
+RewriteRule ^ocp/shapes/?$ https://digitalizeme.github.io/OCP/SHACL/OCP_SHACL-Shapes.ttl [R=303,L]
+RewriteCond %{HTTP:Accept} text/turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/x-turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/rdf\+xml [NC,OR]
+RewriteCond %{HTTP:Accept} application/ld\+json [NC,OR]
+RewriteCond %{HTTP:Accept} application/n-triples [NC]
+RewriteRule ^ocp/shapes/1\.0/?$ https://digitalizeme.github.io/OCP/SHACL/OCP_SHACL-Shapes.ttl [R=303,L]
+RewriteRule ^ocp/shapes/?$ https://digitalizeme.github.io/OCP/docs/shapes/index.html [R=303,L]
+RewriteRule ^ocp/shapes/1\.0/?$ https://digitalizeme.github.io/OCP/docs/shapes/index.html [R=303,L]
+
+# OCCP shapes
+RewriteCond %{HTTP:Accept} text/turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/x-turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/rdf\+xml [NC,OR]
+RewriteCond %{HTTP:Accept} application/ld\+json [NC,OR]
+RewriteCond %{HTTP:Accept} application/n-triples [NC]
+RewriteRule ^occp/shapes/?$ https://digitalizeme.github.io/OCCP/SHACL/OCCP_SHACL-Shapes.ttl [R=303,L]
+RewriteCond %{HTTP:Accept} text/turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/x-turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/rdf\+xml [NC,OR]
+RewriteCond %{HTTP:Accept} application/ld\+json [NC,OR]
+RewriteCond %{HTTP:Accept} application/n-triples [NC]
+RewriteRule ^occp/shapes/1\.0/?$ https://digitalizeme.github.io/OCCP/SHACL/OCCP_SHACL-Shapes.ttl [R=303,L]
+RewriteRule ^occp/shapes/?$ https://digitalizeme.github.io/OCCP/docs/shapes/index.html [R=303,L]
+RewriteRule ^occp/shapes/1\.0/?$ https://digitalizeme.github.io/OCCP/docs/shapes/index.html [R=303,L]
+
+# OULD shapes
+RewriteCond %{HTTP:Accept} text/turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/x-turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/rdf\+xml [NC,OR]
+RewriteCond %{HTTP:Accept} application/ld\+json [NC,OR]
+RewriteCond %{HTTP:Accept} application/n-triples [NC]
+RewriteRule ^ould/shapes/?$ https://digitalizeme.github.io/OULD/SHACL/OULD_SHACL-Shapes.ttl [R=303,L]
+RewriteCond %{HTTP:Accept} text/turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/x-turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/rdf\+xml [NC,OR]
+RewriteCond %{HTTP:Accept} application/ld\+json [NC,OR]
+RewriteCond %{HTTP:Accept} application/n-triples [NC]
+RewriteRule ^ould/shapes/1\.0/?$ https://digitalizeme.github.io/OULD/SHACL/OULD_SHACL-Shapes.ttl [R=303,L]
+RewriteRule ^ould/shapes/?$ https://digitalizeme.github.io/OULD/docs/shapes/index.html [R=303,L]
+RewriteRule ^ould/shapes/1\.0/?$ https://digitalizeme.github.io/OULD/docs/shapes/index.html [R=303,L]
+
+# AMO shapes
+RewriteCond %{HTTP:Accept} text/turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/x-turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/rdf\+xml [NC,OR]
+RewriteCond %{HTTP:Accept} application/ld\+json [NC,OR]
+RewriteCond %{HTTP:Accept} application/n-triples [NC]
+RewriteRule ^amo/shapes/?$ https://digitalizeme.github.io/AMO/SHACL/AMO_SHACL-Shapes.ttl [R=303,L]
+RewriteCond %{HTTP:Accept} text/turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/x-turtle [NC,OR]
+RewriteCond %{HTTP:Accept} application/rdf\+xml [NC,OR]
+RewriteCond %{HTTP:Accept} application/ld\+json [NC,OR]
+RewriteCond %{HTTP:Accept} application/n-triples [NC]
+RewriteRule ^amo/shapes/1\.0/?$ https://digitalizeme.github.io/AMO/SHACL/AMO_SHACL-Shapes.ttl [R=303,L]
+RewriteRule ^amo/shapes/?$ https://digitalizeme.github.io/AMO/docs/shapes/index.html [R=303,L]
+RewriteRule ^amo/shapes/1\.0/?$ https://digitalizeme.github.io/AMO/docs/shapes/index.html [R=303,L]
+
+# --- Agent IRI (catalog.ttl) ---
+RewriteRule ^agent/albrecht-vaatz/?$ https://orcid.org/0009-0008-9255-2107 [R=303,L]
+
+# --- DCAT Turtle distributions (catalog.ttl) ---
+RewriteRule ^ocp/distribution/ttl/?$ https://digitalizeme.github.io/OCP/TBOX/OCP_TBOX.ttl [R=303,L]
+RewriteRule ^occp/distribution/ttl/?$ https://digitalizeme.github.io/OCCP/TBOX/OCCP_TBOX.ttl [R=303,L]
+RewriteRule ^ould/distribution/ttl/?$ https://digitalizeme.github.io/OULD/TBOX/OULD_TBOX.ttl [R=303,L]
+RewriteRule ^amo/distribution/ttl/?$ https://digitalizeme.github.io/AMO/TBOX/AMO_TBOX.ttl [R=303,L]
+
+# --- OCCP alignments ---
+# Fragments (#OCCP_DiCon, #OCCP_IFC_ifcOWL) are not sent to the server.
+# HTML and RDF Accept therefore 303 to the alignments landing page, which
+# links both Turtle sources.
+RewriteRule ^OCCP_Alignments/?$ https://digitalizeme.github.io/OCCP/Alignments/index.html [R=303,L]
+
+# Term-namespace requests (hash not sent to server) use module rules above.

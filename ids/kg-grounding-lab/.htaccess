@@ -1,0 +1,38 @@
+# # /kg-grounding-lab/
+#
+# Persistent identifiers of kg-grounding-lab, an open knowledge graph of
+# development-finance projects and a study of how best to ground an LLM's
+# answers in it: https://github.com/mqcarim/kg-grounding-lab
+#
+# - /kg-grounding-lab/ont (terms /ont#Term): the ontology, as Turtle to a
+#   client that asks for Turtle, as its documentation page to anyone else
+# - /kg-grounding-lab/ont/<version>: that release of the ontology, from its tag
+# - /kg-grounding-lab/shapes and /shapes/<version>: the SHACL shapes
+# - /kg-grounding-lab/id/... and /vocab/...: the explorer's description of
+#   that resource
+# - anything else, the root included: the same path on the project website
+#
+# ## Contact
+# This space is administered by:
+#
+# Qasim Carim
+# GitHub username: mqcarim
+
+RewriteEngine on
+
+# The ontology: Turtle for a client that asks for it, the documentation page otherwise
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/x-turtle
+RewriteRule ^ont/?$ https://mqcarim.github.io/kg-grounding-lab/ont/kgl.ttl [R=303,L]
+RewriteRule ^ont/?$ https://mqcarim.github.io/kg-grounding-lab/ont/ [R=303,L]
+
+# A release of the ontology or of the shapes, from its git tag
+RewriteRule ^ont/([0-9]+\.[0-9]+\.[0-9]+)$ https://cdn.jsdelivr.net/gh/mqcarim/kg-grounding-lab@v$1/ontology/kgl.ttl [R=303,L]
+RewriteRule ^shapes/([0-9]+\.[0-9]+\.[0-9]+)$ https://cdn.jsdelivr.net/gh/mqcarim/kg-grounding-lab@v$1/ontology/shapes.ttl [R=303,L]
+RewriteRule ^shapes/?$ https://cdn.jsdelivr.net/gh/mqcarim/kg-grounding-lab@main/ontology/shapes.ttl [R=303,L]
+
+# Instances and concepts: the explorer's description of the resource
+RewriteRule ^((id|vocab)/.+)$ https://mqcarim.github.io/kg-grounding-lab/#describe=$1 [R=302,NE,L]
+
+# Everything else, the root included: the same path on the website
+RewriteRule ^(.*)$ https://mqcarim.github.io/kg-grounding-lab/$1 [R=302,L]

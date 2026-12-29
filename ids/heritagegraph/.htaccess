@@ -1,0 +1,76 @@
+# # /heritagegraph/
+#
+# Content-negotiated identifiers for the HeritageGraph ontology, an OWL 2 DL
+# ontology for living heritage developed at CAIR-Nepal.
+#
+#   /heritagegraph/                     current release
+#   /heritagegraph/ontology             current release
+#   /heritagegraph/ontology/<version>   that release, e.g. ontology/1.1.0
+#   /heritagegraph/<Term>               class or property
+#   /heritagegraph/<Enum>               enumeration (values are hash IRIs)
+#   /heritagegraph/scheme/<Enum>        concept scheme of an enumeration
+#
+# HTML goes to the documentation; Turtle, RDF/XML, JSON-LD and N-Triples go to
+# the ontology file. Everything is served from
+# https://cairnepal.github.io/heritagegraphontology/
+#
+# Source: https://github.com/CAIRNepal/heritagegraphontology
+#
+# ## Contact
+# This space is administered by:
+#
+# Tek Raj Chhetri (CAIR-Nepal)
+# GitHub username: tekrajchhetri
+#
+# Niraj Karki (CAIR-Nepal)
+# GitHub username: nirajkark
+
+RewriteEngine on
+
+# --- Explicit file extension --------------------------------------------
+
+RewriteRule ^ontology\.(ttl|owl|jsonld|nt)$ https://cairnepal.github.io/heritagegraphontology/ontology.$1 [R=303,L]
+RewriteRule ^ontology/([0-9]+\.[0-9]+\.[0-9]+)\.(ttl|owl|jsonld|nt)$ https://cairnepal.github.io/heritagegraphontology/releases/$1/ontology.$2 [R=303,L]
+
+# --- A specific release: ontology/<version> -----------------------------
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^ontology/([0-9]+\.[0-9]+\.[0-9]+)$ https://cairnepal.github.io/heritagegraphontology/releases/$1/ontology.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^ontology/([0-9]+\.[0-9]+\.[0-9]+)$ https://cairnepal.github.io/heritagegraphontology/releases/$1/ontology.jsonld [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^ontology/([0-9]+\.[0-9]+\.[0-9]+)$ https://cairnepal.github.io/heritagegraphontology/releases/$1/ontology.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^ontology/([0-9]+\.[0-9]+\.[0-9]+)$ https://cairnepal.github.io/heritagegraphontology/releases/$1/ontology.nt [R=303,L]
+
+RewriteRule ^ontology/([0-9]+\.[0-9]+\.[0-9]+)$ https://cairnepal.github.io/heritagegraphontology/releases/$1/ [R=303,L]
+
+# --- RDF for the namespace, the ontology, a term or a concept scheme ----
+# All of these are described in the current release's ontology file.
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^((scheme/)?[A-Za-z][A-Za-z0-9_-]*)?$ https://cairnepal.github.io/heritagegraphontology/ontology.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^((scheme/)?[A-Za-z][A-Za-z0-9_-]*)?$ https://cairnepal.github.io/heritagegraphontology/ontology.jsonld [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^((scheme/)?[A-Za-z][A-Za-z0-9_-]*)?$ https://cairnepal.github.io/heritagegraphontology/ontology.owl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^((scheme/)?[A-Za-z][A-Za-z0-9_-]*)?$ https://cairnepal.github.io/heritagegraphontology/ontology.nt [R=303,L]
+
+# --- HTML, and the default for any other Accept header ------------------
+
+# Namespace and ontology IRI.
+RewriteRule ^(ontology)?$ https://cairnepal.github.io/heritagegraphontology/ [R=303,L]
+
+# Enumerations and their concept schemes. A value is a hash IRI
+# (ConditionType#Damaged); the browser carries the fragment over to the page.
+RewriteRule ^(scheme/)?(AccessProtocol|ArchitecturalStyle|ConditionType|DatePrecision|EndowmentEventType|ExistenceStatus|GuthiType|RitualType|SyncreticType)$ https://cairnepal.github.io/heritagegraphontology/enum/$2.html [R=303,L]
+
+# Classes and properties.
+RewriteRule ^([A-Za-z][A-Za-z0-9_-]*)$ https://cairnepal.github.io/heritagegraphontology/#$1 [R=303,NE,L]

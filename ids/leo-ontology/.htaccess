@@ -1,0 +1,50 @@
+# LEO - LLM Evaluation Ontology
+#
+# Persistent namespace:
+# https://w3id.org/leo-ontology/
+#
+# LEO is an OWL ontology for the structured description
+# of Large Language Model evaluation metrics.
+#
+# Maintainer: Daan Di Scala
+# GitHub username: daan-ds
+# Publisher: TNO
+
+RewriteEngine On
+
+# ==========================================
+# VERSION 1.0 (GitHub tag: v1.0.0)
+# ==========================================
+
+# Version-specific RDF/XML representation
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [NC]
+RewriteRule ^1\.0/?$ https://raw.githubusercontent.com/daan-ds/LEO/v1.0.0/ontology/leo.owl [R=303,L]
+
+# Version-specific Turtle representation
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^1\.0/?$ https://raw.githubusercontent.com/daan-ds/LEO/v1.0.0/ontology/leo.ttl [R=303,L]
+
+# Default version-specific representation
+RewriteRule ^1\.0/?$ https://raw.githubusercontent.com/daan-ds/LEO/v1.0.0/ontology/leo.ttl [R=303,L]
+
+
+# ==========================================
+# LATEST ONTOLOGY (main branch)
+# ==========================================
+
+# RDF/XML representation
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [NC]
+RewriteRule ^$ https://raw.githubusercontent.com/daan-ds/LEO/main/ontology/leo.owl [R=303,L]
+
+# Turtle representation
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^$ https://raw.githubusercontent.com/daan-ds/LEO/main/ontology/leo.ttl [R=303,L]
+
+# Direct RDF/XML download
+RewriteRule ^leo\.owl$ https://raw.githubusercontent.com/daan-ds/LEO/main/ontology/leo.owl [R=302,L]
+
+# Direct Turtle download
+RewriteRule ^leo\.ttl$ https://raw.githubusercontent.com/daan-ds/LEO/main/ontology/leo.ttl [R=302,L]
+
+# Human-readable documentation
+RewriteRule ^$ https://daan-ds.github.io/LEO/ [R=303,L]

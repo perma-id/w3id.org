@@ -1,21 +1,42 @@
-# w3id.org/whs -- UNESCO World Heritage knowledge graph
+# w3id.org/whs -- UNESCO World Heritage knowledge graph (WHS-KG)
 # Maintainer: Mariana Curado Malta <mariana.c.malta@inesctec.pt>
-# Target: GitHub Pages of https://github.com/marianamalta/whs-kg
-#         (static hosting, no server required)
+# Targets:
+#   SPARQL endpoint: https://know.inesctec.pt/whs/   (INESC TEC, Apache Jena Fuseki)
+#   Documentation: https://marianamalta.github.io/whs-kg/  (GitHub Pages, docs/ folder)
+
 Options +FollowSymLinks
 RewriteEngine on
 
-# --- Machine clients that ask for RDF -> the Turtle dump on GitHub Pages ---
-# 303 See Other: a World Heritage site is a real-world thing, not the
-# document that describes it.
-RewriteCond %{HTTP_ACCEPT} text/turtle          [OR]
-RewriteCond %{HTTP_ACCEPT} application/rdf\+xml  [OR]
-RewriteCond %{HTTP_ACCEPT} application/n-triples [OR]
-RewriteCond %{HTTP_ACCEPT} application/ld\+json
-RewriteRule ^(.*)$ https://marianamalta.github.io/whs-kg/whs.ttl [R=303,L]
+# --- SPARQL endpoint -------------------------------------------------------
+# 307 keeps the method and body, so POST queries still work after the redirect.
+RewriteRule ^sparql/?$ https://know.inesctec.pt/whs/sparql [R=307,L]
 
-# --- N-Triples requested explicitly by extension --------------------------
-RewriteRule ^(.*)\.nt$ https://marianamalta.github.io/whs-kg/whs.nt [R=303,L]
+# --- Named graphs (Graph Store Protocol, read-only) ------------------------
+RewriteRule ^graph/(core|entailed|crm|schema|removed)$ https://know.inesctec.pt/whs/get?graph=https\%3A\%2F\%2Fw3id.org\%2Fwhs\%2Fgraph\%2F$1 [R=303,L,NE]
 
-# --- Browsers / everything else -> the documentation landing page ---------
+# --- Dumps and dataset description -----------------------------------------
+RewriteRule ^(whs\.ttl|whs\.nt|whs-all\.trig|void\.ttl)$ https://marianamalta.github.io/whs-kg/$1 [R=302,L]
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/rdf\+xml|application/ld\+json|application/n-triples)
+RewriteRule ^dataset$ https://marianamalta.github.io/whs-kg/void.ttl [R=303,L]
+RewriteRule ^dataset$ https://marianamalta.github.io/whs-kg/ [R=303,L]
+
+# --- Element set, profile, shapes, region scheme ---------------------------
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/rdf\+xml|application/ld\+json|application/n-triples)
+RewriteRule ^terms/?.*$ https://marianamalta.github.io/whs-kg/vocab/whs-terms.ttl [R=303,L]
+RewriteRule ^terms/?.*$ https://marianamalta.github.io/whs-kg/PROFILE.html [R=303,L]
+RewriteRule ^profile/?$ https://marianamalta.github.io/whs-kg/PROFILE.html [R=302,L]
+RewriteRule ^shapes/?$ https://marianamalta.github.io/whs-kg/whs-shapes.ttl [R=303,L]
+RewriteRule ^region/?.*$ https://marianamalta.github.io/whs-kg/vocab/whs-regions.ttl [R=303,L]
+
+# --- Entities: RDF via SPARQL DESCRIBE on the union of the named graphs -----
+# site/755, danger/338-1, justification/1025-4, crm/... ; the Accept header is
+# kept by the client on the 303, so Fuseki returns the requested RDF format.
+RewriteCond %{HTTP_ACCEPT} (text/turtle|application/rdf\+xml|application/ld\+json|application/n-triples)
+RewriteRule ^((site|danger|justification|crm)/.+)$ https://know.inesctec.pt/whs/sparql?default-graph-uri=urn\%3Ax-arq\%3AUnionGraph&query=DESCRIBE\%20\%3Chttps\%3A\%2F\%2Fw3id.org\%2Fwhs\%2F$1\%3E [R=303,L,NE]
+
+# --- Entities: browsers -> the official World Heritage Centre page ---------
+RewriteRule ^site/([0-9]+)$ https://whc.unesco.org/en/list/$1 [R=303,L]
+RewriteRule ^(danger|justification)/([0-9]+)-[0-9]+$ https://whc.unesco.org/en/list/$2 [R=303,L]
+
+# --- Everything else: the documentation landing page -----------------------
 RewriteRule ^(.*)$ https://marianamalta.github.io/whs-kg/ [R=302,L]

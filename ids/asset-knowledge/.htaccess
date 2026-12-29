@@ -1,0 +1,40 @@
+# # /asset-knowledge/
+#
+# Permanent identifiers for the asset-knowledge app's own terms: one small
+# ontology (prefix ak:) for the impact-data terms that published standards do
+# not cover. Not a standard. Licence of the ontology: CC BY 4.0.
+#
+# https://w3id.org/asset-knowledge/ns (and every term, ns#Term) and each
+# version IRI (ns/1.0.0) redirect to the files at that release's git tag in
+# https://github.com/mrgarth/asset-knowledge-engine : the Turtle file for a
+# client that asks for text/turtle, the ontology's README for anyone else.
+# https://w3id.org/asset-knowledge/ redirects to the repository.
+#
+# ## Contact
+# This space is administered by:
+#
+# Garth Yule
+# GitHub username: mrgarth
+
+RewriteEngine on
+
+# --- The ontology, latest release (ns) ---------------------------------
+# A term's fragment (#Alignment) never reaches the server, so ns#Term
+# arrives here as ns. Updated to the new tag with each ontology release.
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^ns$ https://raw.githubusercontent.com/mrgarth/asset-knowledge-engine/ontology-v1.0.0/app/ontology/asset-knowledge.ttl [R=303,L]
+
+RewriteRule ^ns$ https://github.com/mrgarth/asset-knowledge-engine/blob/ontology-v1.0.0/app/ontology/README.md [R=303,L]
+
+# --- One release, by its version IRI (ns/1.0.0) ------------------------
+# Only version-shaped paths match; each goes to its own tag.
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^ns/([0-9]+\.[0-9]+\.[0-9]+)$ https://raw.githubusercontent.com/mrgarth/asset-knowledge-engine/ontology-v$1/app/ontology/asset-knowledge.ttl [R=303,L]
+
+RewriteRule ^ns/([0-9]+\.[0-9]+\.[0-9]+)$ https://github.com/mrgarth/asset-knowledge-engine/blob/ontology-v$1/app/ontology/README.md [R=303,L]
+
+# --- The project root ----------------------------------------------------
+
+RewriteRule ^$ https://github.com/mrgarth/asset-knowledge-engine [R=302,L]

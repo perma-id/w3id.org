@@ -2,8 +2,8 @@
 #
 # https://w3id.org/salish-sea/animals/<seven digits> identifies an animal or a
 # social group in the Salish Sea Animals register
-# (https://github.com/salish-sea/animals), and redirects to the register's
-# explanation of its identifiers.
+# (https://github.com/salish-sea/animals), and redirects to the register's page
+# about that animal or group.
 #
 # https://w3id.org/salish-sea/datasets/occurrences-v1 identifies the marine
 # mammal occurrence dataset SalishSea.io publishes, and redirects to its page.
@@ -19,6 +19,9 @@
 # GitHub username: rainhead
 
 RewriteEngine on
+
+# 303: the address names an animal or a group, and the target is a page about it.
+RewriteRule ^animals/([0-9]{7})/?$ https://salish-sea.github.io/animals/$1/ [R=303,L]
 
 RewriteRule ^datasets/occurrences-v1/?$ https://salishsea.io/datasets/occurrences-v1 [R=302,L]
 
