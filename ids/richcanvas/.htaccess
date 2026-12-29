@@ -1,0 +1,19 @@
+# RichCanvas ontology identifiers
+# https://w3id.org/richcanvas/agentic-trust
+# Maintainer on GitHub: @rpedersen3
+# https://github.com/rpedersen3
+
+RewriteEngine on
+RewriteRule ^$ https://richcanvas.ai/ [R=302,L]
+
+# An explicit file choice takes precedence over Accept.
+RewriteRule ^agentic-trust\.(ttl|jsonld|md)$ https://richcanvas.ai/ontology/agentic-trust.$1 [R=302,L]
+
+# A browser or an unspecified media type gets the illustrated guide.
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^agentic-trust/?$ https://richcanvas.ai/ontology/agentic-trust.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json [NC]
+RewriteRule ^agentic-trust/?$ https://richcanvas.ai/ontology/agentic-trust.jsonld [R=303,L]
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteRule ^agentic-trust/?$ https://richcanvas.ai/ontology/agentic-trust.md [R=303,L]
+RewriteRule ^agentic-trust/?$ https://richcanvas.ai/ontology [R=303,L]
