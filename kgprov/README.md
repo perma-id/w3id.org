@@ -5,7 +5,7 @@ pipeline steps (the bounded sets of outputs a step could have produced), how
 they were narrowed and how they were enforced.
 
 - Namespace: `https://w3id.org/kgprov#`
-- Ontology and code: https://github.com/Erlyne/kgprov
+- Ontology and code: https://github.com/khalidb/kgprov
 
 ## Maintainers
 
