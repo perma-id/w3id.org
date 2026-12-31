@@ -1,0 +1,30 @@
+# # /thompson-axiomata/
+#
+# https://w3id.org/thompson-axiomata/<ontology> identifies one of the Thompson Axiomata LLC ontologies.
+# RDF clients get the Turtle file; browsers get the documentation.
+#
+# Creator: Brent Thompson
+#
+# ## Contact
+# This space is administered by:
+#
+# Brent Thompson (Thompson Axiomata LLC)
+# brent@thompsonaxiomata.com
+# GitHub username: TheAlgoDev
+RewriteEngine on
+
+# List of ontologies
+RewriteRule ^$ https://thompsonaxiomata.com/ns/ [R=303,L]
+
+# Released versions: /<ontology>/1.0.0
+RewriteRule ^([a-z0-9][a-z0-9-]*)/([0-9][A-Za-z0-9._-]*)$ https://thompsonaxiomata.com/ns/$1/$2.ttl [R=303,L]
+
+# RDF clients: the ontology file
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [OR]
+RewriteCond %{HTTP_ACCEPT} application/n-triples [OR]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^([a-z0-9][a-z0-9-]*)/?$ https://thompsonaxiomata.com/ns/$1.ttl [R=303,L]
+
+# Everyone else: documentation. Browsers carry #Term across the redirect themselves.
+RewriteRule ^([a-z0-9][a-z0-9-]*)/?$ https://thompsonaxiomata.com/ns/$1 [R=303,L]
