@@ -6,3 +6,4 @@ Ontology
 
 Contact
 - Emma Nuyts: [emma.nuyts@ugent.be](mailto:emma.nuyts@ugent.be)
+- Femke Ongenae: [femke.ongenae@ugent.be](mailto:femke.ongenae@ugent.be)

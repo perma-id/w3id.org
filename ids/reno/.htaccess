@@ -1,2 +1,38 @@
+# # /reno/
+#
+# Renovation and ENergy Optimization (RENO) ontology
+#
+# ## Contact
+# This space is administered by:
+#
+# Emma Nuyts
+# emma.nuyts@ugent.be
+# GitHub username: NuytsE
+
+Options -MultiViews
 RewriteEngine on
+
+# Alignments
+# /alignments/NAME/1.0.0 -> alignments/NAME-1.0.0.ttl
+RewriteRule ^alignments/([A-Za-z0-9_-]+)/([0-9]+\.[0-9]+\.[0-9]+)/?$ https://predict-idlab.github.io/reno-ontology/alignments/$1-$2.ttl [R=303,L]
+# /alignments/NAME -> alignments/NAME.ttl
+RewriteRule ^alignments/([A-Za-z0-9_-]+)/?$ https://predict-idlab.github.io/reno-ontology/alignments/$1.ttl [R=303,L]
+
+# Content negotiation (Turtle as default)
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^ - [E=RENOFILE:ontology.jsonld]
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^ - [E=RENOFILE:ontology.nt]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^ - [E=RENOFILE:ontology.owl]
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^ - [E=RENOFILE:ontology.ttl]
+
+# Specific version: /1.1.0 -> V1.1.0/
+RewriteRule ^([0-9]+\.[0-9]+\.[0-9]+)/?$ https://predict-idlab.github.io/reno-ontology/V$1/%{ENV:RENOFILE} [R=303,L]
+
+# Latest version: / and /latest
+RewriteRule ^(latest/?)?$ https://predict-idlab.github.io/reno-ontology/%{ENV:RENOFILE} [R=303,L]
+
+# Documentation page
 RewriteRule ^ https://predict-idlab.github.io/reno-ontology/ [R=302,L]
