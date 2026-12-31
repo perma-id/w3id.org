@@ -1,0 +1,40 @@
+# SCOP (Sovereign Capability & Session Handshake Protocol)
+#
+# Permanent identifiers for the SCOP v1.x wire protocol: JSON-LD namespace,
+# link relations, problem types and versioned JSON Schemas.
+#
+# Specification: https://github.com/scop-protocol/scop-spec
+# Schemas are published via GitHub Pages: https://scop-protocol.github.io/
+#
+# Contact: Sergio de Abreu
+# GitHub username: sblabreu
+# GitHub organization: https://github.com/scop-protocol
+
+RewriteEngine on
+
+# Namespace: https://w3id.org/scop/ns#
+RewriteCond %{HTTP:Accept} application/ld\+json [OR]
+RewriteCond %{HTTP:Accept} application/json
+RewriteRule ^ns/?$ https://scop-protocol.github.io/v1/schemas/scop-context.json [R=303,L]
+RewriteRule ^ns/?$ https://github.com/scop-protocol/scop-spec/blob/main/SPEC.md#11-canonical-namespaces [R=303,NE,L]
+
+# Versioned schemas (immutable release tags)
+RewriteRule ^v(1\.[0-9]+\.[0-9]+)/schemas/([a-z0-9-]+(?:\.schema)?\.json)$ https://scop-protocol.github.io/v$1/schemas/$2 [R=302,L]
+
+# Current v1 schemas
+RewriteRule ^v1/schemas/([a-z0-9-]+(?:\.schema)?\.json)$ https://scop-protocol.github.io/v1/schemas/$1 [R=302,L]
+RewriteRule ^v1/schemas/?$ https://github.com/scop-protocol/scop-spec/blob/main/README.md#machine-readable-schemas-schemas [R=302,NE,L]
+
+# Link relations: https://w3id.org/scop/rel/*
+RewriteRule ^rel(?:/[a-z0-9-]+)?/?$ https://github.com/scop-protocol/scop-spec/blob/main/SPEC.md#20-capability-bound-hypermedia--transport-rules [R=303,NE,L]
+
+# Problem types: https://w3id.org/scop/problems/*
+RewriteRule ^problems(?:/[a-z0-9-]+)?/?$ https://github.com/scop-protocol/scop-spec/blob/main/SPEC.md#normative-http-error-taxonomy-applicationproblemjson-rfc-9457 [R=303,NE,L]
+
+# Specification
+RewriteRule ^spec/?$ https://github.com/scop-protocol/scop-spec/blob/main/SPEC.md [R=302,L]
+
+# Root
+RewriteCond %{HTTP:Accept} application/ld\+json
+RewriteRule ^$ https://scop-protocol.github.io/v1/schemas/scop-context.json [R=303,L]
+RewriteRule ^$ https://scop-protocol.github.io/ [R=302,L]
