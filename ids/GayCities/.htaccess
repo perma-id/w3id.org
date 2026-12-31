@@ -1,11 +1,15 @@
 # Example
 #
-# https://w3id.org/GayCities/saopaulo/bars/2278-the-week redirects to https://saopaulo.gaycities.com/bars/2278-the-week
+# https://w3id.org/GayCities/ redirects to https://www.gaycities.com/
 # https://w3id.org/GayCities/lyon redirects to https://lyon.gaycities.com/
-# https://w3id.org/GayCities/cotedazur/restaurants/302759-tetou redirects to https://cotedazur.gaycities.com/restaurants/302759-tetou
 # https://w3id.org/GayCities/phuket/bathhouses redirects to https://phuket.gaycities.com/bathhouses
+# https://w3id.org/GayCities/saopaulo/bars/2278-the-week redirects to https://saopaulo.gaycities.com/bars/2278-the-week
+# https://w3id.org/GayCities/cotedazur/restaurants/302759-tetou redirects to https://cotedazur.gaycities.com/restaurants/302759-tetou
 # https://w3id.org/GayCities/atlanta/events/1030855-atlanta-pride redirects to https://atlanta.gaycities.com/events/1030855-atlanta-pride
-# https://w3id.org/GayCities/articles/91439/a-huge-concert-starring-trans-folks-is-taking-over-american-music-hall-this-weekend redirects to https://www.gaycities.com/articles/91439/a-huge-concert-starring-trans-folks-is-taking-over-american-music-hall-this-weekend/
+# https://w3id.org/GayCities/warsaw/bars/308665-pog%C5%82os redirects to https://warsaw.gaycities.com/bars/308665-pog%c5%82os
+# https://w3id.org/GayCities/paris/shops/100441-les-mots-%C3%A0-la-bouche redirects to https://paris.gaycities.com/shops/100441-les-mots-%c3%a0-la-bouche
+# https://w3id.org/GayCities/tokyo/bars/307989-campy-bar-%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%94%E3%83%BC redirects to https://tokyo.gaycities.com/bars/307989-campy-bar-%e3%82%ad%e3%83%a3%e3%83%b3%e3%83%94%e3%83%bc
+# https://w3id.org/GayCities/articles/91439/a-huge-concert-starring-trans-folks-is-taking-over-american-music-hall-this-weekend redirects to https://www.gaycities.com/articles/91439/a-huge-concert-starring-trans-folks-is-taking-over-american-music-hall-this-weekend
 #
 # ## Contact
 # This space is administered by:
@@ -14,24 +18,16 @@
 # Clair.Kronk@mountsinai.org
 # GitHub username: Superraptor
 
-# Examples tested using:
-# https://htaccess.madewithlove.com/
-# (27 June 2025)
-
-RewriteEngine On
-RewriteBase /
-
-# Redirect URLs of the form /GayCities/$1
-RewriteRule ^([a-z\-]{1,50})$ https://$1.gaycities.com/ [R=301,NE,L]
-
-# Redirect URLs of the form /GayCities/$1/$2
-RewriteRule ^([a-z\-]{1,50})/([a-z]{1,50})$ https://$1.gaycities.com/$2 [R=301,NE,L]
-
-# Redirect URLs of the form /GayCities/$1/$2/$3
-RewriteRule ^([a-z\-]{1,50})/([a-z]{1,50})/([0-9]{1,10}\-[a-zł]{1,20}(\-[a-z]{1,20}){0,10})$ https://$1.gaycities.com/$2/$3 [R=301,L]
-
-# Redirect URLs of the form /GayCities/$1/$2/$3
-RewriteRule ^(articles)/([0-9]{1,10})/(([a-z]{1,30}\-){0,60}[a-z]{1,30})$ https://www.gaycities.com/$1/$2/$3 [R=301,L]
+RewriteEngine on
 
 # Redirect /GayCities/ to https://www.gaycities.com/
-RewriteRule ^$ https://www.gaycities.com/ [R=301,L]
+RewriteRule ^$ https://www.gaycities.com/ [R=302,L]
+
+# Redirect URLs of the form /GayCities/articles/...
+RewriteRule ^articles(/.*)?$ https://www.gaycities.com/articles$1 [NC,R=302,L]
+
+# Redirect URLs of the form /GayCities/$1
+RewriteRule ^([a-zA-Z0-9\-]{1,63})/?$ https://$1.gaycities.com/ [R=302,L]
+
+# Redirect URLs of the form /GayCities/$1/$2 (supporting Unicode and special characters)
+RewriteRule ^([a-zA-Z0-9\-]{1,63})/([^/].*)$ https://$1.gaycities.com/$2 [R=302,L]
