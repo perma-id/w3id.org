@@ -1,0 +1,18 @@
+# Agentic Trust ontology
+# https://w3id.org/agentic-trust/
+# Maintainer on GitHub: @rpedersen3
+# https://github.com/rpedersen3
+
+RewriteEngine on
+
+# Allow clients to request a representation by name.
+RewriteRule ^agentic-trust\.(ttl|jsonld|md)$ https://richcanvas.ai/ontology/agentic-trust.$1 [R=302,L]
+
+# Serve the documentation by default.
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^$ https://richcanvas.ai/ontology/agentic-trust.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json [NC]
+RewriteRule ^$ https://richcanvas.ai/ontology/agentic-trust.jsonld [R=303,L]
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteRule ^$ https://richcanvas.ai/ontology/agentic-trust.md [R=303,L]
+RewriteRule ^$ https://richcanvas.ai/ontology [R=303,L]
