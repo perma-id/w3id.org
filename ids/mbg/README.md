@@ -10,7 +10,7 @@ each. It is a [World Historical Gazetteer](https://whgazetteer.org/) project.
 
 ## Homepage
 
-<https://docuracy.github.io/medieval-britain-gazetteer/>
+<https://worldhistoricalgazetteer.github.io/medieval-britain-gazetteer-site/>
 
 ## Namespace layout
 
