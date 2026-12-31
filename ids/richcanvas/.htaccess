@@ -1,0 +1,23 @@
+# RichCanvas ontology identifiers
+# https://w3id.org/richcanvas/agentic-trust
+# https://w3id.org/richcanvas/agent-reasoning
+# Maintainer on GitHub: @rpedersen3
+# https://github.com/rpedersen3
+
+RewriteEngine on
+RewriteRule ^$ https://richcanvas.ai/ [R=302,L]
+
+# Explicit representations take precedence over Accept. Only Reasoning has a manifest.
+RewriteRule ^(agentic-trust|agent-reasoning)\.(ttl|jsonld|md)$ https://richcanvas.ai/ontology/$1.$2 [R=302,L]
+RewriteRule ^agent-reasoning\.json$ https://richcanvas.ai/ontology/agent-reasoning.json [R=302,L]
+
+RewriteCond %{HTTP_ACCEPT} text/turtle [NC]
+RewriteRule ^(agentic-trust|agent-reasoning)/?$ https://richcanvas.ai/ontology/$1.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json [NC]
+RewriteRule ^(agentic-trust|agent-reasoning)/?$ https://richcanvas.ai/ontology/$1.jsonld [R=303,L]
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteRule ^(agentic-trust|agent-reasoning)/?$ https://richcanvas.ai/ontology/$1.md [R=303,L]
+
+# Both human-readable guides are on the ontology page.
+RewriteRule ^agentic-trust/?$ https://richcanvas.ai/ontology [R=303,L]
+RewriteRule ^agent-reasoning/?$ https://richcanvas.ai/ontology#agent-reasoning [R=303,NE,L]
