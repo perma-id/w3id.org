@@ -15,6 +15,6 @@ The namespace of the terms is `https://w3id.org/syllogic/vocab#`.
 ## Maintainer
 
 - GitHub username: [@mevansam](https://github.com/mevansam)
-- Repository: <https://github.com/novassist-ai/syllogic-vocabulary>
+- Repository: <https://github.com/novasyll-ai/syllogic-vocabulary>
 
 To report a problem, open an issue in the repository.
