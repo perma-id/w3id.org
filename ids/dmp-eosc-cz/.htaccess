@@ -1,0 +1,24 @@
+# # /dmp-eosc-cz/
+#
+# Identifiers for data management planning in the Czech National Repository
+# Platform. See README.md for the list and the contact.
+#
+# GitHub username: MarekSuchanek
+
+RewriteEngine on
+
+RewriteRule ^$ https://github.com/dsw-nrp [R=302,L]
+
+# Czech maDMP profile, documentation and the namespace of its terms
+RewriteRule ^madmp/?$ https://github.com/dsw-nrp/czech-madmp-ext [R=302,L]
+RewriteRule ^madmp/ns/?$ https://github.com/dsw-nrp/czech-madmp-ext/blob/main/docs/reference.md [R=303,L]
+
+# Files of a release; the version is a Git tag. jsDelivr serves them with the
+# right media types, raw.githubusercontent.com does not.
+RewriteRule ^madmp/([0-9]+\.[0-9]+\.[0-9]+)/context\.jsonld$ https://cdn.jsdelivr.net/gh/dsw-nrp/czech-madmp-ext@$1/schema/context.jsonld [R=302,L]
+RewriteRule ^madmp/([0-9]+\.[0-9]+\.[0-9]+)/ready/?$ https://cdn.jsdelivr.net/gh/dsw-nrp/czech-madmp-ext@$1/schema/czech-madmp-ready.schema.json [R=302,L]
+
+# The profile itself: documentation for browsers, JSON Schema for all others
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteRule ^madmp/([0-9]+\.[0-9]+\.[0-9]+)/?$ https://github.com/dsw-nrp/czech-madmp-ext/blob/$1/docs/reference.md [R=303,L]
+RewriteRule ^madmp/([0-9]+\.[0-9]+\.[0-9]+)/?$ https://cdn.jsdelivr.net/gh/dsw-nrp/czech-madmp-ext@$1/schema/czech-madmp.schema.json [R=303,L]
