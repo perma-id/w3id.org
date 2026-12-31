@@ -1,0 +1,18 @@
+# w3id.org/iomt-o  (IoMT-o: ontology for the Internet of Medical Things)
+# Maintainer: https://github.com/SouaadBoudebza
+Options +FollowSymLinks
+RewriteEngine on
+
+# The DO module
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [OR]
+RewriteCond %{HTTP_ACCEPT} application/xml
+RewriteRule ^do-module$ https://souaadboudebza.github.io/iomt-o/DO-module.owl [R=303,L]
+
+# The ontology and every term (https://w3id.org/iomt-o/<Term>): RDF clients get the OWL file
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [OR]
+RewriteCond %{HTTP_ACCEPT} application/xml
+RewriteRule ^(.*)$ https://souaadboudebza.github.io/iomt-o/IoMT-o.owl [R=303,L]
+
+# Browsers get the project page (replace by the HTML documentation when it exists)
+RewriteRule ^do-module$ https://souaadboudebza.github.io/iomt-o/DO-module.owl [R=303,L]
+RewriteRule ^(.*)$ https://github.com/SouaadBoudebza/iomt-o [R=303,L]
