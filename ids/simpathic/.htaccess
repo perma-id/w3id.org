@@ -1,7 +1,42 @@
+# # /simpathic/
+#
+# Identifiers of the SIMPATHIC project (https://simpathic.eu).
+#
+# https://w3id.org/simpathic/fdp/... redirects to the SIMPATHIC FAIR Data Point.
+#   Since 2026-12 it is a static FDP served by GitHub Pages
+#   (https://fair-data-systems.github.io/simpathic-public-metadata/), which
+#   replaced the FDP at https://fdp.simpathic.services. The IRIs of the old
+#   FDP and of its resources keep resolving, to their new descriptions.
+# https://w3id.org/simpathic/seek/... redirects to the SIMPATHIC SEEK.
+# Everything else redirects to https://simpathic.services/.
+#
+# ## Contact
+# This space is administered by:
+#
+# Mark D Wilkinson
+# info@fairdata.systems
+# GitHub username: markwilkinson
+
 Options +FollowSymLinks
 RewriteEngine on
 
-RewriteRule ^fdp/?(.*) https://fdp.simpathic.services/$1 [R=307,L]
+# FAIR Data Point: the old FDP's own IRI. Turtle for RDF clients, the viewer otherwise.
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^fdp/?$ https://fair-data-systems.github.io/simpathic-public-metadata/fdp/index/catalog.ttl [R=303,L]
+RewriteRule ^fdp/?$ https://fair-data-systems.github.io/simpathic-public-metadata/ [R=303,L]
+
+# Resources of the old FDP, now described in fdp/catalogs/catalog.ttl.
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^fdp/(catalog/a3140d13-7798-4b00-ae8e-37e1a1b30aec|dataset/9225eb84-e5ff-4a86-8e37-13f882f18f56|distribution/35888842-2b38-4dc1-b78f-1f5234425e35|dataset/1c2439fa-e660-4f02-b78b-c6a53bcbfe3d)$ https://fair-data-systems.github.io/simpathic-public-metadata/fdp/catalogs/catalog.ttl [R=303,L]
+RewriteRule ^fdp/catalog/a3140d13-7798-4b00-ae8e-37e1a1b30aec$ https://fair-data-systems.github.io/simpathic-public-metadata/#/catalog [R=303,NE,L]
+RewriteRule ^fdp/(dataset/9225eb84-e5ff-4a86-8e37-13f882f18f56|distribution/35888842-2b38-4dc1-b78f-1f5234425e35)$ https://fair-data-systems.github.io/simpathic-public-metadata/#/catalog/dataset-cell-lines [R=303,NE,L]
+RewriteRule ^fdp/dataset/1c2439fa-e660-4f02-b78b-c6a53bcbfe3d$ https://fair-data-systems.github.io/simpathic-public-metadata/#/catalog/dataset-skg [R=303,NE,L]
+
+# The old FDP's two empty catalogs were not carried over.
+RewriteRule ^fdp/catalog/(ea0f1643-f751-49a8-88be-48a0c02b62df|53967b97-4b60-4e29-8f25-016cd8cf7b90)$ - [G,L]
+
+# Every document of the FDP: https://w3id.org/simpathic/fdp/<path>.
+RewriteRule ^fdp/(.+)$ https://fair-data-systems.github.io/simpathic-public-metadata/fdp/$1 [R=302,L]
+
 RewriteRule ^seek/?(.*) https://seek.simpathic.services/$1 [R=307,L]
 RewriteRule ^/?(.*) https://simpathic.services/$1 [R=307,L]
-
