@@ -1,0 +1,81 @@
+# /oiml/
+#
+# Permanent identifiers for the Organisation Internationale de Métrologie
+# Légale (OIML) and the OIML SMART programme.
+#
+# https://w3id.org/oiml       -> https://www.oiml.org
+# https://w3id.org/oiml/smart -> https://www.oimlsmart.org
+# https://w3id.org/oiml/vocab -> https://vocab.oimlsmart.org/vocab/
+# Ontology and taxonomy IRIs  -> 303 content negotiation (see README.md)
+#
+# ## Contact
+# This space is administered by:
+#
+# Ronald Tse
+# ronald.tse@ribose.com
+# GitHub username: ronaldtse
+
+RewriteEngine on
+
+# ----------------------------------------------------------------------
+# Organization and programme sites
+# ----------------------------------------------------------------------
+
+# https://w3id.org/oiml -> OIML home page
+RewriteRule ^$ https://www.oiml.org/ [R=302,L]
+
+# https://w3id.org/oiml/smart(/...) -> OIML SMART programme site
+RewriteRule ^smart(/.*)?$ https://www.oimlsmart.org$1 [R=302,L]
+
+# https://w3id.org/oiml/vocab(/...) -> OIML Vocabulary register service
+# (browser, REST API, SPARQL, MCP, /id concept IRIs)
+RewriteRule ^vocab(/.*)?$ https://vocab.oimlsmart.org/vocab$1 [R=302,L]
+
+# ----------------------------------------------------------------------
+# RDF representations (303): Turtle serializations
+# Any IRI within an ontology/taxonomy returns the full Turtle file.
+# ----------------------------------------------------------------------
+
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/rdf+xml [OR]
+RewriteCond %{HTTP_ACCEPT} application/ld+json [OR]
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^ontologies/core(/.*)?$ https://www.oimlsmart.org/ontologies/oiml.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/rdf+xml [OR]
+RewriteCond %{HTTP_ACCEPT} application/ld+json [OR]
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^ontologies/r60(/.*)?$ https://www.oimlsmart.org/ontologies/oiml-r60.ttl [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/rdf+xml [OR]
+RewriteCond %{HTTP_ACCEPT} application/ld+json [OR]
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^taxonomies/publication-type(/.*)?$ https://www.oimlsmart.org/ontologies/oiml-publication-type.ttl [R=303,L]
+
+# ----------------------------------------------------------------------
+# HTML representations (303): ontology browser
+# ----------------------------------------------------------------------
+
+# OIML Core Ontology terms
+# https://w3id.org/oiml/ontologies/core/<Term> ->
+#   https://www.oimlsmart.org/ontology/oiml-<Term>/
+RewriteRule ^ontologies/core/([^/]+)$ https://www.oimlsmart.org/ontology/oiml-$1/ [R=303,L]
+
+# OIML Publication Type Taxonomy concepts
+# https://w3id.org/oiml/taxonomies/publication-type/<Concept> ->
+#   https://www.oimlsmart.org/ontology/oiml-pubtype-<Concept>/
+RewriteRule ^taxonomies/publication-type/([^/]+)$ https://www.oimlsmart.org/ontology/oiml-pubtype-$1/ [R=303,L]
+
+# Ontology/taxonomy landing pages.
+# Also catches R 60 terms until per-term pages are published at
+# https://www.oimlsmart.org/ontology/oiml-r60-<Term>/
+RewriteRule ^ontologies(/.*)?$ https://www.oimlsmart.org/ontology/ [R=303,L]
+RewriteRule ^taxonomies(/.*)?$ https://www.oimlsmart.org/ontology/ [R=303,L]
+
+# ----------------------------------------------------------------------
+# Fallback: anything else under /oiml/ (e.g. per-standard instance-data
+# namespaces such as /oiml/r60/..., until dedicated targets exist)
+# ----------------------------------------------------------------------
+RewriteRule ^(.*)$ https://www.oiml.org/ [R=302,L]
