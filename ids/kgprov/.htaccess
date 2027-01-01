@@ -1,0 +1,15 @@
+# Permanent identifier for the KGPROV vocabulary
+# Namespace: https://w3id.org/kgprov#
+# Contact: Khalid Belhajjame (GitHub: khalidb)
+
+Options +FollowSymLinks
+RewriteEngine on
+
+# RDF clients asking for Turtle get the ontology file
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml [OR]
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^$ https://raw.githubusercontent.com/khalidb/kgprov/main/kgprov/ontology/kgprov.ttl [R=303,L]
+
+# Everything else goes to the repository
+RewriteRule ^.*$ https://github.com/khalidb/kgprov [R=303,L]
