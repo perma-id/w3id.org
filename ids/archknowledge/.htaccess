@@ -1,0 +1,29 @@
+# # /archknowledge/
+#
+# Permanent addresses of the Architecture Knowledge Graph, https://archknowledge.github.io/
+#
+# ## Contact
+# This space is administered by:
+#
+# GitHub username: DaLuSt
+
+RewriteEngine on
+
+# The ontology. A program that asks for Turtle gets the file, a browser gets the page.
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^ontology/?$ https://archknowledge.github.io/api/ontology.ttl [R=303,L]
+RewriteRule ^ontology/?$ https://archknowledge.github.io/knowledge-graph.html [R=303,L]
+
+# The JSON-LD context and the JSON schemas.
+RewriteRule ^context\.jsonld$ https://archknowledge.github.io/api/context.jsonld [R=302,L]
+RewriteRule ^schema/([a-z-]+\.schema\.json)$ https://archknowledge.github.io/api/schema/$1 [R=302,L]
+
+# One knowledge object, such as object/DA-PAT-0001. The website uses small letters.
+RewriteCond %{HTTP_ACCEPT} application/json
+RewriteCond expr "tolower(%{REQUEST_URI}) =~ m#/object/(da-[a-z]+-[0-9]+)$#"
+RewriteRule ^object/ https://archknowledge.github.io/api/objects/%1.json [R=303,L]
+RewriteCond expr "tolower(%{REQUEST_URI}) =~ m#/object/(da-[a-z]+-[0-9]+)$#"
+RewriteRule ^object/ https://archknowledge.github.io/knowledge/%1.html [R=303,L]
+
+# The home page.
+RewriteRule ^$ https://archknowledge.github.io/ [R=302,L]
