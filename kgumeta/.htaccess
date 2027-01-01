@@ -1,0 +1,9 @@
+Options +FollowSymLinks
+RewriteEngine on
+
+# Vocabulary: https://w3id.org/kgumeta and https://w3id.org/kgumeta#term
+RewriteRule ^$ https://raw.githubusercontent.com/MaastrichtU-IDS/KG_usage_metadata/main/ontology/kgumeta.ttl [R=303,L]
+
+# Data: https://w3id.org/kgumeta/data/<name> -> generated-usage-metadata/<name>.ttl
+# (e.g. data/Wikidata_organic-int1_log2017_kg2017, data/sources)
+RewriteRule ^data/([A-Za-z0-9_.-]+)$ https://raw.githubusercontent.com/MaastrichtU-IDS/KG_usage_metadata/main/generated-usage-metadata/$1.ttl [R=303,L]
