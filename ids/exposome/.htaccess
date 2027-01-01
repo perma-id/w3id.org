@@ -1,0 +1,33 @@
+# # /exposome/
+#
+# Exposome Ontology: https://w3id.org/exposome/ redirects to the project site
+# https://exposome-ontology.qfxulab.site/ with content negotiation for ontology
+# RDF serializations. Term IRIs follow the pattern:
+# https://w3id.org/exposome/<7-digit local_id>
+# and redirect to https://exposome-ontology.qfxulab.site/terms/<7-digit local_id>
+#
+# ## Contact
+# This space is administered by:
+#
+# GitHub username: zx122ty
+
+RewriteEngine on
+
+# Turtle
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^$ https://exposome-ontology.qfxulab.site/api/v1/releases/latest/download/?format=ttl [R=303,L]
+
+# JSON-LD
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^$ https://exposome-ontology.qfxulab.site/api/v1/releases/latest/download/?format=jsonld [R=303,L]
+
+# RDF/XML
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^$ https://exposome-ontology.qfxulab.site/api/v1/releases/latest/download/?format=owl [R=303,L]
+
+# Namespace root: human-readable landing page for browsers and default clients
+RewriteRule ^$ https://exposome-ontology.qfxulab.site/ [R=303,L]
+
+# 7-digit numeric local_id term IRIs redirect to the term detail page
+# (the site normalizes local_id to canonical EXP:<local_id>)
+RewriteRule ^([0-9]{7})/?$ https://exposome-ontology.qfxulab.site/terms/$1 [R=303,L]
