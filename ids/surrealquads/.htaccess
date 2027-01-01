@@ -1,0 +1,23 @@
+# # /surrealquads/
+#
+# The assembler vocabulary of SurrealQuads, which is SurrealKV storage for
+# Apache Jena datasets: https://github.com/larsw/SurrealQuads
+#
+# https://w3id.org/surrealquads/ redirects to the vocabulary in Turtle for
+# clients that accept it, and otherwise to its HTML documentation.
+#
+# ## Contact
+# This space is administered by:
+#
+# Lars Wilhelmsen
+# GitHub username: larsw
+
+RewriteEngine on
+
+# Turtle, by content negotiation or by name
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^$ https://larsw.xyz/surrealquads/surrealquads.ttl [R=303,L]
+RewriteRule ^surrealquads\.ttl$ https://larsw.xyz/surrealquads/surrealquads.ttl [R=303,L]
+
+# Anything else, including browsers, gets the documentation
+RewriteRule ^$ https://larsw.xyz/surrealquads/ [R=303,L]
