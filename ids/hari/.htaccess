@@ -1,0 +1,23 @@
+# # /hari/
+#
+# Permanent addresses for the .hari format: a signed JSON record about an
+# animal, a property or a legal case.
+#
+# https://w3id.org/hari/ redirects to the specification. An address used in a
+# file, such as https://w3id.org/hari/animal/health/v0.1, redirects to the JSON
+# Schema for that kind of statement and version.
+#
+# ## Contact
+# This space is administered by:
+#
+# Zoptiks LLC
+# https://github.com/zoptiks/hari
+# GitHub username: zoptiks
+
+RewriteEngine on
+
+# <kind>/v<version>: the JSON Schema.
+RewriteRule ^([a-z]+(?:/[a-z-]+)?)/(v[0-9]+\.[0-9]+)$ https://raw.githubusercontent.com/zoptiks/hari/main/schema/$1/$2.json [R=302,L]
+
+# Anything else: the specification.
+RewriteRule ^ https://github.com/zoptiks/hari [R=302,L]
