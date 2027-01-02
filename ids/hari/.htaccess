@@ -1,0 +1,61 @@
+# # /hari/
+#
+# Permanent identifiers for the .hari open record format (in-toto predicate
+# type URIs, JSON Schema Draft 2020-12 definitions, and vocabulary docs).
+#
+# Documentation: https://hari.wiki/
+# Specification: https://github.com/zoptiks/hari
+#
+# ## Contact
+# This space is administered by:
+#
+# Zoptiks LLC
+# GitHub username: zoptiks
+
+RewriteEngine on
+
+# Machine-readable vocabulary manifest
+RewriteRule ^vocabularies\.json$ https://hari.wiki/vocabularies.json [R=302,L]
+
+# Top-level record schema: https://w3id.org/hari/record/v0.1(.json)
+# Defaults to JSON Schema so editors ($schema fetchers sending no Accept
+# header or */*) receive the schema, while browsers (Accept: text/html) get docs.
+RewriteRule ^record/v([0-9]+\.[0-9]+)\.json$ https://hari.wiki/schema/record/v$1.json [R=302,L]
+
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteRule ^record/v([0-9]+\.[0-9]+)/?$ https://hari.wiki/reference/shared/ [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/markdown
+RewriteRule ^record/v([0-9]+\.[0-9]+)/?$ https://hari.wiki/reference/shared.md [R=303,L]
+
+RewriteRule ^record/v([0-9]+\.[0-9]+)/?$ https://hari.wiki/schema/record/v$1.json [R=303,L]
+RewriteRule ^record/?$ https://hari.wiki/reference/shared/ [R=302,L]
+
+# Versioned fact-kind IRIs: https://w3id.org/hari/<vocab>/<kind>/v0.1(.json)
+RewriteRule ^([a-z][a-z0-9_-]*)/([a-z][a-z0-9_-]*)/v([0-9]+\.[0-9]+)\.json$ https://hari.wiki/schema/$1/$2/v$3.json [R=302,L]
+
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteRule ^([a-z][a-z0-9_-]*)/([a-z][a-z0-9_-]*)/v([0-9]+\.[0-9]+)/?$ https://hari.wiki/reference/$1/$2/ [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/markdown
+RewriteRule ^([a-z][a-z0-9_-]*)/([a-z][a-z0-9_-]*)/v([0-9]+\.[0-9]+)/?$ https://hari.wiki/reference/$1/$2.md [R=303,L]
+
+RewriteRule ^([a-z][a-z0-9_-]*)/([a-z][a-z0-9_-]*)/v([0-9]+\.[0-9]+)/?$ https://hari.wiki/schema/$1/$2/v$3.json [R=303,L]
+
+# Unversioned fact-kind paths: https://w3id.org/hari/<vocab>/<kind>
+RewriteCond %{HTTP_ACCEPT} text/markdown
+RewriteRule ^([a-z][a-z0-9_-]*)/([a-z][a-z0-9_-]*)/?$ https://hari.wiki/reference/$1/$2.md [R=303,L]
+
+RewriteRule ^([a-z][a-z0-9_-]*)/([a-z][a-z0-9_-]*)/?$ https://hari.wiki/reference/$1/$2/ [R=302,L]
+
+# Namespace root: https://w3id.org/hari/
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteRule ^$ https://hari.wiki/ [R=302,L]
+
+RewriteCond %{HTTP_ACCEPT} application/json
+RewriteRule ^$ https://hari.wiki/vocabularies.json [R=303,L]
+
+RewriteCond %{HTTP_ACCEPT} text/markdown
+RewriteRule ^$ https://hari.wiki/llms.txt [R=303,L]
+
+RewriteRule ^$ https://hari.wiki/ [R=302,L]
