@@ -1,0 +1,63 @@
+# # /htpdm/
+#
+# Permanent identifiers for the Hearing the Past Data Model (HtPDM):
+# an OWL ontology and two SKOS taxonomies for historical soundscapes.
+#
+# ## Contact
+# This space is administered by:
+#
+# Hasan Baran Fırat
+# GitHub username: hbaranf
+
+RewriteEngine on
+
+# A specific release
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^ontology/([0-9]+\.[0-9]+\.[0-9]+)$ https://hbaranf.github.io/htpdm/$1/htpdm.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^ontology/([0-9]+\.[0-9]+\.[0-9]+)$ https://hbaranf.github.io/htpdm/$1/htpdm.owl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^ontology/([0-9]+\.[0-9]+\.[0-9]+)$ https://hbaranf.github.io/htpdm/$1/htpdm.jsonld [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^ontology/([0-9]+\.[0-9]+\.[0-9]+)$ https://hbaranf.github.io/htpdm/$1/htpdm.nt [R=303,L]
+RewriteRule ^ontology/([0-9]+\.[0-9]+\.[0-9]+)$ https://hbaranf.github.io/htpdm/$1/index.html [R=303,L]
+
+# Current release of the ontology
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^(ontology/?)?$ https://hbaranf.github.io/htpdm/1.0.0/htpdm.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^(ontology/?)?$ https://hbaranf.github.io/htpdm/1.0.0/htpdm.owl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^(ontology/?)?$ https://hbaranf.github.io/htpdm/1.0.0/htpdm.jsonld [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^(ontology/?)?$ https://hbaranf.github.io/htpdm/1.0.0/htpdm.nt [R=303,L]
+RewriteRule ^(ontology/?)?$ https://hbaranf.github.io/htpdm/1.0.0/index.html [R=303,L]
+
+# Taxonomy: physical-sound-source
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^taxonomy/physical-sound-source(/.*)?$ https://hbaranf.github.io/htpdm/1.0.0/physical_sound_source_taxonomy.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^taxonomy/physical-sound-source(/.*)?$ https://hbaranf.github.io/htpdm/1.0.0/physical_sound_source_taxonomy.owl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^taxonomy/physical-sound-source(/.*)?$ https://hbaranf.github.io/htpdm/1.0.0/physical_sound_source_taxonomy.jsonld [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^taxonomy/physical-sound-source(/.*)?$ https://hbaranf.github.io/htpdm/1.0.0/physical_sound_source_taxonomy.nt [R=303,L]
+RewriteRule ^taxonomy/physical-sound-source(/.*)?$ https://hbaranf.github.io/htpdm/1.0.0/physical_sound_source_taxonomy.html [R=303,L]
+
+# Taxonomy: historical-soundscape
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^taxonomy/historical-soundscape(/.*)?$ https://hbaranf.github.io/htpdm/1.0.0/historical_soundscape_taxonomy.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^taxonomy/historical-soundscape(/.*)?$ https://hbaranf.github.io/htpdm/1.0.0/historical_soundscape_taxonomy.owl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^taxonomy/historical-soundscape(/.*)?$ https://hbaranf.github.io/htpdm/1.0.0/historical_soundscape_taxonomy.jsonld [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^taxonomy/historical-soundscape(/.*)?$ https://hbaranf.github.io/htpdm/1.0.0/historical_soundscape_taxonomy.nt [R=303,L]
+RewriteRule ^taxonomy/historical-soundscape(/.*)?$ https://hbaranf.github.io/htpdm/1.0.0/historical_soundscape_taxonomy.html [R=303,L]
+
+# Example data, SHACL shapes and dataset description
+RewriteRule ^data(/.*)?$ https://hbaranf.github.io/htpdm/1.0.0/data/htpdm_use_cases.ttl [R=303,L]
+# Emotion and feeling types that are described in the example data
+RewriteRule ^taxonomy/(plutchik|feelingswheel)_[a-z]+$ https://hbaranf.github.io/htpdm/1.0.0/data/htpdm_use_cases.ttl [R=303,L]
+RewriteRule ^shapes$ https://hbaranf.github.io/htpdm/1.0.0/shapes/htpdm_shapes.ttl [R=303,L]
+RewriteRule ^dataset(/.*)?$ https://hbaranf.github.io/htpdm/1.0.0/void.ttl [R=303,L]
