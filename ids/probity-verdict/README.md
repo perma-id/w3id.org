@@ -7,7 +7,7 @@ Persistent identifiers for the Probity Verdict vocabulary: the classes, slots, c
 | `https://w3id.org/probity-verdict/` | https://probityai.org/probity-verdict/ |
 | `https://w3id.org/probity-verdict/model` | https://probityai.org/probity-verdict/model/ |
 | `https://w3id.org/probity-verdict/model/{version}` | `https://probityai.org/probity-verdict/model/{version}/` |
-| `https://w3id.org/probity-verdict/model/{version}/{file}`, where `{file}` is `atlas.owl.ttl`, `atlas.skos.ttl`, `atlas.shacl.ttl`, `atlas.linkml.yaml` or `atlas.context.jsonld` | `https://probityai.org/probity-verdict/model/{version}/{file}` |
+| `https://w3id.org/probity-verdict/model/{version}/{file}`, where `{file}` is `probity-verdict.owl.ttl`, `probity-verdict.skos.ttl`, `probity-verdict.shacl.ttl`, `probity-verdict.linkml.yaml` or `probity-verdict.context.jsonld` | `https://probityai.org/probity-verdict/model/{version}/{file}` |
 | `https://w3id.org/probity-verdict/{Name}` (capitalised, a class) | `https://probityai.org/probity-verdict/classes/#{Name}` |
 | `https://w3id.org/probity-verdict/{name}` (lower case, a slot) | `https://probityai.org/probity-verdict/properties/#{name}` |
 | `https://w3id.org/probity-verdict/term/{Term}` | `https://probityai.org/probity-verdict/term/{Term}/` |
