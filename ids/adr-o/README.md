@@ -1,7 +1,10 @@
-# ADR-O: An OWL2 Ontology for Architectural Decision Records
+# /adr-o/
 
-- https://github.com/Gutza/ADR-O
+Permanent identifiers for ADR-O, an ontology for Any Decision Records.
+
+<https://w3id.org/adr-o/> and everything under it redirects to <https://app.memolok.ai/adr-o/>.
 
 ## Maintainers
 
-- [Bogdan Stăncescu](https://github.com/Gutza)
+- Memolok
+  - GitHub: [@Memolok](https://github.com/Memolok)
