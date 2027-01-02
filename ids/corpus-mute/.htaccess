@@ -1,0 +1,31 @@
+# # /corpus-mute/
+#
+# Permanent identifiers for Corpus Mute, the catalogue of Mute magazine:
+# linked data records in the Linked Art format (https://linked.art/).
+#
+# https://w3id.org/corpus-mute/                           the catalogue
+# https://w3id.org/corpus-mute/linked-art/                list of records
+# https://w3id.org/corpus-mute/linked-art/event/EXH001    one record
+#
+# Source: https://github.com/Mute-Publishing/corpus-mute
+#
+# ## Contact
+# This space is administered by:
+#
+# Simon Worthington
+# simon@metamute.org
+# GitHub username: mrchristian
+
+RewriteEngine on
+
+RewriteRule ^$ https://corpus.metamute.org/ [R=302,L]
+
+RewriteRule ^linked-art/?$ https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/ [R=302,L]
+
+# A record, for browsers: the readable page. NE keeps the # in the target.
+RewriteCond %{HTTP_ACCEPT} text/html
+RewriteCond %{HTTP_ACCEPT} !json
+RewriteRule ^linked-art/([a-z]+/[A-Za-z0-9-]+)$ https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/#$1 [R=303,NE,L]
+
+# A record, for all other clients: the JSON-LD.
+RewriteRule ^linked-art/([a-z]+/[A-Za-z0-9-]+)(\.json)?$ https://mute-publishing.github.io/corpus-mute/exhibitions/linked-art/$1.json [R=303,L]
